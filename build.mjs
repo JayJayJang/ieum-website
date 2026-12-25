@@ -198,18 +198,19 @@ function footer(p, L) {
 const top = (h1, lead, more = '') => `<div class="wrap top"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</div>`
 
 /* the joint: four layers that close once on the home page and when the visitor turns to the booking button on the contact page */
+const LONG = '(min-width:60rem) and (min-aspect-ratio:1601/1000),(min-width:60rem) and (max-height:42.5rem)'   // windows wider than the picture; site.css uses the same condition
 function joint(L, b, alt) {
-  const sizes = '(min-width:60rem) 100vw, (min-width:44rem) 158vw, 113vw'
+  const set = (n, frac) => [960, 1440, 2160].map(v => `${b}img/joint/${n}-${v}.webp ${Math.round(v * frac)}w`).join(', ')
+  const span = frac => `min(${Math.round(100 * frac)}vw,${Math.round(220 * frac)}svh - ${Math.round(25 * frac)}rem)`
   const img = (n, frac, extra = '') => {
-    const w = [960, 1440, 2160].map(v => `${b}img/joint/${n}-${v}.webp ${Math.round(v * frac)}w`).join(', ')
     const [pw, ph] = boxes[n].px
-    const sz = frac === 1 ? sizes : `(min-width:60rem) ${Math.round(100 * frac)}vw, (min-width:44rem) ${Math.round(158 * frac)}vw, ${Math.round(113 * frac)}vw`
-    return `<img src="${b}img/joint/${n}-1440.webp" srcset="${w}" sizes="${sz}" width="${pw}" height="${ph}" alt="" decoding="async"${extra}>`
+    return `<img src="${b}img/joint/${n}-1440.webp" srcset="${set(n, frac)}" sizes="(min-width:60rem) ${span(frac)}, (min-width:44rem) ${Math.round(158 * frac)}vw, ${Math.round(113 * frac)}vw" width="${pw}" height="${ph}" alt="" decoding="async"${extra}>`
   }
+  const half = (n, frac) => `<picture><source media="${LONG}" srcset="${set(n + '-wide', frac)}" sizes="${span(frac)}">${img(n, 1, ' fetchpriority="high"')}</picture>`
   const H = HOME.hero
   return `<div class="stage"><div class="joint" role="img" aria-label="${esc(alt)}">
-<div class="half r">${img('right', 1, ' fetchpriority="high"')}<span class="mark">${H.right[L]}</span></div>
-<div class="half l">${img('left', 1, ' fetchpriority="high"')}<span class="mark">${H.left[L]}</span></div>
+<div class="half r">${half('right', 1.65)}<span class="mark">${H.right[L]}</span></div>
+<div class="half l">${half('left', 1)}<span class="mark">${H.left[L]}</span></div>
 <div class="lock">${img('lock', boxes.lock.width / 100)}</div>
 <div class="keyclip"><div class="key">${img('key', boxes.key.width / 100)}</div></div>
 </div></div>`

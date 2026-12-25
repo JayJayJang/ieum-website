@@ -86,7 +86,7 @@ small,.small{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c
 .stage{--jw:212vw;--jx:50vw;--top:.2975;--foot:.2556;position:relative;margin-top:auto;height:calc(var(--jw)*var(--foot) + var(--s5));pointer-events:none;user-select:none}
 .joint{position:absolute;width:var(--jw);aspect-ratio:1440/900;left:calc(var(--jx) - var(--jw)*.641);top:calc(var(--s5) - var(--jw)*var(--top));container-type:inline-size}
 .joint img{width:100%;height:100%}
-.half,.keyclip{position:absolute;inset:0}
+.half,.keyclip{position:absolute;inset:0} .half picture{display:contents}
 .lock,.key{position:absolute}
 .lock{left:49.4444%;top:50.6667%;width:31.6667%;height:28.8889%}
 .key{left:50%;top:37.7778%;width:28.0556%;height:38.2222%;opacity:0}
@@ -113,15 +113,28 @@ small,.small{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c
   .note{padding-bottom:var(--s6)} .note p{width:17rem}
 }
 @media (min-width:60rem){
-  .hero{min-height:max(42.5rem,min(100svh,75vw))}
-  .hero-text{padding-top:calc(var(--bar) + clamp(var(--s6),24svh - 8.5rem,6.5rem))}
+  .hero{--vh:1vh;--hh:max(42.5rem,min(var(--vh)*100,75vw));min-height:var(--hh)}                    /* --hh is the height of the first screen */
+  .hero-text{padding-top:calc(var(--bar) + clamp(var(--s6),var(--hh)*.24 - 8.5rem,6.5rem))}
   .stage{position:absolute;inset:0;height:auto;margin:0;--jw:100vw}
-  .joint{left:0;top:auto;bottom:min(0px,(100svh - 62.5vw)*.6)}
+  .joint{left:0;top:auto;bottom:0}
   .half.l .mark{left:41.39%;top:84.9%} .half.r .mark{left:73.06%;top:70.4%}
   .note{margin-top:auto} .note p{width:20rem;font-size:var(--fs-body)}
 }
-@media (min-width:60rem) and (min-aspect-ratio:21/10){ .note{position:absolute;inset:calc(var(--bar) + var(--s6)) 0 auto;margin-inline:auto} }
-@media (min-width:60rem) and (max-height:53rem){ .note{padding-bottom:var(--s5)} .note p{width:16rem;font-size:var(--fs-small)} }
+@supports (height:1svh){ @media (min-width:60rem){ .hero{--vh:1svh} } }
+@media (min-width:60rem) and (max-height:53rem),(min-width:60rem) and (max-width:79.99rem){ .note{padding-bottom:var(--s5)} .note p{width:16rem;font-size:var(--fs-small)} }
+/* windows wider than the picture (8:5): the height sets its size, so both names stay in view, and longer timbers run on to the edges of the window */
+@media (min-width:60rem) and (min-aspect-ratio:1601/1000),(min-width:60rem) and (max-height:42.5rem){
+  .hero{--hh:max(36rem,var(--vh)*100);--room:174.75rem;
+    --w:min(100vw,var(--hh)*2.2 - 25rem,var(--hh)*3.76 + 97vw - var(--room));                       /* as large as the height allows, clear of the texts */
+    --x:max(100vw - var(--w)*1.345,min(100vw - var(--w),100vw - var(--m) - 20rem - var(--w)*.6411))}  /* the joint stands 20rem left of the content's right edge */
+  .stage{--jw:var(--w)} .joint{left:var(--x)}
+  .note p{position:relative;left:max(0px,var(--x) + var(--w)*.6411 + var(--m) + 20rem - 100vw)}      /* and the note below it */
+  .half img{position:absolute;left:-30%}
+  .half.r img{--y:calc(var(--jw)*.625 - var(--hh) + var(--bar));width:165%;-webkit-mask:linear-gradient(transparent var(--y),#000 calc(var(--y) + 4.5rem));mask:linear-gradient(transparent var(--y),#000 calc(var(--y) + 4.5rem))}   /* no shade behind the header */
+}
+@media (min-width:60rem) and (max-height:42.5rem){   /* low windows: the texts use the width */
+  .hero{--room:148rem} .what,:lang(en) .hero .lead{max-width:none} .hero .lead{margin-top:var(--s4)} .cta{margin-top:var(--s5)} .note{padding-bottom:var(--s3)}
+}
 
 /* conferences */
 .conf{padding-block:var(--s8)}

@@ -18,6 +18,8 @@ All text and data sit in `content/`, apart from the layout. Each text has an `en
 
 A portrait saved as `assets/portrait.jpg` replaces the logo on the Record page.
 
+The picture on the first screen of Home and Contact is in `assets/joint`. The `-wide-` files show the same timbers drawn longer; windows wider than 8:5 use them.
+
 Saving a change on the `main` branch rebuilds the site and puts it online (`.github/workflows/pages.yml`).
 
 While `open` is `false`, every page asks for a password, and its content is in the file only encrypted. The password is the repository secret `SITE_PASSWORD` (Settings > Secrets and variables > Actions). After a change of the password, run the workflow again: Actions > Build and publish > Run workflow. A visitor's browser remembers the key for one week (`src/gate.js`) and then asks for the password again. Without a password nobody can open the site. While `open` is `true`, the site is public and the password is not used.
