@@ -1,0 +1,18 @@
+/* the closed site: logo, one field, one address; the gold key is the one that joins the timbers inside */
+.known body{display:none}
+.gate{min-height:100svh;display:flex;flex-direction:column;background:var(--c-lead);color:var(--c-on-lead)}
+.gate .bar{position:static;flex:none}
+.gate main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:var(--s6) calc(var(--bar) + var(--s6))}
+.gate h1{max-width:14em;font-size:var(--fs-title);line-height:var(--lh-head);letter-spacing:var(--ls-head);font-weight:var(--fw-head);text-wrap:balance}
+.gate .lead{max-width:30em;margin-top:var(--s4);font-size:var(--fs-lead);line-height:1.5}
+.gate form{margin-top:var(--s6)}
+.gate label{display:flex;align-items:center;gap:var(--s3);font-weight:var(--fw-strong)}
+.gate label::before{content:"";flex:none;width:26px;height:15px;clip-path:polygon(0 0,50% 32%,100% 0,100% 100%,50% 68%,0 100%);background:var(--c-choice)}
+.gate .entry{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s3)}
+.gate input{flex:1 1 15rem;max-width:24rem;min-height:calc(var(--tap) + var(--s3));margin:0;padding:0 var(--s4);border:0;border-radius:var(--radius);background:var(--c-ground);color:var(--c-text);font:inherit;font-size:var(--fs-lead)}
+.gate .entry .btn{min-height:calc(var(--tap) + var(--s3));background:var(--c-text);color:var(--c-ground);font-size:var(--fs-lead)}
+.gate .entry .btn:hover{background:var(--c-link)}
+.gate #note{min-height:1.6em;margin-top:var(--s3);font-weight:var(--fw-strong)}
+.gate .reach-us{margin-top:var(--s5)}
+.gate .reach-us a{color:inherit;font-weight:var(--fw-strong)}
+@media (max-width:29.99rem){ .gate input{max-width:none;flex-basis:100%} .gate .entry .btn{flex:1 1 100%} }

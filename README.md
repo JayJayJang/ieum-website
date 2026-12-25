@@ -14,9 +14,12 @@ All text and data sit in `content/`, apart from the layout. Each text has an `en
 | Conferences | `content/conferences.json` for the list, `content/conferences-text.json` for the words around it |
 | Monthly issues and daily brief | `content/insights.json` |
 | Contact page | `content/contact.json` |
+| Open or close the site to the public | `open` in `content/site.json` |
 
 A portrait saved as `assets/portrait.jpg` replaces the logo on the Record page.
 
 Saving a change on the `main` branch rebuilds the site and puts it online (`.github/workflows/pages.yml`).
+
+While `open` is `false`, every page asks for a password, and its content is in the file only encrypted. The password is the repository secret `SITE_PASSWORD` (Settings > Secrets and variables > Actions). After a change of the password, run the workflow again: Actions > Build and publish > Run workflow. Without a password nobody can open the site. While `open` is `true`, the site is public and the password is not used.
 
 To build on your own computer with Node.js 22: `npm ci`, then `npm run build`. The finished site is in `dist/`.

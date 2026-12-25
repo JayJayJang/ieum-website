@@ -1,5 +1,6 @@
 {
   "url": "https://ieumvc.com",
+  "open": false,
   "checked": "2026-12-24",
   "name": { "en": "IEUM Value Creator", "ko": "이음밸류크리에이터" },
   "legal": { "en": "IEUM VALUE CREATOR Inc.", "ko": "이음밸류크리에이터(주)" },
@@ -40,6 +41,18 @@
     "linkedin": { "en": "JayJay Jang on LinkedIn", "ko": "장지웅 대표 LinkedIn" },
     "monthly": { "en": "Aesthetics & Cosmeceutical Monthly", "ko": "에스테틱·코스메슈티컬 먼슬리" },
     "daily": { "en": "Daily Investment Trends", "ko": "Daily Investment Trends" }
+  },
+  "closed": {
+    "h1": { "en": "This website is not open yet", "ko": "아직 공개 전인 홈페이지입니다" },
+    "p": { "en": "If you have the password, enter it here.", "ko": "비밀번호를 받으셨다면 입력해 주세요." },
+    "label": { "en": "Password", "ko": "비밀번호" },
+    "go": { "en": "Open the site", "ko": "홈페이지 열기" },
+    "wait": { "en": "Opening the site", "ko": "홈페이지를 여는 중입니다" },
+    "empty": { "en": "Enter the password first.", "ko": "비밀번호를 먼저 입력해 주세요." },
+    "wrong": { "en": "That password does not match. Check it and try again.", "ko": "비밀번호가 맞지 않습니다. 확인한 뒤 다시 입력해 주세요." },
+    "script": { "en": "Turn on JavaScript in your browser to enter the password.", "ko": "비밀번호를 입력하려면 브라우저에서 JavaScript를 켜 주세요." },
+    "ask": { "en": "Need the password? Write to {e}", "ko": "비밀번호 문의: {e}" },
+    "write": { "en": "To reach us, write to {e}", "ko": "문의: {e}" }
   },
   "missing": {
     "title": { "en": "Page not found", "ko": "페이지를 찾을 수 없습니다" },

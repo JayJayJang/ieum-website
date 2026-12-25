@@ -6,6 +6,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 import { buildMap, FRAME } from './lib/map.mjs'
 import { buildFonts } from './lib/fonts.mjs'
+import { sealer, gate } from './lib/lock.mjs'
 
 const PREVIEW = process.argv.includes('--preview')
 const root = path.dirname(new URL(import.meta.url).pathname)
@@ -27,6 +28,9 @@ function json(f) {
 const SITE = json('site.json'), HOME = json('home.json'), SERV = json('services.json'), APPR = json('approach.json'), REC = json('record.json'), INS = json('insights.json'), CONT = json('contact.json')
 const C = json('conferences.json'), CT = json('conferences-text.json')
 const LANGS = ['en', 'ko']
+const CLOSED = SITE.open === false && !PREVIEW                            // closed to the public: every page asks for the password
+const PASSWORD = (process.env.SITE_PASSWORD ?? '').normalize('NFC').trim()
+if (CLOSED && PASSWORD && [...PASSWORD].length < 8) stop('The password in SITE_PASSWORD needs at least 8 characters.')
 const PAGES = { home: '', services: 'services/', approach: 'approach/', record: 'record/', insights: 'insights/', contact: 'contact/' }
 const TEXT = { home: HOME, services: SERV, approach: APPR, record: REC, insights: INS, contact: CONT }
 
@@ -478,29 +482,35 @@ function missing() {                                                      // Git
 fs.rmSync(OUT, { recursive: true, force: true })
 for (const d of ['css', 'js', 'fonts', 'img/joint', 'img/beam']) fs.mkdirSync(path.join(OUT, d), { recursive: true })
 const css = ['tokens.css', 'site.css'].map(f => fs.readFileSync(at('src', f), 'utf8')).join('\n')
-fs.copyFileSync(at('src/site.js'), path.join(OUT, 'js/site.js'))
-for (const d of ['joint', 'beam']) for (const f of fs.readdirSync(at('assets', d))) if (f.endsWith('.webp')) fs.copyFileSync(at('assets', d, f), path.join(OUT, 'img', d, f))
-for (const f of fs.readdirSync(at('assets/icons'))) fs.copyFileSync(at('assets/icons', f), path.join(OUT, f === 'favicon.ico' ? f : 'img/' + f))
+const EMPTY = CLOSED && !PASSWORD                                         // nobody can open the site, so none of it is put online
+if (!EMPTY) fs.copyFileSync(at('src/site.js'), path.join(OUT, 'js/site.js'))
+if (!EMPTY) for (const d of ['joint', 'beam']) for (const f of fs.readdirSync(at('assets', d))) if (f.endsWith('.webp')) fs.copyFileSync(at('assets', d, f), path.join(OUT, 'img', d, f))
+for (const f of fs.readdirSync(at('assets/icons'))) if (!CLOSED || !f.startsWith('share-')) fs.copyFileSync(at('assets/icons', f), path.join(OUT, f === 'favicon.ico' ? f : 'img/' + f))
 const pic = fs.readdirSync(at('assets')).find(f => /^portrait\.(jpe?g|png|webp|avif|tiff?)$/i.test(f))
-if (pic) {                                                                // turned upright, cut to 4:5, converted to sRGB and stripped of camera data
+if (pic && !EMPTY) {                                                           // turned upright, cut to 4:5, converted to sRGB and stripped of camera data
   const W = 1120, H = 1400
   for (const w of [640, W]) await sharp(at('assets', pic)).rotate().resize(w, Math.round(w * H / W), { fit: 'cover', position: 'attention' }).toColourspace('srgb').webp({ quality: 82 }).toFile(path.join(OUT, `img/portrait-${w}.webp`))
   photo = { w: W, h: H }
 }
-const html = {}
+const html = {}, closed = {}, seal = CLOSED && PASSWORD ? sealer(PASSWORD) : null, gateCss = fs.readFileSync(at('src/gate.css'), 'utf8'), gateJs = fs.readFileSync(at('src/gate.js'), 'utf8')
 for (const p of Object.keys(PAGES)) for (const L of LANGS) {
   const f = dir(p, L) + 'index.html'
   html[f] = page(p, L)
-  fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), html[f])
+  if (CLOSED) {
+    const here = dir(p, L), other = L === 'en' ? 'ko' : 'en', langLink = `<a class="lang" href="${link(here, dir(p, other))}" hreflang="${other}" lang="${other}">${other === 'ko' ? '한국어' : 'English'}</a>`
+    closed[f] = gate({ L, b: up(here), t: SITE.closed, name: SITE.name[L], email: SITE.email, logo: logo('lr'), langLink, sealed: seal && seal(html[f]), css: gateCss, js: gateJs })
+  }
+  fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), closed[f] ?? html[f])
 }
-const small = await buildFonts({ root, out: OUT, pages: html })
+const small = await buildFonts({ root, out: OUT, pages: EMPTY ? closed : Object.fromEntries(Object.keys(html).map(f => [f, html[f] + (closed[f] ?? '')])) })
 fs.writeFileSync(path.join(OUT, 'css/site.css'), css.replace('/*SMALL*/', small))
 if (!PREVIEW) {
   const urls = Object.keys(PAGES).flatMap(p => LANGS.map(L => `<url><loc>${full(p, L)}</loc><lastmod>${SITE.checked}</lastmod>${LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${full(p, l)}"/>`).join('')}</url>`)).join('\n')
-  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
-  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`)
+  if (!CLOSED) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${CLOSED ? '' : `Sitemap: ${SITE.url}/sitemap.xml\n`}`)
   fs.writeFileSync(path.join(OUT, '404.html'), missing())
   fs.writeFileSync(path.join(OUT, 'CNAME'), new URL(SITE.url).hostname + '\n')
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '')
 }
+console.log(PREVIEW ? 'Preview.' : !CLOSED ? 'The site is open.' : PASSWORD ? 'The site is closed. Every page asks for the password.' : 'The site is closed, and no password is set, so nobody can open it.')
 console.log(`${Object.keys(html).length} pages written to ${path.basename(OUT)}/. ${facts.n} conferences, ${facts.c} cities, ${SERV.services.length} services, ${INS.monthly.issues.length} issues, portrait: ${photo ? 'photo' : 'logo'}.`)
