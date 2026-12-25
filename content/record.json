@@ -1,0 +1,77 @@
+{
+  "title": { "en": "Record | IEUM Value Creator", "ko": "주요 이력 | 이음밸류크리에이터" },
+  "description": {
+    "en": "What you can check about IEUM: JayJay Jang’s career since 2015, his talks, and {n} conferences in {c} cities.",
+    "ko": "이음에 대해 직접 확인할 수 있는 이력. 2015년부터 이어진 장지웅 대표의 경력과 강의, {c}개 도시의 콘퍼런스 {n}차례."
+  },
+  "h1": { "en": "Ten years inside pharma and biotech came before IEUM", "ko": "이음을 세우기 전, 제약·바이오 현장에서 10년을 일했습니다" },
+  "lead": {
+    "en": "JayJay Jang (<span lang=\"ko\">장지웅</span>) founded IEUM in 2025. Before that he worked in clinical development, business development and corporate strategy at four Korean companies.",
+    "ko": "장지웅 대표는 2025년 이음을 세웠습니다. 그전에는 국내 제약·바이오 기업 네 곳에서 임상개발, 사업개발, 기업 전략을 맡았습니다."
+  },
+  "portrait": { "en": "JayJay Jang, founder of IEUM", "ko": "이음 설립자 장지웅 대표" },
+  "toc": {
+    "career": { "en": "Career", "ko": "경력" },
+    "talks": { "en": "Talks", "ko": "강의" },
+    "conferences": { "en": "Conferences", "ko": "콘퍼런스" }
+  },
+  "career": {
+    "h2": { "en": "Career, 2015 to today", "ko": "2015년부터 지금까지의 경력" },
+    "now": { "en": "today", "ko": "현재" },
+    "items": [
+      {
+        "from": "2025-07", "to": "", "years": { "en": "2025 to today", "ko": "2025년–현재" },
+        "org": { "en": "IEUM Value Creator", "ko": "이음밸류크리에이터" },
+        "role": { "en": "Founder and CEO", "ko": "설립자 겸 대표" },
+        "did": { "en": "Corporate strategy, partnering packages and investor materials for biotech and beauty companies", "ko": "바이오텍과 뷰티 기업의 기업 전략, 파트너링 자료, 투자자 자료" }
+      },
+      {
+        "from": "2022-04", "to": "2025-07", "years": { "en": "2022 to 2025", "ko": "2022–2025년" },
+        "org": { "en": "NEX-I", "ko": "넥스아이" },
+        "role": { "en": "Managing Director, Strategy Group", "ko": "전략그룹 Managing Director" },
+        "did": { "en": "Global corporate strategy, licensing and R&D collaborations", "ko": "글로벌 기업 전략, 라이선싱과 R&D 협력" }
+      },
+      {
+        "from": "2021-08", "to": "2022-04", "years": { "en": "2021 to 2022", "ko": "2021–2022년" },
+        "org": { "en": "AevisBio", "ko": "아이비스바이오" },
+        "role": { "en": "Business Development Manager, Clinical Researcher", "ko": "사업개발 매니저, 임상연구 담당" },
+        "did": { "en": "New business with the R&D, commercial and finance teams, and support for clinical development planning", "ko": "R&D·사업·재무 부서와 함께한 신사업, 임상개발 계획 수립 지원" }
+      },
+      {
+        "from": "2020-07", "to": "2021-08", "years": { "en": "2020 to 2021", "ko": "2020–2021년" },
+        "org": { "en": "SN BioScience", "ko": "에스엔바이오사이언스" },
+        "role": { "en": "Clinical Research, Business Development", "ko": "임상연구, 사업개발" },
+        "did": { "en": "Oncology clinical projects, medical writing, in-licensing, out-licensing and co-development", "ko": "항암 임상 과제, 메디컬 라이팅, 기술 도입과 이전, 공동개발" }
+      },
+      {
+        "from": "2015-03", "to": "2020-07", "years": { "en": "2015 to 2020", "ko": "2015–2020년" },
+        "org": { "en": "Hanmi Pharmaceutical", "ko": "한미약품" },
+        "role": { "en": "Global Business, Clinical Development", "ko": "글로벌 사업, 임상개발" },
+        "did": { "en": "North America market development, international regulatory affairs, technology transfer, and overseas Phase I to III clinical strategy and operations", "ko": "북미 시장 개발, 해외 인허가, 기술이전, 해외 임상 1–3상 전략과 운영" }
+      }
+    ],
+    "study": { "en": "B.S. in Biochemistry, University of Wisconsin–Madison", "ko": "위스콘신대학교 매디슨, 생화학 학사" },
+    "source": {
+      "en": "<a href=\"https://www.linkedin.com/in/jj-jang-976081a7/\">LinkedIn profile</a>, October 2026, and IEUM Growth Portfolio, July 2026",
+      "ko": "<a href=\"https://www.linkedin.com/in/jj-jang-976081a7/\">LinkedIn 프로필</a>, 2026년 10월. IEUM Growth Portfolio, 2026년 7월"
+    }
+  },
+  "talks": {
+    "h2": { "en": "JayJay is asked to teach how deals work", "ko": "딜이 이뤄지는 과정을 강의해 달라는 요청을 받습니다" },
+    "items": [
+      {
+        "when": { "en": "September 1, 2026", "ko": "2026년 9월 1일" },
+        "what": { "en": "Inside the Deal: The Mechanics Behind Successful Biotech Partnerships", "ko": "<span lang=\"en\">Inside the Deal: The Mechanics Behind Successful Biotech Partnerships</span>" },
+        "where": { "en": "Panelist, Asia Bio Partnering Forum, Singapore", "ko": "Asia Bio Partnering Forum(싱가포르) 패널" },
+        "source": { "en": "Organizer’s page", "ko": "주최 측 페이지" },
+        "url": "https://informaconnect.com/asia-bio-partnering-forum/speakers/jayjay-jang/"
+      },
+      {
+        "when": { "en": "2025 and 2026", "ko": "2025년, 2026년" },
+        "what": { "en": "Business development insights for regulatory affairs professionals", "ko": "국내외 BD: RA 실무자가 알아야 할 사업개발 인사이트" },
+        "where": { "en": "Lecturer, advanced course for regulatory affairs professionals, Korea Regulatory Science Center", "ko": "한국규제과학센터 의약품 규제업무(RA) 전문가 양성교육 심화과정 강사" },
+        "source": { "en": "IEUM’s own records", "ko": "이음 자체 기록" }
+      }
+    ]
+  }
+}

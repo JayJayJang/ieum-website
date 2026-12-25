@@ -1,0 +1,64 @@
+{
+  "title": { "en": "Approach | IEUM Value Creator", "ko": "진행 방식 | 이음밸류크리에이터" },
+  "description": {
+    "en": "What IEUM does in the first 100 days: a diagnosis by day 30, partner materials by day 70 and talks with partners by day 100.",
+    "ko": "이음이 첫 100일 동안 하는 일. 30일까지 진단하고, 70일까지 파트너용 자료를 만들고, 100일까지 파트너와 논의를 시작합니다."
+  },
+  "h1": { "en": "The first 100 days run from diagnosis to partner talks", "ko": "첫 100일은 진단으로 시작해 파트너 논의로 이어집니다" },
+  "lead": {
+    "en": "IEUM finds the gaps a partner would question, builds the materials that answer them, and then opens the talks.",
+    "ko": "파트너가 지적할 만한 빈틈을 먼저 찾고, 답이 될 자료를 만든 뒤 논의를 시작합니다."
+  },
+  "steps": {
+    "label": { "en": "Stages of the first 100 days", "ko": "첫 100일의 단계" },
+    "picture": {
+      "en": "A beam of three timbers, 30, 40 and 30 days long to scale, joined by gold keys at day 30 and day 70. The far end is cut for one more joint.",
+      "ko": "30일, 40일, 30일 비율로 그린 목재 세 개를 30일째와 70일째에 금색 나비장으로 이은 그림. 끝에는 다음 이음을 위한 홈이 있습니다."
+    },
+    "days": { "en": "Days {a}–{b}", "ko": "{a}–{b}일" },
+    "do": { "en": "What IEUM does", "ko": "이음이 하는 일" },
+    "have": { "en": "What you have by day {b}", "ko": "{b}일까지 갖추는 것" },
+    "next": { "en": "Next: {s}, days {a}–{b}", "ko": "다음: {s}, {a}–{b}일" },
+    "items": [
+      {
+        "id": "diagnose", "from": 1, "to": 30,
+        "name": { "en": "Diagnose", "ko": "진단" },
+        "do": [
+          { "en": "Review the pipeline, data room, priorities, runway and current partner talks", "ko": "파이프라인, 데이터룸, 전략 우선순위, 자금 여력(runway), 진행 중인 파트너 논의를 검토합니다" },
+          { "en": "Compare how mature each asset is with what global partners expect, and mark the next points where its value could change", "ko": "글로벌 파트너의 기대 수준에 비춰 자산별 성숙도를 파악하고, 가까운 가치 변곡점을 짚습니다" },
+          { "en": "Find the critical gaps in the TPP, nonclinical and clinical data, CMC, IP and the presentation", "ko": "TPP, 비임상, 임상, CMC, IP, 발표 논리에서 꼭 보완할 점을 찾습니다" }
+        ],
+        "have": { "en": "A map of each asset against partner expectations, and the list of gaps to close", "ko": "파트너 기대 수준과 비교한 자산별 현황, 보완 과제 목록" }
+      },
+      {
+        "id": "package", "from": 31, "to": 70,
+        "name": { "en": "Package", "ko": "자료 준비" },
+        "do": [
+          { "en": "Refresh the company story, the investment highlights and the position of each asset", "ko": "기업 스토리와 Investment Highlights, 자산 포지셔닝을 새로 다듬습니다" },
+          { "en": "Build the materials: one-pager, non-confidential deck, confidential deck, Q&A and target list", "ko": "원페이저, Non-Confidential 덱, Confidential 덱, Q&A, 타깃 목록을 만듭니다" },
+          { "en": "Rank the routes: straight licensing, co-development, regional partnership, joint venture or NewCo", "ko": "라이선싱, 공동개발, 지역 파트너십, JV, NewCo 가운데 우선순위를 정합니다" }
+        ],
+        "have": { "en": "A full set of partner materials, a target list and a ranked choice of routes", "ko": "파트너용 자료 한 벌, 타깃 목록, 우선순위를 정한 딜 구조" }
+      },
+      {
+        "id": "activate", "from": 71, "to": 100,
+        "name": { "en": "Activate", "ko": "파트너 접촉" },
+        "do": [
+          { "en": "Start outreach to partners and set meetings around conferences", "ko": "파트너 접촉을 시작하고, 콘퍼런스 일정에 맞춰 미팅을 잡습니다" },
+          { "en": "Set the rules for follow-up, diligence answers and decisions", "ko": "후속 연락, 실사 답변, 의사결정 관리 방식을 정합니다" },
+          { "en": "Turn interest into next steps, a collaboration scope or talks on terms", "ko": "관심을 보인 파트너와 다음 단계, 협력 범위, 계약 조건을 논의합니다" }
+        ],
+        "have": { "en": "Outreach under way, and a concrete next step with each interested partner", "ko": "진행 중인 파트너 접촉, 관심 파트너별로 정한 다음 단계" }
+      }
+    ],
+    "source": { "en": "IEUM Growth Portfolio, July 2026", "ko": "IEUM Growth Portfolio, 2026년 7월" }
+  },
+  "after": {
+    "h2": { "en": "After day 100, the work moves to terms and the contract", "ko": "100일 이후에는 계약 조건 협의와 체결로 이어집니다" },
+    "p": {
+      "en": "IEUM stays with you through terms, legal discussion and the scope of the collaboration. It also helps set how the partners will meet, decide and manage risk once they work together.",
+      "ko": "이음은 계약 조건과 법률 논의, 협력 범위 협의에 계속 참여합니다. 계약 뒤에 파트너와 어떻게 만나고 결정하고 위험을 관리할지도 함께 정합니다."
+    },
+    "source": { "en": "IEUM Growth Portfolio, July 2026", "ko": "IEUM Growth Portfolio, 2026년 7월" }
+  }
+}

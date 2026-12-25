@@ -1,0 +1,49 @@
+/* IEUM website: design tokens. Everything in site.css draws on these values. */
+:root{
+  /* color, base */
+  --teal:#20808D; --teal-deep:#186670; --teal-mist:#DCE8E8; --teal-wash:#F0F6F6;
+  --navy:#0C2D4C; --slate:#4A6175; --rule:#C7D3D8; --control:#6C8491; --white:#FFFFFF;
+  --gold:#F2A900; --timber-dark:#33230F; --timber-light:#FFFAF0;
+  --timber-1:#EFDAB1; --timber-2:#AC8B61; --timber-3:#755B41;
+
+  /* color, roles */
+  --c-ground:var(--white);      --c-lead:var(--teal);        --c-land:var(--teal-mist);   --c-hover:var(--teal-wash);
+  --c-text:var(--navy);         --c-quiet:var(--slate);      --c-on-lead:var(--white);    --c-link:var(--teal-deep);
+  --c-route:var(--teal);        --c-rule:var(--rule);        --c-control:var(--control);  --c-choice:var(--gold);
+
+  /* type */
+  --font:"IEUM Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --fs-display:clamp(2.375rem,1.583rem + 3.519vw,4.75rem);    /* 38 to 76 */
+  --fs-title:clamp(2.125rem,1.569rem + 2.286vw,3.625rem);     /* 34 to 58, page titles */
+  --fs-h2:clamp(1.875rem,1.504rem + 1.524vw,2.875rem);        /* 30 to 46 */
+  --fs-h3:clamp(1.25rem,1.157rem + .381vw,1.5rem);            /* 20 to 24 */
+  --fs-lead:clamp(1.125rem,1.079rem + .19vw,1.25rem);         /* 18 to 20 */
+  --fs-body:1.0625rem;                                        /* 17 */
+  --fs-small:.9375rem;                                        /* 15 */
+  --lh-display:1.04; --lh-head:1.14; --lh-text:1.6; --lh-small:1.5;
+  --ls-display:-.028em; --ls-head:-.018em;
+  --fw-text:400; --fw-strong:600; --fw-head:640;
+
+  /* space */
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem; --s9:7rem;
+
+  /* grid */
+  --edge:1.25rem; --gap:1rem; --cols:4; --max:81rem;          /* 20 px margins, 4 columns; 1296 px at most */
+  --bar:4rem; --tap:2.75rem;                                  /* header 64 px, touch target 44 px */
+
+  /* shape and line */
+  --radius:3px; --line:1px solid var(--c-rule); --line-control:1.5px solid var(--c-control); --focus:3px;
+
+  /* motion */
+  --t-quick:150ms; --t-state:280ms; --t-key:440ms;
+  --ease:cubic-bezier(.2,.7,.2,1); --ease-drop:cubic-bezier(.6,.04,.9,.4);
+}
+:root:lang(ko){
+  --fs-display:clamp(2.25rem,1.6rem + 2.667vw,3.875rem);      /* 36 to 62 */
+  --fs-title:clamp(2rem,1.537rem + 1.905vw,3.25rem);          /* 32 to 52 */
+  --fs-h2:clamp(1.6875rem,1.386rem + 1.238vw,2.5rem);         /* 27 to 40 */
+  --lh-display:1.2; --lh-head:1.32; --lh-text:1.7; --lh-small:1.6;
+  --ls-display:-.03em; --ls-head:-.02em;
+}
+@media (min-width:44rem){ :root{ --edge:2.5rem; --gap:1.5rem; --cols:8; --bar:4.5rem } }     /* 704 px: 40 px margins, 8 columns */
+@media (min-width:60rem){ :root{ --edge:clamp(3rem,5vw,4.5rem); --cols:12; --bar:5rem } }    /* 960 px: 48 to 72 px margins, 12 columns */

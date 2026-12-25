@@ -1,0 +1,50 @@
+{
+  "url": "https://ieumvc.com",
+  "checked": "2026-12-24",
+  "name": { "en": "IEUM Value Creator", "ko": "이음밸류크리에이터" },
+  "legal": { "en": "IEUM VALUE CREATOR Inc.", "ko": "이음밸류크리에이터(주)" },
+  "email": "jayjay@ieumvc.com",
+  "bookUrl": "https://scheduler.zoom.us/jj-jang",
+  "linkedin": "https://www.linkedin.com/in/jj-jang-976081a7/",
+  "monthly": "https://monthly.ieumvc.com/",
+  "daily": "https://invest.ieumvc.com/",
+  "nav": {
+    "services": { "en": "Services", "ko": "업무 분야" },
+    "approach": { "en": "Approach", "ko": "진행 방식" },
+    "record": { "en": "Record", "ko": "주요 이력" },
+    "insights": { "en": "Insights", "ko": "인사이트" },
+    "contact": { "en": "Contact", "ko": "문의" }
+  },
+  "ui": {
+    "skip": { "en": "Skip to content", "ko": "본문 바로가기" },
+    "home": { "en": "IEUM Value Creator, home", "ko": "이음밸류크리에이터 홈" },
+    "menuLabel": { "en": "Main menu", "ko": "주 메뉴" },
+    "menu": { "en": "Menu", "ko": "메뉴" },
+    "footLabel": { "en": "All pages", "ko": "전체 페이지" },
+    "elsewhere": { "en": "Elsewhere", "ko": "다른 채널" },
+    "tocLabel": { "en": "On this page", "ko": "이 페이지의 내용" },
+    "book": { "en": "Book a call", "ko": "상담 예약" },
+    "bookLong": { "en": "Book an introductory call", "ko": "첫 상담 예약하기" },
+    "write": { "en": "Or write to {e}", "ko": "이메일: {e}" },
+    "source": { "en": "Source: {s}", "ko": "출처: {s}" },
+    "sources": { "en": "Sources: {s}", "ko": "출처: {s}" }
+  },
+  "close": {
+    "h2": { "en": "A first call takes 30 minutes", "ko": "첫 상담은 30분입니다" },
+    "p": {
+      "en": "Tell JayJay about your asset, its stage and the markets you want to reach. Please share non-confidential information only.",
+      "ko": "자산과 개발 단계, 진출하려는 시장을 알려 주세요. 기밀이 아닌 정보만 공유해 주세요."
+    }
+  },
+  "links": {
+    "linkedin": { "en": "JayJay Jang on LinkedIn", "ko": "장지웅 대표 LinkedIn" },
+    "monthly": { "en": "Aesthetics & Cosmeceutical Monthly", "ko": "에스테틱·코스메슈티컬 먼슬리" },
+    "daily": { "en": "Daily Investment Trends", "ko": "Daily Investment Trends" }
+  },
+  "missing": {
+    "title": { "en": "Page not found", "ko": "페이지를 찾을 수 없습니다" },
+    "h1": { "en": "There is no page at this address", "ko": "이 주소에는 페이지가 없습니다" },
+    "p": { "en": "The page may have moved. The home page links to every other page.", "ko": "주소가 바뀌었을 수 있습니다. 홈에서 모든 페이지로 갈 수 있습니다." },
+    "go": { "en": "Go to the home page", "ko": "홈으로 가기" }
+  }
+}

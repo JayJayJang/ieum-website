@@ -1,0 +1,86 @@
+{
+  "title": {
+    "en": "IEUM Value Creator | Cross-border licensing for biopharma and beauty",
+    "ko": "이음밸류크리에이터 | 제약·바이오, 뷰티 기업의 글로벌 라이선싱 자문"
+  },
+  "description": {
+    "en": "IEUM prepares your asset, finds the partner and works with you until the contract is signed. Based in Korea, for biopharma and beauty companies.",
+    "ko": "이음은 자산을 준비하고, 맞는 파트너를 찾고, 계약서에 서명할 때까지 함께 일합니다. 제약·바이오와 뷰티 기업을 위한 한국의 글로벌 라이선싱 자문사입니다."
+  },
+  "hero": {
+    "h1": {
+      "en": "Cross-border licensing for biopharma and beauty companies",
+      "ko": "제약·바이오와 뷰티 기업의 글로벌 라이선싱 자문"
+    },
+    "sub": {
+      "en": "IEUM prepares your asset, finds the partner and works with you until the contract is signed.",
+      "ko": "이음은 전략 수립부터 파트너 발굴, 계약 체결까지 함께 실행합니다."
+    },
+    "more": { "en": "See the public record", "ko": "공개된 이력 보기" },
+    "left": { "en": "Your asset", "ko": "귀사의 자산" },
+    "right": { "en": "Their market", "ko": "파트너의 시장" },
+    "picture": {
+      "en": "Two timbers, one marked Your asset and the other marked Their market, locked together by a gold butterfly key.",
+      "ko": "‘귀사의 자산’이라고 적힌 목재와 ‘파트너의 시장’이라고 적힌 목재를 금색 나비장이 하나로 잇고 있는 그림."
+    },
+    "note": {
+      "en": "In Korean carpentry, <span lang=\"ko\">이음</span> (ieum) is the joint that makes two timbers one.",
+      "ko": "전통 건축에서 이음은 두 목재를 길이 방향으로 이어 하나로 만드는 기법입니다."
+    },
+    "noteSource": { "en": "Encyclopedia of Korean Culture", "ko": "한국민족문화대백과사전" },
+    "noteUrl": "https://encykorea.aks.ac.kr/Article/E0071921"
+  },
+  "proof": {
+    "h2": {
+      "en": "JayJay Jang led a cross-border out-licensing deal before he founded IEUM",
+      "ko": "장지웅 대표는 이음을 세우기 전 해외 기술이전을 이끌었습니다"
+    },
+    "picture": {
+      "en": "Two timbers, one marked Korean biotech, licensor, and the other Overseas pharma, licensee, locked together by a gold key marked License.",
+      "ko": "‘국내 바이오텍, 라이선서’라고 적힌 목재와 ‘해외 제약사, 라이선시’라고 적힌 목재를 ‘라이선스’라고 적힌 금색 나비장이 잇고 있는 그림."
+    },
+    "left": { "name": { "en": "Korean biotech", "ko": "국내 바이오텍" }, "place": { "en": "Licensor", "ko": "라이선서" } },
+    "key": { "en": "License", "ko": "라이선스" },
+    "right": { "name": { "en": "Overseas pharma", "ko": "해외 제약사" }, "place": { "en": "Licensee", "ko": "라이선시" } },
+    "p": [
+      {
+        "en": "A Korean biotech licensed an asset to a pharmaceutical company abroad, and JayJay led the deal on the biotech’s side.",
+        "ko": "국내 바이오텍의 자산을 해외 제약사에 기술이전한 계약으로, 장지웅 대표가 바이오텍 측에서 이끌었습니다."
+      }
+    ],
+    "go": { "en": "See his career", "ko": "경력 보기" },
+    "source": { "en": "LinkedIn profile, October 2026", "ko": "LinkedIn 프로필, 2026년 10월" }
+  },
+  "questions": {
+    "h2": { "en": "Three answers before you book", "ko": "예약 전에 확인할 세 가지" },
+    "items": [
+      {
+        "page": "services", "hash": "finder",
+        "q": { "en": "Does IEUM work on assets like mine?", "ko": "우리 회사 자산도 맡길 수 있나요?" },
+        "a": {
+          "en": "Yes, if yours is a biopharma asset from early to late stage, or a beauty or nutrition product going abroad. Oncology and immunology are the focus.",
+          "ko": "네. 항암과 면역을 중심으로 초기부터 후기 단계까지 제약·바이오 자산을 맡습니다. 해외로 나가려는 뷰티·뉴트리션 제품도 맡습니다."
+        },
+        "go": { "en": "Find the work that fits", "ko": "맞는 업무 찾기" }
+      },
+      {
+        "page": "record", "hash": "",
+        "q": { "en": "What has it done that I can check?", "ko": "직접 확인할 수 있는 실적이 있나요?" },
+        "a": {
+          "en": "The record lists JayJay’s career, talks and conferences, each with its source.",
+          "ko": "장지웅 대표의 경력과 강의, 콘퍼런스 이력을 출처와 함께 정리했습니다."
+        },
+        "go": { "en": "See the record", "ko": "주요 이력 보기" }
+      },
+      {
+        "page": "approach", "hash": "",
+        "q": { "en": "What happens in the first 100 days?", "ko": "첫 100일 동안 무엇을 하나요?" },
+        "a": {
+          "en": "The plan is a diagnosis by day 30, partner materials by day 70 and talks with partners by day 100.",
+          "ko": "30일까지 진단을 마치고, 70일까지 파트너용 자료를 만들고, 100일까지 파트너와 논의를 시작하는 계획입니다."
+        },
+        "go": { "en": "Step through the 100 days", "ko": "100일 과정 보기" }
+      }
+    ]
+  }
+}

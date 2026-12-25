@@ -1,0 +1,16 @@
+{
+  "title": { "en": "Contact | IEUM Value Creator", "ko": "문의 | 이음밸류크리에이터" },
+  "description": {
+    "en": "Book a 30-minute introductory call with JayJay Jang, or write to jayjay@ieumvc.com.",
+    "ko": "장지웅 대표와의 30분 첫 상담을 예약하거나 jayjay@ieumvc.com으로 메일을 보내 주세요."
+  },
+  "picture": {
+    "en": "Two timbers set a little apart, one marked Your asset and the other Their market, with a gold key raised above the joint.",
+    "ko": "‘귀사의 자산’과 ‘파트너의 시장’이라고 적힌 두 목재가 조금 떨어져 있고, 그 위에 금색 나비장이 떠 있는 그림."
+  },
+  "other": { "en": "Other ways to reach JayJay", "ko": "다른 연락 방법" },
+  "rows": {
+    "email": { "en": "Email", "ko": "이메일" },
+    "linkedin": { "en": "LinkedIn", "ko": "LinkedIn" }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "title": { "en": "Services | IEUM Value Creator", "ko": "업무 분야 | 이음밸류크리에이터" },
+  "description": {
+    "en": "{s} services for biopharma, beauty and nutrition companies: strategy, partner materials, partner search, licensing talks and investor work. Find the ones that fit your asset.",
+    "ko": "제약·바이오, 뷰티, 뉴트리션 기업을 위한 {s}가지 업무. 전략, 파트너용 자료, 파트너 발굴, 라이선싱 협상, 투자 유치 가운데 귀사 자산에 맞는 업무를 찾아보세요."
+  },
+  "h1": {
+    "en": "Oncology and immunology lead, and beauty and nutrition are growing",
+    "ko": "항암과 면역이 중심이고, 뷰티와 뉴트리션이 커지고 있습니다"
+  },
+  "lead": {
+    "en": "IEUM handles strategy, materials and licensing for biopharma assets from early to late stage. It advises beauty and nutrition companies on licensing and market entry abroad.",
+    "ko": "초기부터 후기 단계까지 제약·바이오 자산의 전략, 자료, 라이선싱을 맡습니다. 뷰티·뉴트리션 기업에는 해외 라이선싱과 시장 진입을 자문합니다."
+  },
+  "finder": {
+    "h2": { "en": "Find the work that fits your asset", "ko": "귀사 자산에 맞는 업무 찾기" },
+    "groups": [
+      {
+        "id": "field",
+        "label": { "en": "My field is", "ko": "분야" },
+        "options": [
+          {
+            "id": "bio",
+            "name": { "en": "biopharma", "ko": "제약·바이오" },
+            "note": { "en": "Oncology and immunology first, also metabolic disease and CNS", "ko": "항암·면역 중심, 대사질환과 중추신경계(CNS)도 포함" }
+          },
+          {
+            "id": "beauty",
+            "name": { "en": "beauty or nutrition", "ko": "뷰티·뉴트리션" },
+            "note": { "en": "Medical aesthetics, cosmeceuticals, K-beauty and nutraceuticals", "ko": "메디컬 에스테틱, 코스메슈티컬, K-뷰티, 뉴트라슈티컬" }
+          }
+        ]
+      },
+      {
+        "id": "stage",
+        "label": { "en": "My asset is", "ko": "단계" },
+        "options": [
+          { "id": "dev", "name": { "en": "in development", "ko": "개발 중" } },
+          { "id": "market", "name": { "en": "on the market", "ko": "시판 중" } }
+        ]
+      },
+      {
+        "id": "need",
+        "label": { "en": "I need", "ko": "필요한 일" },
+        "options": [
+          { "id": "strategy", "name": { "en": "a strategy", "ko": "전략 수립" } },
+          { "id": "materials", "name": { "en": "materials", "ko": "자료 제작" } },
+          { "id": "partners", "name": { "en": "partners", "ko": "파트너 발굴" } },
+          { "id": "contract", "name": { "en": "a contract", "ko": "계약 협상" } },
+          { "id": "investors", "name": { "en": "investors", "ko": "투자 유치" } }
+        ]
+      }
+    ],
+    "fit": {
+      "left": { "en": "Your asset", "ko": "귀사의 자산" },
+      "right": { "en": "Your need", "ko": "필요한 일" },
+      "key": { "en": "{k} services", "ko": "{k}가지 업무" },
+      "one": { "en": "1 service", "ko": "1가지 업무" }
+    },
+    "showing": { "en": "{k} of {n} services fit", "ko": "{n}가지 가운데 {k}가지가 맞습니다" },
+    "all": { "en": "All {n} services", "ko": "전체 {n}가지 업무" },
+    "clear": { "en": "Show all {n}", "ko": "전체 {n}가지 보기" },
+    "send": { "en": "Email this list to JayJay", "ko": "이 목록을 이메일로 보내기" },
+    "empty": { "en": "No listed service covers that combination.", "ko": "이 조건에 맞는 업무가 목록에 없습니다." },
+    "emptyAsk": { "en": "Ask JayJay by email", "ko": "이메일로 문의하기" },
+    "th": { "service": { "en": "Service", "ko": "업무" }, "get": { "en": "What you get", "ko": "결과물" } },
+    "mail": {
+      "subject": { "en": "Question about IEUM services", "ko": "이음 업무 문의" },
+      "about": { "en": "About our asset (non-confidential only):", "ko": "자산 소개(기밀이 아닌 정보만):" },
+      "list": { "en": "Services that fit:", "ko": "해당 업무:" }
+    }
+  },
+  "services": [
+    {
+      "id": "one-plan", "field": ["bio"], "stage": ["dev", "market"], "need": ["strategy"],
+      "name": { "en": "Business, clinical and corporate strategy in one plan", "ko": "사업·임상·기업 전략을 하나로 묶은 계획" },
+      "get": { "en": "A go, hold or reshape decision for each asset", "ko": "자산별 추진, 보류, 재설계 판단" }
+    },
+    {
+      "id": "clinical", "field": ["bio"], "stage": ["dev"], "need": ["strategy"],
+      "name": { "en": "R&D and clinical strategy for pipeline assets", "ko": "파이프라인별 R&D·임상 전략 지원" },
+      "get": { "en": "A list of gaps across TPP, nonclinical, clinical, CMC and IP", "ko": "TPP, 비임상, 임상, CMC, IP의 보완 과제 목록" }
+    },
+    {
+      "id": "ip", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["strategy"],
+      "name": { "en": "IP positioning and protection", "ko": "지적재산권 포지셔닝과 보호" },
+      "get": { "en": "A positioning and protection strategy for your IP portfolio", "ko": "IP 포트폴리오의 포지셔닝·보호 전략" }
+    },
+    {
+      "id": "intro", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["materials", "partners"],
+      "name": { "en": "Introductory materials", "ko": "기업과 자산 소개 자료" },
+      "get": { "en": "One-pager, non-confidential deck and confidential deck", "ko": "원페이저, Non-Confidential 덱, Confidential 덱" }
+    },
+    {
+      "id": "suite", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["materials", "partners"],
+      "name": { "en": "Complete presentation suite for licensing and partnering", "ko": "라이선싱·파트너링 발표 자료 전체" },
+      "get": { "en": "Science meeting deck and partner Q&A", "ko": "사이언스 미팅 자료와 파트너 Q&A" }
+    },
+    {
+      "id": "final", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["materials"],
+      "name": { "en": "Core data distilled into final presentations", "ko": "핵심 데이터를 정리한 최종 발표 자료" },
+      "get": { "en": "Final slides for your own team and for outside readers", "ko": "내부 보고와 대외 발표에 쓰는 최종본" }
+    },
+    {
+      "id": "ir", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["materials", "investors"],
+      "name": { "en": "Investor materials", "ko": "IR 자료" },
+      "get": { "en": "IR materials built on clear investment highlights", "ko": "핵심 투자 포인트(Investment Highlights)를 담은 IR 자료" }
+    },
+    {
+      "id": "search", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["partners"],
+      "name": { "en": "Partner search and outreach worldwide, including North America and Europe", "ko": "북미·유럽을 포함한 글로벌 파트너 발굴과 접촉" },
+      "get": { "en": "Target list, tiered partner profiles and a conference plan", "ko": "타깃 목록, 등급별 파트너 프로필, 콘퍼런스 계획" }
+    },
+    {
+      "id": "codev", "field": ["bio"], "stage": ["dev"], "need": ["contract"],
+      "name": { "en": "Co-development and research collaboration deals", "ko": "공동개발·공동연구 계약" },
+      "get": { "en": "MTAs, options and joint development agreements", "ko": "MTA, 옵션 계약, 공동개발 계약" }
+    },
+    {
+      "id": "license", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["contract"],
+      "name": { "en": "Licensing negotiations in key markets, including China and Japan", "ko": "중국·일본 등 주요 시장의 라이선싱 협상" },
+      "get": { "en": "Term-sheet scenarios, then negotiation on your side", "ko": "텀시트 시나리오와 협상 실무" }
+    },
+    {
+      "id": "regional", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["contract"],
+      "name": { "en": "Support in talks on research collaborations and regional licenses", "ko": "공동연구·지역별 라이선스 협상 지원" },
+      "get": { "en": "Collaboration scope and regional terms, worked through with your team", "ko": "귀사 팀과 함께 정리한 협력 범위와 지역별 조건" }
+    },
+    {
+      "id": "package", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["investors"],
+      "name": { "en": "Investment packages before and after an IPO", "ko": "상장 전후 단계별 투자 패키지" },
+      "get": { "en": "Financing narrative and milestone logic", "ko": "투자 스토리와 마일스톤 논리" }
+    },
+    {
+      "id": "attract", "field": ["bio", "beauty"], "stage": ["dev", "market"], "need": ["investors"],
+      "name": { "en": "Investor attraction with measurable outcomes", "ko": "성과를 측정하는 투자 유치" },
+      "get": { "en": "An outreach plan with measurable targets, then the outreach", "ko": "측정 가능한 목표를 둔 유치 계획과 실행" }
+    },
+    {
+      "id": "beauty", "field": ["beauty"], "stage": ["dev", "market"], "need": ["strategy", "partners", "contract"],
+      "name": { "en": "Cross-border BD, licensing and market entry for beauty and nutrition", "ko": "뷰티·뉴트리션 기업의 크로스보더 BD, 라이선싱, 해외 진출" },
+      "get": { "en": "Routes to market for aesthetics, cosmeceuticals and nutraceuticals", "ko": "에스테틱, 코스메슈티컬, 뉴트라슈티컬의 해외 시장 진입 경로" }
+    }
+  ],
+  "servicesSource": {
+    "en": "<a href=\"https://www.linkedin.com/in/jj-jang-976081a7/\">LinkedIn profile</a>, October 2026, and IEUM Growth Portfolio, July 2026. Metabolic disease and CNS: <a href=\"https://informaconnect.com/asia-bio-partnering-forum/speakers/jayjay-jang/\">Informa Connect speaker page</a>, 2026.",
+    "ko": "<a href=\"https://www.linkedin.com/in/jj-jang-976081a7/\">LinkedIn 프로필</a>, 2026년 10월. IEUM Growth Portfolio, 2026년 7월. 대사질환과 중추신경계(CNS): <a href=\"https://informaconnect.com/asia-bio-partnering-forum/speakers/jayjay-jang/\">Informa Connect 연사 소개</a>, 2026년."
+  },
+  "newco": {
+    "h2": { "en": "Some assets need a company of their own", "ko": "새 회사를 세우는 편이 맞는 자산도 있습니다" },
+    "p": {
+      "en": "When a license is not the right route, IEUM plans and launches U.S. joint ventures and NewCos. That includes reaching investors and raising the capital.",
+      "ko": "라이선싱보다 합작법인(JV)이나 NewCo가 맞는 경우, 이음은 미국 법인의 기획과 설립, 출범을 맡습니다. 투자자 접촉과 자금 조달도 포함합니다."
+    },
+    "source": { "en": "LinkedIn profile, key objectives, October 2026", "ko": "LinkedIn 프로필의 핵심 목표, 2026년 10월" }
+  }
+}

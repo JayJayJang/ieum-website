@@ -1,0 +1,60 @@
+{
+  "title": { "en": "Insights | IEUM Value Creator", "ko": "인사이트 | 이음밸류크리에이터" },
+  "description": {
+    "en": "IEUM publishes a monthly on aesthetics and cosmeceuticals and a market brief every Korean trading day, both from public sources, in English and Korean.",
+    "ko": "이음은 에스테틱·코스메슈티컬 월간지와 한국 증시 거래일마다 나오는 시장 브리핑을 공개 자료로 만들어 국문과 영문으로 냅니다."
+  },
+  "h1": { "en": "{N} monthly issues so far, all from public sources", "ko": "월간지를 {n}호까지 냈고, 모두 공개 자료로 썼습니다" },
+  "lead": {
+    "en": "IEUM Aesthetics & Cosmeceutical Monthly covers Korea, the US, the EU and UK, China, Japan and Southeast Asia, in English and Korean. It comes out around the 20th of each month.",
+    "ko": "IEUM 에스테틱·코스메슈티컬 먼슬리는 한국, 미국, EU·영국, 중국, 일본, 동남아 시장을 다룹니다. 매월 20일 전후에 국문과 영문으로 나옵니다."
+  },
+  "monthly": {
+    "h2": { "en": "The issues", "ko": "발행한 호" },
+    "read": { "en": "Read the {m} issue", "ko": "{m}호 읽기" },
+    "radar": { "en": "Five signals from this issue", "ko": "이번 호의 다섯 가지 시그널" },
+    "covers": { "en": "Covers {r}", "ko": "{r} 소식" },
+    "subscribe": { "en": "Subscribe to the Monthly", "ko": "먼슬리 구독하기" },
+    "subscribeUrl": "https://monthly.ieumvc.com/#subscribe",
+    "rule": {
+      "en": "Every science item carries an evidence grade, and every product its regulatory class. No client information is included.",
+      "ko": "과학 기사에는 모두 근거 등급을, 제품에는 모두 규제 분류를 붙입니다. 고객사 정보는 싣지 않습니다."
+    },
+    "source": { "en": "<a href=\"https://monthly.ieumvc.com/\">monthly.ieumvc.com</a>, checked {d}", "ko": "<a href=\"https://monthly.ieumvc.com/\">monthly.ieumvc.com</a>, {d} 확인" },
+    "issues": [
+      {
+        "month": "2026-12", "from": "2026-11-16", "to": "2026-12-15", "url": "https://monthly.ieumvc.com/2026-12/",
+        "title": { "en": "The 2027 compliance calendar: twelve dates that decide launch plans", "ko": "2027년 규제 캘린더: 출시 계획을 좌우할 12개 날짜" },
+        "radar": [
+          { "en": "November cosmetics exports up 52.8%; US shipments more than doubled on 1–25 November", "ko": "11월 화장품 수출 52.8% 증가… 11월 1~25일 미국향 수출 두 배 넘어" },
+          { "en": "APR agrees to buy Dr.Melaxin owner Brand501 for KRW 390bn", "ko": "에이피알, 닥터멜락신 운영사 브랜드501 3900억원에 인수하기로" },
+          { "en": "Korea sets the penalty ladder for AI ‘expert’ ads: product-level ad suspension of two to twelve months", "ko": "AI ‘가짜 전문가’ 광고 처분기준 확정… 해당 품목 광고업무정지 2개월부터 12개월까지" },
+          { "en": "EU adopts Omnibus VI: fixed wind-down clocks for products containing newly classified CMR substances", "ko": "EU, 옴니버스 VI 최종 채택… 신규 CMR 성분 함유 제품의 판매 유예기간 확정" },
+          { "en": "Double 11: beauty grows 3.7% and premium foreign brands retake the top ranks", "ko": "광군제 뷰티 3.7% 성장에 그쳐… 상위권은 해외 프리미엄 브랜드가 탈환" }
+        ]
+      },
+      {
+        "month": "2026-11", "from": "2026-10-16", "to": "2026-11-15", "url": "https://monthly.ieumvc.com/2026-11/",
+        "title": { "en": "Record exports, uneven profits: who earns from the K-beauty boom", "ko": "수출 신기록, 이익은 제각각: K-뷰티 호황의 과실" }
+      },
+      {
+        "month": "2026-10", "from": "2026-09-16", "to": "2026-10-15", "url": "https://monthly.ieumvc.com/2026-10/",
+        "title": { "en": "The regeneration-claim reckoning: PDRN, PN and ECM boosters", "ko": "‘재생’ 마케팅의 심판: PDRN·PN·ECM 부스터" }
+      },
+      {
+        "month": "2026-09", "from": "2026-08-16", "to": "2026-09-15", "url": "https://monthly.ieumvc.com/2026-09/",
+        "title": { "en": "The US shelf reshuffle: where K-beauty sits after September", "ko": "미국 매대 재편: 9월 이후 K-뷰티의 자리" }
+      }
+    ]
+  },
+  "daily": {
+    "h2": { "en": "A market brief has come out every Korean trading day since October 21, 2026", "ko": "2026년 10월 21일부터 한국 증시 거래일마다 시장 브리핑을 내고 있습니다" },
+    "p": {
+      "en": "IEUM Daily Investment Trends starts with interest rates, the dollar and oil, and then reads Korean biotech. It is general market commentary, not investment advice.",
+      "ko": "IEUM Daily Investment Trends는 금리와 달러, 유가를 먼저 보고 국내 바이오 시장을 읽습니다. 일반적인 시장 논평이며 투자 조언이 아닙니다."
+    },
+    "go": { "en": "Read the latest brief", "ko": "최신 브리핑 읽기" },
+    "url": "https://invest.ieumvc.com/",
+    "source": { "en": "<a href=\"https://invest.ieumvc.com/#archive\">invest.ieumvc.com archive</a>, 47 briefs from October 21 to December 24, 2026", "ko": "<a href=\"https://invest.ieumvc.com/#archive\">invest.ieumvc.com 아카이브</a>, 2026년 10월 21일부터 12월 24일까지 47건" }
+  }
+}
