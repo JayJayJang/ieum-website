@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, find = s => document.querySelector(s), form = find('#gate'), field = find('#word'), note = find('#note'), KEPT = 'ieum-key'
+  const root = document.documentElement, find = s => document.querySelector(s), form = find('#gate'), field = find('#word'), note = find('#note'), KEPT = 'ieum-key', WEEK = 7 * 864e5
   const seal = JSON.parse(find('#seal').textContent), sub = crypto.subtle
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0))
   const derive = async word => {                                          // the password never leaves the visitor's browser
@@ -12,16 +12,19 @@
   }
   const parsed = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve()
   const show = async html => { await parsed; document.open(); document.write(html); document.close() }      // written any earlier, the page would be added to this one instead of replacing it
-  const store = v => { try { v ? localStorage.setItem(KEPT, v) : localStorage.removeItem(KEPT) } catch { } }
-  let kept, busy = false
-  try { kept = localStorage.getItem(KEPT) } catch { }
-  if (kept) (async () => show(await read(bytes(kept))))().catch(() => { store(); root.classList.remove('known'); field.focus() })
+  /* the browser keeps the key, never the password, and forgets it one week after the password was entered */
+  const keep = raw => { try { localStorage.setItem(KEPT, JSON.stringify({ key: btoa(String.fromCharCode(...raw)), at: Date.now() })) } catch { } }
+  const kept = () => { try { const o = JSON.parse(localStorage.getItem(KEPT)); return Date.now() - o.at < WEEK ? bytes(o.key) : null } catch { return null } }
+  const ask = () => { try { localStorage.removeItem(KEPT) } catch { } root.classList.remove('known'); field.focus() }
+  const key = kept(); let busy = false
+  if (key) (async () => show(await read(key)))().catch(ask)
+  else if (root.classList.contains('known')) ask()
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return
     field.removeAttribute('aria-invalid')
     if (!field.value.trim()) { note.textContent = form.dataset.empty; return field.focus() }
     busy = true; note.textContent = form.dataset.wait
-    try { const raw = await derive(field.value), html = await read(raw); store(btoa(String.fromCharCode(...raw))); await show(html) }
+    try { const raw = await derive(field.value), html = await read(raw); keep(raw); await show(html) }
     catch { busy = false; note.textContent = form.dataset.wrong; field.setAttribute('aria-invalid', 'true'); field.select() }
   })
 })()

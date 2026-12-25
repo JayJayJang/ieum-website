@@ -20,6 +20,6 @@ A portrait saved as `assets/portrait.jpg` replaces the logo on the Record page.
 
 Saving a change on the `main` branch rebuilds the site and puts it online (`.github/workflows/pages.yml`).
 
-While `open` is `false`, every page asks for a password, and its content is in the file only encrypted. The password is the repository secret `SITE_PASSWORD` (Settings > Secrets and variables > Actions). After a change of the password, run the workflow again: Actions > Build and publish > Run workflow. Without a password nobody can open the site. While `open` is `true`, the site is public and the password is not used.
+While `open` is `false`, every page asks for a password, and its content is in the file only encrypted. The password is the repository secret `SITE_PASSWORD` (Settings > Secrets and variables > Actions). After a change of the password, run the workflow again: Actions > Build and publish > Run workflow. A visitor's browser remembers the key for one week (`src/gate.js`) and then asks for the password again. Without a password nobody can open the site. While `open` is `true`, the site is public and the password is not used.
 
 To build on your own computer with Node.js 22: `npm ci`, then `npm run build`. The finished site is in `dist/`.
