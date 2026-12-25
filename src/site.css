@@ -72,8 +72,10 @@ small,.small{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c
 /* first screen: --jw is the picture width; the numbers after it are shares of the picture taken from the render */
 .hero{position:relative;overflow:hidden;background:var(--c-lead);color:var(--c-on-lead);display:flex;flex-direction:column;min-height:100svh}
 .hero-text{position:relative;z-index:2;padding-top:calc(var(--bar) + var(--s6))}
-.hero h1{max-width:11.4em;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-weight:var(--fw-head)}
-:lang(ko) .hero h1{text-wrap:balance}
+.motto,.what{display:block}
+.motto{font-size:clamp(2.75rem,1.75rem + 5vw,6rem);line-height:1;letter-spacing:-.035em;font-weight:var(--fw-head)}     /* the headline breaks only after its comma */
+.motto span{display:inline-block;white-space:nowrap}
+.what{max-width:21em;margin-top:clamp(.75rem,.4rem + 1.4vw,1.75rem);font-size:clamp(1.1875rem,5.4vw,1.3125rem);line-height:1.28;letter-spacing:-.012em;font-weight:var(--fw-strong);text-wrap:balance}
 .hero .lead{max-width:24em;margin-top:var(--s4);font-size:var(--fs-lead);line-height:1.5}
 :lang(ko) .hero .lead{max-width:30em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-top:var(--s5)}
@@ -106,6 +108,7 @@ small,.small{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c
 @media (min-width:44rem){
   .hero-text{padding-top:calc(var(--bar) + var(--s8))}
   .hero .lead{margin-top:var(--s5)} .cta{margin-top:var(--s6)}
+  .what{font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem)}
   .stage{--jw:158vw;--jx:56vw;--top:.2813;--foot:.2537}
   .note{padding-bottom:var(--s6)} .note p{width:17rem}
 }

@@ -222,7 +222,7 @@ function home(L, b) {
   const H = HOME.hero, P = HOME.proof, Q = HOME.questions, here = dir('home', L)
   const hero = `<section class="hero on-lead">
 <div class="wrap hero-text">
-<h1>${H.h1[L]}</h1>
+<h1><span class="motto" lang="en">${H.key[L].split(/(?<=,) /).map(x => `<span>${amp(x)}</span>`).join(' ')}</span><span class="vh">: </span><span class="what">${H.h1[L]}</span></h1>
 <p class="lead">${H.sub[L]}</p>
 <p class="cta">${bookBtn(L, true)} <a class="more" href="${link(here, dir('record', L))}">${H.more[L]}</a></p>
 </div>
