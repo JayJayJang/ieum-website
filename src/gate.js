@@ -10,8 +10,9 @@
     const key = await sub.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
     return new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: bytes(seal.iv) }, key, bytes(seal.data)))
   }
-  const parsed = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve()
-  const show = async html => { await parsed; document.open(); document.write(html); document.close() }      // written any earlier, the page would be added to this one instead of replacing it
+  /* The real page replaces this one only once this one has loaded in full. Any earlier, the browser drops the script of the new page when it has to fetch it. */
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => { addEventListener('load', () => setTimeout(r), { once: true }); setTimeout(r, 8000) })
+  const show = async html => { await loaded; document.open(); document.write(html); document.close() }
   /* the browser keeps the key, never the password, and forgets it one week after the password was entered */
   const keep = raw => { try { localStorage.setItem(KEPT, JSON.stringify({ key: btoa(String.fromCharCode(...raw)), at: Date.now() })) } catch { } }
   const kept = () => { try { const o = JSON.parse(localStorage.getItem(KEPT)); return Date.now() - o.at < WEEK ? bytes(o.key) : null } catch { return null } }

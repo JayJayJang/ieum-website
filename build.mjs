@@ -3,6 +3,7 @@
 //   node build.mjs --preview  the same pages with links that name index.html, for viewers that do not open folders
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import sharp from 'sharp'
 import { buildMap, FRAME } from './lib/map.mjs'
 import { buildFonts } from './lib/fonts.mjs'
@@ -504,17 +505,23 @@ if (pic && !EMPTY) {                                                           /
   photo = { w: W, h: H }
 }
 const html = {}, closed = {}, seal = CLOSED && PASSWORD ? sealer(PASSWORD) : null, gateCss = fs.readFileSync(at('src/gate.css'), 'utf8'), gateJs = fs.readFileSync(at('src/gate.js'), 'utf8')
-for (const p of Object.keys(PAGES)) for (const L of LANGS) {
-  const f = dir(p, L) + 'index.html'
-  html[f] = page(p, L)
-  if (CLOSED) {
-    const here = dir(p, L), other = L === 'en' ? 'ko' : 'en', langLink = `<a class="lang" href="${link(here, dir(p, other))}" hreflang="${other}" lang="${other}">${other === 'ko' ? '한국어' : 'English'}</a>`
-    closed[f] = gate({ L, b: up(here), t: SITE.closed, name: SITE.name[L], email: SITE.email, logo: logo('lr'), langLink, sealed: seal && seal(html[f]), css: gateCss, js: gateJs })
-  }
-  fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), closed[f] ?? html[f])
+const every = f => { for (const p of Object.keys(PAGES)) for (const L of LANGS) f(dir(p, L) + 'index.html', p, L) }
+const close = (f, p, L) => {                                              // the password page, with the real page encrypted inside
+  const here = dir(p, L), other = L === 'en' ? 'ko' : 'en', langLink = `<a class="lang" href="${link(here, dir(p, other))}" hreflang="${other}" lang="${other}">${other === 'ko' ? '한국어' : 'English'}</a>`
+  closed[f] = gate({ L, b: up(here), t: SITE.closed, name: SITE.name[L], email: SITE.email, logo: logo('lr'), langLink, sealed: seal && seal(html[f]), css: gateCss, js: gateJs })
 }
+every((f, p, L) => { html[f] = page(p, L); if (CLOSED) close(f, p, L) })
 const small = await buildFonts({ root, out: OUT, pages: EMPTY ? closed : Object.fromEntries(Object.keys(html).map(f => [f, html[f] + (closed[f] ?? '')])) })
-fs.writeFileSync(path.join(OUT, 'css/site.css'), css.replace('/*SMALL*/', small))
+/* Browsers keep a file for ten minutes. Each link to a font, style or script therefore carries a mark of the file's content,
+   so that a page never runs with an older file from before the last change. */
+const marked = (text, file) => PREVIEW || !fs.existsSync(path.join(OUT, file)) ? text : text.replaceAll(file.split('/').pop(), m => `${m}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, file))).digest('hex').slice(0, 8)}`)
+const FONTS = ['fonts/ieum-sans-latin.woff2', 'fonts/ieum-sans-korean.woff2']
+fs.writeFileSync(path.join(OUT, 'css/site.css'), FONTS.reduce(marked, css.replace('/*SMALL*/', small)))
+const LINKED = [...FONTS, 'css/site.css', 'js/site.js']
+every((f, p, L) => {
+  html[f] = LINKED.reduce(marked, html[f]); if (CLOSED) { close(f, p, L); closed[f] = LINKED.reduce(marked, closed[f]) }
+  fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), closed[f] ?? html[f])
+})
 if (!PREVIEW) {
   const urls = Object.keys(PAGES).flatMap(p => LANGS.map(L => `<url><loc>${full(p, L)}</loc><lastmod>${SITE.checked}</lastmod>${LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${full(p, l)}"/>`).join('')}</url>`)).join('\n')
   if (!CLOSED) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
