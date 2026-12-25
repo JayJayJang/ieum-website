@@ -229,9 +229,10 @@ function home(L, b) {
 ${joint(L, b, H.picture[L])}
 <div class="wrap note"><p>${H.note[L]} <a href="${H.noteUrl}" ${out}>${H.noteSource[L]}</a></p></div>
 </section>`
+  const way = '<svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M19 6H2M7 1 2 6l5 5"/></svg>'   // a license runs either way: one arrow to each side
   const proof = `<section class="proof" id="license" aria-labelledby="license-h">
 <div class="wrap"><h2 id="license-h">${P.h2[L]}</h2></div>
-<div class="beam two" style="${beamVars('two')}" role="img" aria-label="${esc(P.picture[L])}"><div class="track">${beamImg('two', b, '(min-width:44rem) 143vw, 960px')}</div><p class="on l"><b>${P.left.name[L]}</b><span>${P.left.place[L]}</span></p><p class="on k"><b>${P.key[L]}</b></p><p class="on r"><b>${P.right.name[L]}</b><span>${P.right.place[L]}</span></p></div>
+<div class="beam two pair" style="${beamVars('two')}" role="img" aria-label="${esc(P.picture[L])}"><div class="track">${beamImg('two', b, '(min-width:44rem) 143vw, 960px')}</div><p class="on l"><b>${P.left.name[L]}</b><span>${P.left.place[L]}</span></p><p class="on k"><b>${way}${P.key[L]}${way}</b></p><p class="on r"><b>${P.right.name[L]}</b><span>${P.right.place[L]}</span></p></div>
 <div class="wrap proof-in"><div>${P.p.map(x => `<p>${x[L]}</p>`).join('')}<p><a class="go" href="${link(here, dir('record', L), 'career')}">${P.go[L]}</a></p>${src(P.source, L)}</div></div>
 </section>`
   const asks = `<section class="asks" id="questions" aria-labelledby="questions-h"><div class="wrap">
@@ -296,19 +297,22 @@ ${src(S.source, L)}
 }
 
 /* ---------- record ---------- */
+const aside = n => n.replace(/\([^)]*\)$/, m => `<wbr><span class="nb">${m}</span>`)      // a name in brackets moves to the next line as one piece
+const nextRows = `style="--rows:${Math.ceil(planned.length / 2)}"`                       // rows of the list when it runs in two columns
 const nextEvents = L => planned.map(e => {
   const name = C.names[e.name][L]
   const subj = fill(CT.askSubject[L], { e: name, m: monthY(e.start, L) })
-  return `<li data-end="${e.end}"><p><b>${name}</b><span>${C.cities[e.city][L]}, ${rangeY(e, L)}</span></p><a href="mailto:${SITE.email}?subject=${encodeURIComponent(subj)}">${CT.ask[L]}<span class="vh"> (${name})</span></a></li>`
+  return `<li data-end="${e.end}"><p><b>${aside(amp(name))}</b><span>${C.cities[e.city][L]}, <span class="nb">${rangeY(e, L)}</span></span></p><a href="mailto:${SITE.email}?subject=${encodeURIComponent(subj)}">${CT.ask[L]}<span class="vh"> (${amp(name)})</span></a></li>`
 }).join('')
 
 function conferences(L) {
   const R = CT, t = (k, o = {}) => fill(R[k][L], { ...facts, ...o })
   const cname = id => C.cities[id][L]
-  const ename = e => C.names[e.name][L]
+  const ename = e => amp(C.names[e.name][L])
   const inCity = id => count(attended, e => e.city === id)
   const inRegion = r => count(attended, e => C.cities[e.city].region === r)
-  const plan = Object.values(Object.fromEntries(planned.filter(e => !inCity(e.city) && routed(e.city)).map(e => [e.city, e])))       // planned cities JayJay has not been to for an event yet
+  const close = id => cityIds.some(k => routed(k) && Math.hypot(map.pts[k][0] - map.pts[id][0], map.pts[k][1] - map.pts[id][1]) < 25)   // Suzhou next to Shanghai: its line would lie on the other one
+  const plan = Object.values(Object.fromEntries(planned.filter(e => !inCity(e.city) && routed(e.city) && !close(e.city)).map(e => [e.city, e])))       // planned cities JayJay has not been to for an event yet
   const pick = (attr, id, label, n, cls = '') => `<button type="button" class="pick${cls}" data-${attr}="${id}" aria-pressed="false"><span class="t">${label}</span> <em>${n}</em></button>`
   const types = [['all', facts.n], ['business', facts.p], ['scientific', facts.s]].map(([id, n]) => pick('type', id, R.types[id][L], n)).join('')
 
@@ -328,7 +332,7 @@ function conferences(L) {
     const role = e.role === 'speaker' ? `<span class="sp"> </span><small>${R.role.speaker[L]}, <a href="${e.link}" ${out}>${R.rolePage[L]}</a></small>` : ''
     const country = C.cities[e.city].country[L], named = country !== cname(e.city) && country !== '한국'   // Korean readers know where Seoul is
     const y = e.start.slice(0, 4)
-    return `<tr class="row" role="row" data-k="${type2(e.type)}" data-c="${e.city}" data-r="${C.cities[e.city].region}"${recentYears.includes(y) ? '' : ' data-old'}><td class="d" role="cell"><time datetime="${e.start}">${range(e, L)}</time></td><td class="n" role="cell">${ename(e).replace(/\([^)]*\)$/, m => `<wbr><span class="nb">${m}</span>`)}${role}</td><td class="c" role="cell">${cname(e.city)}${named ? `<span class="ctry">, ${country}</span>` : ''}</td><td class="k" role="cell">${R.typeCell[e.type][L]}</td></tr>`
+    return `<tr class="row" role="row" data-k="${type2(e.type)}" data-c="${e.city}" data-r="${C.cities[e.city].region}"${recentYears.includes(y) ? '' : ' data-old'}><td class="d" role="cell"><time datetime="${e.start}">${range(e, L)}</time></td><td class="n" role="cell">${aside(ename(e))}${role}</td><td class="c" role="cell">${cname(e.city)}${named ? `<span class="ctry">, ${country}</span>` : ''}</td><td class="k" role="cell">${R.typeCell[e.type][L]}</td></tr>`
   }
   const groups = years.map(y => `<tbody role="rowgroup"><tr class="year" role="row"><th role="rowheader" scope="rowgroup" colspan="4">${L === 'ko' ? y + '년' : y}</th></tr>${attended.filter(e => e.start.startsWith(y)).map(row).join('')}</tbody>`).join('\n')
   const older = count(attended, e => !recentYears.includes(e.start.slice(0, 4)))
@@ -339,7 +343,7 @@ function conferences(L) {
 <div class="wrap">
 <div class="conf-top">
 ${whole(`<div class="conf-head"><h2 id="conferences-h">${t('h2')}</h2><p>${t('intro')} <small>${t('total')}</small></p><p>${t('contacts')} <small>${t('contactsSource')}</small></p></div>`)}
-<div class="next"><h3>${t('next')}</h3><ul>${nextEvents(L)}</ul><p class="small">${fill(R.write[L], { e: `<a href="mailto:${SITE.email}">${SITE.email}</a>` })}</p></div>
+<div class="next"><h3>${t('next')}</h3><ul ${nextRows}>${nextEvents(L)}</ul><p class="small">${fill(R.write[L], { e: `<a href="mailto:${SITE.email}">${SITE.email}</a>` })}</p></div>
 </div>
 </div>
 <div class="map" role="img" aria-label="${esc(t('mapLabel'))}"><svg viewBox="${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}" aria-hidden="true" focusable="false"><g><path class="land" d="${map.land}"/>${routes}</g></svg>${pts}${seoul}</div>

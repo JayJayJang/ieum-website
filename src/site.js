@@ -23,7 +23,9 @@
   /* anything with an end date leaves the page once that date has passed */
   const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)      // date in Korea
   $$('[data-end]').forEach(el => { if (el.dataset.end < today) el.remove() })
-  const next = $('.next'); if (next && !$('li', next)) next.remove()
+  const next = $('.next'), ahead = next ? $$('li', next).length : 0
+  if (next && !ahead) next.remove()
+  else if (next) $('ul', next).style.setProperty('--rows', Math.ceil(ahead / 2))
 
   /* header: teal over a teal first screen, white after it; menu on small screens */
   const bar = $('.bar'), hero = $('.hero'), menu = $('#menu'), menuBtn = $('.menu-btn')

@@ -18,7 +18,9 @@
     "singapore":     {"lon": 103.8198, "lat": 1.3521, "region": "as", "en": "Singapore", "ko": "싱가포르", "country": {"en": "Singapore", "ko": "싱가포르"}},
     "yokohama":      {"lon": 139.638, "lat": 35.4437, "region": "as", "en": "Yokohama", "ko": "요코하마", "country": {"en": "Japan", "ko": "일본"}},
     "seoul":         {"lon": 126.978, "lat": 37.5665, "region": "as", "en": "Seoul", "ko": "서울", "country": {"en": "South Korea", "ko": "한국"}},
-    "goyang":        {"lon": 126.832, "lat": 37.6584, "region": "as", "en": "Goyang", "ko": "고양", "country": {"en": "South Korea", "ko": "한국"}}
+    "goyang":        {"lon": 126.832, "lat": 37.6584, "region": "as", "en": "Goyang", "ko": "고양", "country": {"en": "South Korea", "ko": "한국"}},
+    "jeju":          {"lon": 126.5312, "lat": 33.4996, "region": "as", "en": "Jeju", "ko": "제주", "country": {"en": "South Korea", "ko": "한국"}},
+    "suzhou":        {"lon": 120.5853, "lat": 31.2989, "region": "as", "en": "Suzhou", "ko": "쑤저우", "country": {"en": "China", "ko": "중국"}}
   },
   "names": {
     "bio-europe":   {"en": "BIO-Europe", "ko": "바이오유럽(BIO-Europe)"},
@@ -41,10 +43,20 @@
     "bix":         {"en": "BIOPLUS-INTERPHEX KOREA (BIX)", "ko": "바이오플러스-인터펙스 코리아(BIX)"},
     "kddf":        {"en": "KDDF Global Biotech Showcase", "ko": "KDDF 글로벌 바이오텍 쇼케이스"},
     "goiw":        {"en": "Global Open Innovation Week", "ko": "글로벌 오픈이노베이션 위크"},
-    "k-beauty-expo": {"en": "K-Beauty Expo Korea", "ko": "K-뷰티엑스포 코리아"}
+    "k-beauty-expo": {"en": "K-Beauty Expo Korea", "ko": "K-뷰티엑스포 코리아"},
+    "hankyung":     {"en": "Hankyung Bio Insight Forum", "ko": "한경바이오인사이트포럼"},
+    "biochina-suzhou": {"en": "BIOCHINA", "ko": "바이오차이나(BIOCHINA)"},
+    "east-west":    {"en": "East-West Biopharma Summit", "ko": "이스트웨스트 바이오파마 서밋"},
+    "korea-pharm":  {"en": "KOREA PHARM & BIO", "ko": "국제의약품·바이오산업전(KOREA PHARM & BIO)"}
   },
   "events": [
     {"name": "jpm", "city": "san-francisco", "start": "2027-01-11", "end": "2027-01-14", "type": "partnering", "planned": true},
+    {"name": "hankyung", "city": "jeju", "start": "2027-02-24", "end": "2027-02-26", "type": "partnering", "planned": true},
+    {"name": "biochina-suzhou", "city": "suzhou", "start": "2027-03-10", "end": "2027-03-12", "type": "partnering", "planned": true},
+    {"name": "east-west", "city": "seoul", "start": "2027-03-15", "end": "2027-03-17", "type": "partnering", "planned": true},
+    {"name": "korea-pharm", "city": "goyang", "start": "2027-04-20", "end": "2027-04-23", "type": "trade", "planned": true},
+    {"name": "chinabio", "city": "shanghai", "start": "2027-04-27", "end": "2027-04-29", "type": "partnering", "planned": true},
+    {"name": "bio-korea", "city": "seoul", "start": "2027-04-28", "end": "2027-04-30", "type": "partnering", "planned": true},
     {"name": "bio", "city": "philadelphia", "start": "2027-06-07", "end": "2027-06-10", "type": "partnering", "planned": true},
 
     {"name": "bio-europe", "city": "cologne", "start": "2026-11-09", "end": "2026-11-11", "type": "partnering"},

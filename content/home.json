@@ -36,12 +36,12 @@
       "ko": "장지웅 대표는 이음을 세우기 전 해외 기술이전을 이끌었습니다"
     },
     "picture": {
-      "en": "Two timbers, one marked Korean biotech, licensor, and the other Overseas pharma, licensee, locked together by a gold key marked License.",
-      "ko": "‘국내 바이오텍, 라이선서’라고 적힌 목재와 ‘해외 제약사, 라이선시’라고 적힌 목재를 ‘라이선스’라고 적힌 금색 나비장이 잇고 있는 그림."
+      "en": "Two timbers, one marked Korean biopharma and the other Overseas biopharma, locked together by a gold key marked License with an arrow pointing each way. Either side can be the licensor or the licensee.",
+      "ko": "‘국내 제약·바이오’라고 적힌 목재와 ‘해외 제약·바이오’라고 적힌 목재를 ‘라이선스’라고 적힌 금색 나비장이 잇고 있는 그림. 나비장에는 양쪽을 가리키는 화살표가 있으며, 어느 쪽이든 라이선서나 라이선시가 될 수 있습니다."
     },
-    "left": { "name": { "en": "Korean biotech", "ko": "국내 바이오텍" }, "place": { "en": "Licensor", "ko": "라이선서" } },
+    "left": { "name": { "en": "Korean biopharma", "ko": "국내 제약·바이오" }, "place": { "en": "Licensor or licensee", "ko": "라이선서 또는 라이선시" } },
     "key": { "en": "License", "ko": "라이선스" },
-    "right": { "name": { "en": "Overseas pharma", "ko": "해외 제약사" }, "place": { "en": "Licensee", "ko": "라이선시" } },
+    "right": { "name": { "en": "Overseas biopharma", "ko": "해외 제약·바이오" }, "place": { "en": "Licensee or licensor", "ko": "라이선시 또는 라이선서" } },
     "p": [
       {
         "en": "A Korean biotech licensed an asset to a pharmaceutical company abroad, and JayJay led the deal on the biotech’s side.",
