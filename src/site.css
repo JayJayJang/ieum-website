@@ -174,6 +174,9 @@ html:not(.js) :is(.regions,.filter,.older){display:none}
 .pt.seoul{z-index:3}
 .pt.seoul i{width:calc(30px*var(--k) + 4px);height:calc(20px*var(--k) + 3px);border-radius:0;background:var(--c-choice);clip-path:polygon(0 0,50% 32%,100% 0,100% 100%,50% 68%,0 100%);transform:translate(-50%,-50%) rotate(-16deg)}
 .pt.seoul b{opacity:1;font-weight:var(--fw-strong);left:-3px;top:14px}
+.pt.seoul.hot i{background:var(--c-text)}
+.pt.beside b{top:-5px}
+.pt.seoul.sel i{width:calc(37px*var(--k) + 5px);height:calc(25px*var(--k) + 4px)}
 .map-note{margin-top:var(--s3)}
 
 .regions{display:grid;margin-top:var(--s4)}

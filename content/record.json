@@ -1,8 +1,8 @@
 {
   "title": { "en": "Record | IEUM Value Creator", "ko": "주요 이력 | 이음밸류크리에이터" },
   "description": {
-    "en": "What you can check about IEUM: JayJay Jang’s career since 2015, his talks, and {n} conferences in {c} cities.",
-    "ko": "이음에 대해 직접 확인할 수 있는 이력. 2015년부터 이어진 장지웅 대표의 경력과 강의, {c}개 도시의 콘퍼런스 {n}차례."
+    "en": "What you can check about IEUM: JayJay Jang’s career since 2015, his talks, and {n} conferences from {y} to {z}.",
+    "ko": "이음에 대해 직접 확인할 수 있는 이력. 2015년부터 이어진 장지웅 대표의 경력과 강의, {y}년부터 {z}년까지의 콘퍼런스 {n}개."
   },
   "h1": { "en": "Ten years inside pharma and biotech came before IEUM", "ko": "이음을 세우기 전, 제약·바이오 현장에서 10년을 일했습니다" },
   "lead": {

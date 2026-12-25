@@ -1,11 +1,15 @@
 {
   "h2": {
-    "en": "JayJay Jang has attended {n} conferences in {c} cities since {y}",
-    "ko": "장지웅 대표는 {y}년부터 {c}개 도시에서 콘퍼런스에 {n}차례 참석했습니다"
+    "en": "JayJay Jang has attended 100+ conferences",
+    "ko": "장지웅 대표는 콘퍼런스에 100차례 이상 참석했습니다"
   },
   "intro": {
-    "en": "That is {p} partnering or trade events and {s} scientific meetings.",
-    "ko": "{n}차례 가운데 {p}차례는 파트너링·전시 행사, {s}차례는 학술 행사였습니다."
+    "en": "The list below covers {y} to {z}: {n} conferences held in {c} cities. Of these, {p} were partnering or trade events and {s} were scientific meetings.",
+    "ko": "아래 목록은 {y}년부터 {z}년까지 {c}개 도시에서 열린 콘퍼런스 {n}개입니다. 파트너링·전시 행사가 {p}개, 학술 행사가 {s}개입니다."
+  },
+  "total": {
+    "en": "100+: JayJay Jang’s own count of all years, December 2026",
+    "ko": "100차례 이상: 장지웅 대표가 집계한 전체 참석 횟수, 2026년 12월"
   },
   "contacts": {
     "en": "IEUM’s contact list holds about 380 people at more than 320 organizations in over 20 countries.",
@@ -78,8 +82,8 @@
     }
   },
   "mapLabel": {
-    "en": "Map of the shortest routes from Seoul to the {c} cities listed below the map.",
-    "ko": "서울에서 아래 {c}개 도시까지의 최단 경로를 그린 지도."
+    "en": "Map of the shortest routes from Seoul to {r} other cities in the list below.",
+    "ko": "서울에서 아래 목록의 다른 {r}개 도시까지 최단 경로를 그린 지도."
   },
   "mapNote": {
     "en": "Lines are the shortest routes from Seoul.",
@@ -102,8 +106,8 @@
     "ko": "이전 콘퍼런스 {k}개 더 보기"
   },
   "empty": {
-    "en": "JayJay has not attended a {t} conference in {p}.",
-    "ko": "{p}에서 참석한 {t} 행사는 없습니다."
+    "en": "The list has no {t} conference in {p}.",
+    "ko": "{p}에서 열린 {t} 행사는 목록에 없습니다."
   },
   "emptyAct": {
     "en": "Show every conference in {p}",
@@ -141,15 +145,11 @@
     "speaker": {
       "en": "Speaker",
       "ko": "연사"
-    },
-    "online": {
-      "en": "Joined online",
-      "ko": "온라인 참가"
     }
   },
   "source": {
-    "en": "Dates and cities: public event pages and organizers’ emails, checked {d}. Attendance: IEUM’s own records.",
-    "ko": "일정과 도시는 공개 행사 페이지와 주최 측 이메일에서 {d}에 확인했습니다. 참석 여부는 이음 자체 기록을 따랐습니다."
+    "en": "Dates and cities: public event pages and organizers’ emails, as of {d}. Attendance: IEUM’s own records.",
+    "ko": "일정과 도시는 공개 행사 페이지와 주최 측 이메일에서 확인했습니다({d} 기준). 참석 여부는 이음 자체 기록을 따랐습니다."
   },
   "mapPlan": {
     "en": "The dashed line is {c}, planned for {m}.",

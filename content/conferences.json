@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "cities": {
     "san-diego":     {"lon": -117.1611, "lat": 32.7157, "region": "na", "en": "San Diego", "ko": "샌디에이고", "country": {"en": "US", "ko": "미국"}},
     "san-francisco": {"lon": -122.4194, "lat": 37.7749, "region": "na", "en": "San Francisco", "ko": "샌프란시스코", "country": {"en": "US", "ko": "미국"}},
@@ -8,17 +8,17 @@
     "philadelphia":  {"lon": -75.1652, "lat": 39.9526, "region": "na", "en": "Philadelphia", "ko": "필라델피아", "country": {"en": "US", "ko": "미국"}},
     "basel":         {"lon": 7.5886, "lat": 47.5596, "region": "eu", "en": "Basel", "ko": "바젤", "country": {"en": "Switzerland", "ko": "스위스"}},
     "cologne":       {"lon": 6.9603, "lat": 50.9375, "region": "eu", "en": "Cologne", "ko": "쾰른", "country": {"en": "Germany", "ko": "독일"}},
-    "leipzig":       {"lon": 12.3731, "lat": 51.3397, "region": "eu", "en": "Leipzig", "ko": "라이프치히", "country": {"en": "Germany", "ko": "독일"}},
     "lisbon":        {"lon": -9.1393, "lat": 38.7223, "region": "eu", "en": "Lisbon", "ko": "리스본", "country": {"en": "Portugal", "ko": "포르투갈"}},
     "london":        {"lon": -0.1276, "lat": 51.5072, "region": "eu", "en": "London", "ko": "런던", "country": {"en": "UK", "ko": "영국"}},
     "milan":         {"lon": 9.19, "lat": 45.4642, "region": "eu", "en": "Milan", "ko": "밀라노", "country": {"en": "Italy", "ko": "이탈리아"}},
-    "munich":        {"lon": 11.582, "lat": 48.1351, "region": "eu", "en": "Munich", "ko": "뮌헨", "country": {"en": "Germany", "ko": "독일"}},
     "stockholm":     {"lon": 18.0686, "lat": 59.3293, "region": "eu", "en": "Stockholm", "ko": "스톡홀름", "country": {"en": "Sweden", "ko": "스웨덴"}},
     "vienna":        {"lon": 16.3738, "lat": 48.2082, "region": "eu", "en": "Vienna", "ko": "빈", "country": {"en": "Austria", "ko": "오스트리아"}},
     "riyadh":        {"lon": 46.6753, "lat": 24.7136, "region": "as", "en": "Riyadh", "ko": "리야드", "country": {"en": "Saudi Arabia", "ko": "사우디아라비아"}},
     "shanghai":      {"lon": 121.4737, "lat": 31.2304, "region": "as", "en": "Shanghai", "ko": "상하이", "country": {"en": "China", "ko": "중국"}},
     "singapore":     {"lon": 103.8198, "lat": 1.3521, "region": "as", "en": "Singapore", "ko": "싱가포르", "country": {"en": "Singapore", "ko": "싱가포르"}},
-    "yokohama":      {"lon": 139.638, "lat": 35.4437, "region": "as", "en": "Yokohama", "ko": "요코하마", "country": {"en": "Japan", "ko": "일본"}}
+    "yokohama":      {"lon": 139.638, "lat": 35.4437, "region": "as", "en": "Yokohama", "ko": "요코하마", "country": {"en": "Japan", "ko": "일본"}},
+    "seoul":         {"lon": 126.978, "lat": 37.5665, "region": "as", "en": "Seoul", "ko": "서울", "country": {"en": "South Korea", "ko": "한국"}},
+    "goyang":        {"lon": 126.832, "lat": 37.6584, "region": "as", "en": "Goyang", "ko": "고양", "country": {"en": "South Korea", "ko": "한국"}}
   },
   "names": {
     "bio-europe":   {"en": "BIO-Europe", "ko": "바이오유럽(BIO-Europe)"},
@@ -35,14 +35,23 @@
     "adc":          {"en": "World ADC London", "ko": "월드 ADC 런던(World ADC London)"},
     "amr":          {"en": "AMR Conference", "ko": "AMR 콘퍼런스"},
     "phage":        {"en": "Bacteriophage Therapy Summit", "ko": "박테리오파지 치료 서밋"},
-    "rgmbs":        {"en": "Riyadh Global Medical Biotechnology Summit", "ko": "리야드 글로벌 의료 바이오테크 서밋"}
+    "rgmbs":        {"en": "Riyadh Global Medical Biotechnology Summit", "ko": "리야드 글로벌 의료 바이오테크 서밋"},
+    "wclc":        {"en": "World Conference on Lung Cancer (WCLC)", "ko": "세계폐암학회 연례학술대회(WCLC)"},
+    "bio-korea":   {"en": "BIO KOREA", "ko": "바이오 코리아(BIO KOREA)"},
+    "bix":         {"en": "BIOPLUS-INTERPHEX KOREA (BIX)", "ko": "바이오플러스-인터펙스 코리아(BIX)"},
+    "kddf":        {"en": "KDDF Global Biotech Showcase", "ko": "KDDF 글로벌 바이오텍 쇼케이스"},
+    "goiw":        {"en": "Global Open Innovation Week", "ko": "글로벌 오픈이노베이션 위크"},
+    "k-beauty-expo": {"en": "K-Beauty Expo Korea", "ko": "K-뷰티엑스포 코리아"}
   },
   "events": [
     {"name": "jpm", "city": "san-francisco", "start": "2027-01-11", "end": "2027-01-14", "type": "partnering", "planned": true},
     {"name": "bio", "city": "philadelphia", "start": "2027-06-07", "end": "2027-06-10", "type": "partnering", "planned": true},
 
     {"name": "bio-europe", "city": "cologne", "start": "2026-11-09", "end": "2026-11-11", "type": "partnering"},
+    {"name": "k-beauty-expo", "city": "goyang", "start": "2026-10-15", "end": "2026-10-17", "type": "trade"},
     {"name": "cphi", "city": "milan", "start": "2026-10-06", "end": "2026-10-08", "type": "trade"},
+    {"name": "wclc", "city": "seoul", "start": "2026-09-12", "end": "2026-09-15", "type": "scientific"},
+    {"name": "goiw", "city": "seoul", "start": "2026-09-09", "end": "2026-09-11", "type": "partnering"},
     {"name": "asiabio", "city": "singapore", "start": "2026-09-01", "end": "2026-09-02", "type": "partnering", "role": "speaker", "link": "https://informaconnect.com/asia-bio-partnering-forum/speakers/jayjay-jang/"},
     {"name": "bio", "city": "san-diego", "start": "2026-06-22", "end": "2026-06-25", "type": "partnering"},
     {"name": "biochina", "city": "san-diego", "start": "2026-06-21", "end": "2026-06-21", "type": "partnering"},
@@ -51,29 +60,22 @@
     {"name": "aacr", "city": "san-diego", "start": "2026-04-17", "end": "2026-04-22", "type": "scientific"},
     {"name": "phage", "city": "london", "start": "2026-03-24", "end": "2026-03-26", "type": "scientific"},
     {"name": "bio-europe-spring", "city": "lisbon", "start": "2026-03-23", "end": "2026-03-25", "type": "partnering"},
-    {"name": "amr", "city": "basel", "start": "2026-03-03", "end": "2026-03-04", "type": "scientific", "role": "online"},
+    {"name": "amr", "city": "basel", "start": "2026-03-03", "end": "2026-03-04", "type": "scientific"},
     {"name": "jpm", "city": "san-francisco", "start": "2026-01-12", "end": "2026-01-15", "type": "partnering"},
 
     {"name": "bio-europe", "city": "vienna", "start": "2025-11-03", "end": "2025-11-05", "type": "partnering"},
+    {"name": "bix", "city": "seoul", "start": "2025-10-15", "end": "2025-10-17", "type": "trade"},
     {"name": "biojapan", "city": "yokohama", "start": "2025-10-08", "end": "2025-10-10", "type": "partnering"},
     {"name": "bio", "city": "boston", "start": "2025-06-16", "end": "2025-06-19", "type": "partnering"},
+    {"name": "kddf", "city": "seoul", "start": "2025-05-27", "end": "2025-05-28", "type": "partnering"},
+    {"name": "bio-korea", "city": "seoul", "start": "2025-05-07", "end": "2025-05-09", "type": "partnering"},
     {"name": "adc", "city": "london", "start": "2025-03-03", "end": "2025-03-06", "type": "scientific"},
     {"name": "jpm", "city": "san-francisco", "start": "2025-01-13", "end": "2025-01-16", "type": "partnering"},
 
     {"name": "rgmbs", "city": "riyadh", "start": "2024-11-10", "end": "2024-11-12", "type": "scientific"},
     {"name": "bio-europe", "city": "stockholm", "start": "2024-11-04", "end": "2024-11-06", "type": "partnering"},
     {"name": "biojapan", "city": "yokohama", "start": "2024-10-09", "end": "2024-10-11", "type": "partnering"},
-    {"name": "aacr", "city": "san-diego", "start": "2024-04-05", "end": "2024-04-10", "type": "scientific"},
-
-    {"name": "bio-europe", "city": "munich", "start": "2023-11-06", "end": "2023-11-08", "type": "partnering"},
-    {"name": "biojapan", "city": "yokohama", "start": "2023-10-11", "end": "2023-10-13", "type": "partnering"},
-    {"name": "chinabio", "city": "shanghai", "start": "2023-09-20", "end": "2023-09-21", "type": "partnering"},
-    {"name": "bio", "city": "boston", "start": "2023-06-05", "end": "2023-06-08", "type": "partnering"},
-    {"name": "bio-europe-spring", "city": "basel", "start": "2023-03-20", "end": "2023-03-22", "type": "partnering"},
-    {"name": "jpm", "city": "san-francisco", "start": "2023-01-09", "end": "2023-01-12", "type": "partnering"},
-
-    {"name": "bio-europe", "city": "leipzig", "start": "2022-10-24", "end": "2022-10-26", "type": "partnering"},
-    {"name": "bio", "city": "san-diego", "start": "2022-06-13", "end": "2022-06-16", "type": "partnering"},
-    {"name": "asco", "city": "chicago", "start": "2022-06-03", "end": "2022-06-07", "type": "scientific"}
+    {"name": "bio", "city": "san-diego", "start": "2024-06-03", "end": "2024-06-06", "type": "partnering"},
+    {"name": "aacr", "city": "san-diego", "start": "2024-04-05", "end": "2024-04-10", "type": "scientific"}
   ]
 }

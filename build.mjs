@@ -38,7 +38,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const plain = s => String(s).replace(/<[^>]+>/g, '')
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? stop(`a text uses {${k}}, which has no value here: "${s}"`))
 // words that must not part at a line end: Korean pairs, and dates in both languages
-const TOGETHER = /전 세계|첫 100일|첫 상담|세 가지|네 곳|장지웅 대표|임상 1|LinkedIn 프로필|Confidential 덱|Managing Director|Growth Portfolio|(?:\d{4}년 )?\d{1,2}월 \d{1,2}일|\d{4}년 \d{1,2}월|(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?!\d)|Korea Regulatory/g
+const TOGETHER = /전 세계|\d+개 도시|첫 100일|첫 상담|세 가지|네 곳|장지웅 대표|임상 1|LinkedIn 프로필|Confidential 덱|Managing Director|Growth Portfolio|(?:\d{4}년 )?\d{1,2}월 \d{1,2}일|\d{4}년 \d{1,2}월|(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?!\d)|Korea Regulatory/g
 const whole = h => h.replace(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<[^>]+>)|([^<]+)/g, (_, tag, t) => tag ?? t.replace(TOGETHER, m => m.replace(/ /g, '\u00a0')).replace(/[\w가-힣]+(?:[-·][\w가-힣]+)+|\d–\d상|Wisconsin–Madison/g, '<span class="nb">$&</span>'))
 const amp = s => s.replace(/&(?!\w+;|#)/g, '&amp;')
 const out = 'target="_blank" rel="noopener"'
@@ -85,6 +85,7 @@ for (const e of C.events) {
   if (!C.cities[e.city]) stop(`${who} is in "${e.city}", which is not listed under "cities".`)
   if (!DAY.test(e.start) || !DAY.test(e.end) || e.end < e.start) stop(`${who} needs a start and an end written like 2027-01-31.`)
   if (!TYPES.includes(e.type)) stop(`${who} needs a type: ${TYPES.join(', ')}.`)
+  if (e.role && (e.role !== 'speaker' || !e.link)) stop(`${who} has a role that the list cannot show. Use "role": "speaker" with a "link" to the organizer's page, or leave it out.`)
 }
 for (const i of INS.monthly.issues) if (!DAY.test(i.from) || !DAY.test(i.to) || !/^\d{4}-\d{2}$/.test(i.month) || !i.url) stop(`content/insights.json: the issue ${i.month} needs its month like 2027-01, its from and to like 2027-01-15, and its url.`)
 const type2 = t => t === 'scientific' ? 'scientific' : 'business'
@@ -93,13 +94,19 @@ const planned = C.events.filter(e => e.planned).sort((a, b) => a.start < b.start
 const cityIds = [...new Set(attended.map(e => e.city))]
 const count = (list, f) => list.filter(f).length
 const facts = {
-  n: attended.length, c: cityIds.length, y: Math.min(...attended.map(e => +e.start.slice(0, 4))),
+  n: attended.length, c: cityIds.length, y: Math.min(...attended.map(e => +e.start.slice(0, 4))), z: Math.max(...attended.map(e => +e.start.slice(0, 4))),
   p: count(attended, e => e.type !== 'scientific'), s: count(attended, e => e.type === 'scientific'),
 }
-const RECENT = 2            // years shown before "earlier"
+const RECENT = 3            // years shown in the list; older ones wait behind a button
 const years = [...new Set(attended.map(e => e.start.slice(0, 4)))].sort().reverse()
 const recentYears = years.slice(0, RECENT)
 const map = buildMap(C.cities)
+/* Every route starts in Seoul, so Seoul has its own mark and no route. That mark covers the other Korean cities at every size of the map,
+   so they share it, and their names show when they are pointed at or chosen in the list. */
+const SEOUL = 'seoul'
+const beside = id => id !== SEOUL && C.cities[id].country.en === 'South Korea'
+const routed = id => id !== SEOUL && !beside(id)
+facts.r = cityIds.filter(routed).length
 const LABEL = { 'san-diego': 'down', 'san-francisco': 'left', boston: 'up', chicago: 'left', philadelphia: 'down', basel: 'left', cologne: 'up', leipzig: 'right', lisbon: 'down', london: 'left', milan: 'left', munich: 'down', stockholm: 'up', vienna: 'right', riyadh: 'down', shanghai: 'left', singapore: 'left', yokohama: 'right' }
 // cities whose names fit on the whole map, and cities whose names also fit on a phone after zooming in
 const WIDE = new Set(['san-diego', 'san-francisco', 'boston', 'chicago', 'philadelphia', 'lisbon', 'london', 'stockholm', 'riyadh', 'shanghai', 'singapore', 'yokohama'])
@@ -135,10 +142,12 @@ function placeNames(ids, name, visits, seoulName) {
     return ![...seoul(f), ...ids.filter(o => o !== id).map(o => dot(o, f)), ...shown.map(o => label(o, near(o) && f.near ? near(o) : out[o].side, f))].some(b => meet(a, b))
   }
   const near = o => o === 'san-francisco' && 'right'
+  const whole = [960, 1024, 1200, 1440, 1920].map(W => frame(W, 3.02, 1))
   const fresh = ids.filter(id => !LABEL[id])
   const covered = Object.keys(out).filter(o => {                          // a name placed by hand moves only if it would now cover a new dot
     const news = fresh.filter(n => C.cities[n].region === C.cities[o].region), v = VIEW[C.cities[o].region]
     return [frame(704, 2.8, .8, v), frame(1440, 3.02, 1, v)].some(f => news.some(n => meet(label(o, near(o) || out[o].side, f), dot(n, f))))
+      || out[o].also.includes('wide') && whole.some(f => fresh.some(n => meet(label(o, out[o].side, f), dot(n, f))))
   })
   covered.forEach(o => delete out[o])
   for (const id of [...covered, ...fresh]) {
@@ -146,7 +155,7 @@ function placeNames(ids, name, visits, seoulName) {
     const zoom = (W, asp, k) => ({ ...frame(W, asp, k, VIEW[region]), near: true })
     const side = f => ['right', 'left', 'up', 'down'].find(s => free(id, s, f, same)), tablet = side(zoom(704, 2.8, .8)), desk = tablet || side(zoom(1200, 3.02, 1))
     out[id] = { side: desk || 'right', also: tablet ? [] : [desk ? 'late' : 'tight'] }
-    if (desk && free(id, desk, frame(960, 3.02, 1), has('wide'))) out[id].also.push('wide')
+    if (desk && whole.every(f => free(id, desk, f, has('wide')))) out[id].also.push('wide')
     if (desk && free(id, desk, zoom(360, 2.6, .62), has('narrow').filter(o => same.includes(o)))) out[id].also.push('narrow')
   }
   return out
@@ -298,25 +307,27 @@ function conferences(L) {
   const ename = e => C.names[e.name][L]
   const inCity = id => count(attended, e => e.city === id)
   const inRegion = r => count(attended, e => C.cities[e.city].region === r)
-  const plan = Object.values(Object.fromEntries(planned.filter(e => !inCity(e.city)).map(e => [e.city, e])))       // planned cities JayJay has not been to for an event yet
+  const plan = Object.values(Object.fromEntries(planned.filter(e => !inCity(e.city) && routed(e.city)).map(e => [e.city, e])))       // planned cities JayJay has not been to for an event yet
   const pick = (attr, id, label, n, cls = '') => `<button type="button" class="pick${cls}" data-${attr}="${id}" aria-pressed="false"><span class="t">${label}</span> <em>${n}</em></button>`
   const types = [['all', facts.n], ['business', facts.p], ['scientific', facts.s]].map(([id, n]) => pick('type', id, R.types[id][L], n)).join('')
 
-  const routes = cityIds.concat(plan.map(e => e.city)).map(id => `<path class="route${inCity(id) ? '' : ' plan'}" data-c="${id}" data-r="${C.cities[id].region}"${inCity(id) ? '' : ` data-end="${plan.find(e => e.city === id).end}"`} d="${map.routes[id]}"/>`).join('')
-  const all = cityIds.concat(plan.map(e => e.city)), place = placeNames(all, cname, inCity, R.seoul?.[L] ?? '')
+  const all = cityIds.filter(routed).concat(plan.map(e => e.city)), place = placeNames(all, cname, inCity, R.seoul?.[L] ?? '')
+  const routes = all.map(id => `<path class="route${inCity(id) ? '' : ' plan'}" data-c="${id}" data-r="${C.cities[id].region}"${inCity(id) ? '' : ` data-end="${plan.find(e => e.city === id).end}"`} d="${map.routes[id]}"/>`).join('')
   const pts = all.map(id => {
     const [x, y] = map.pts[id], n = inCity(id)
     return `<span class="pt${n ? '' : ' plan'}${place[id].also.map(c => ' ' + c).join('')}" data-c="${id}" data-r="${C.cities[id].region}"${n ? '' : ` data-end="${plan.find(e => e.city === id).end}"`} style="--x:${x};--y:${y};--n:${SIZE(n)}px"><i></i><b class="${place[id].side}${id === 'san-francisco' ? ' n-right' : ''}">${cname(id)}</b></span>`
-  }).join('')
+  }).join('') + cityIds.filter(beside).map(id => `<span class="pt beside tight" data-c="${id}" data-r="${C.cities[id].region}" style="--x:${map.seoul[0]};--y:${map.seoul[1]};--n:34px"><b class="left">${cname(id)}</b></span>`).join('')
+  const seoul = `<span class="pt seoul"${inCity(SEOUL) ? ` data-c="${SEOUL}" data-r="${C.cities[SEOUL].region}"` : ''} style="--x:${map.seoul[0]};--y:${map.seoul[1]}"><i></i><b>${t('seoul')}</b></span>`
   const regions = ['eu', 'as', 'na'].map(r => {
     const cities = cityIds.filter(id => C.cities[id].region === r).sort((a, b) => inCity(b) - inCity(a) || (cname(a) < cname(b) ? -1 : 1))
     return `<div class="region" data-view="${VIEW[r].join(' ')}">${pick('place', r, R.regions[r][L], inRegion(r), ' r')}<ul hidden>${cities.map(id => `<li>${pick('place', id, cname(id), inCity(id))}</li>`).join('')}</ul></div>`
   }).join('')
 
   const row = e => {
-    const role = e.role === 'speaker' ? `<span class="sp"> </span><small>${R.role.speaker[L]}, <a href="${e.link}" ${out}>${R.rolePage[L]}</a></small>` : e.role ? `<span class="sp"> </span><small>${R.role[e.role][L]}</small>` : ''
+    const role = e.role === 'speaker' ? `<span class="sp"> </span><small>${R.role.speaker[L]}, <a href="${e.link}" ${out}>${R.rolePage[L]}</a></small>` : ''
+    const country = C.cities[e.city].country[L], named = country !== cname(e.city) && country !== '한국'   // Korean readers know where Seoul is
     const y = e.start.slice(0, 4)
-    return `<tr class="row" role="row" data-k="${type2(e.type)}" data-c="${e.city}" data-r="${C.cities[e.city].region}"${recentYears.includes(y) ? '' : ' data-old'}><td class="d" role="cell"><time datetime="${e.start}">${range(e, L)}</time></td><td class="n" role="cell">${ename(e).replace(/\([^)]*\)$/, m => `<wbr><span class="nb">${m}</span>`)}${role}</td><td class="c" role="cell">${cname(e.city)}${C.cities[e.city].country[L] === cname(e.city) ? '' : `<span class="ctry">, ${C.cities[e.city].country[L]}</span>`}</td><td class="k" role="cell">${R.typeCell[e.type][L]}</td></tr>`
+    return `<tr class="row" role="row" data-k="${type2(e.type)}" data-c="${e.city}" data-r="${C.cities[e.city].region}"${recentYears.includes(y) ? '' : ' data-old'}><td class="d" role="cell"><time datetime="${e.start}">${range(e, L)}</time></td><td class="n" role="cell">${ename(e).replace(/\([^)]*\)$/, m => `<wbr><span class="nb">${m}</span>`)}${role}</td><td class="c" role="cell">${cname(e.city)}${named ? `<span class="ctry">, ${country}</span>` : ''}</td><td class="k" role="cell">${R.typeCell[e.type][L]}</td></tr>`
   }
   const groups = years.map(y => `<tbody role="rowgroup"><tr class="year" role="row"><th role="rowheader" scope="rowgroup" colspan="4">${L === 'ko' ? y + '년' : y}</th></tr>${attended.filter(e => e.start.startsWith(y)).map(row).join('')}</tbody>`).join('\n')
   const older = count(attended, e => !recentYears.includes(e.start.slice(0, 4)))
@@ -326,11 +337,11 @@ function conferences(L) {
   return `<section class="conf" id="conferences" aria-labelledby="conferences-h">
 <div class="wrap">
 <div class="conf-top">
-<div class="conf-head"><h2 id="conferences-h">${t('h2')}</h2><p>${t('intro')}</p><p>${t('contacts')} <small>${t('contactsSource')}</small></p></div>
+${whole(`<div class="conf-head"><h2 id="conferences-h">${t('h2')}</h2><p>${t('intro')} <small>${t('total')}</small></p><p>${t('contacts')} <small>${t('contactsSource')}</small></p></div>`)}
 <div class="next"><h3>${t('next')}</h3><ul>${nextEvents(L)}</ul><p class="small">${fill(R.write[L], { e: `<a href="mailto:${SITE.email}">${SITE.email}</a>` })}</p></div>
 </div>
 </div>
-<div class="map" role="img" aria-label="${esc(t('mapLabel'))}"><svg viewBox="${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}" aria-hidden="true" focusable="false"><g><path class="land" d="${map.land}"/>${routes}</g></svg>${pts}<span class="pt seoul" style="--x:${map.seoul[0]};--y:${map.seoul[1]}"><i></i><b>${t('seoul')}</b></span></div>
+<div class="map" role="img" aria-label="${esc(t('mapLabel'))}"><svg viewBox="${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}" aria-hidden="true" focusable="false"><g><path class="land" d="${map.land}"/>${routes}</g></svg>${pts}${seoul}</div>
 <div class="wrap">
 <p class="small map-note">${t('mapNote')}${planNote}</p>
 <div class="regions" role="group" aria-label="${t('placeLabel')}">${pick('place', '', R.regions.all[L], facts.n, ' r')}${regions}</div>
@@ -339,8 +350,8 @@ function conferences(L) {
 <div class="empty" hidden><p></p><button type="button" class="link" data-widen></button></div>
 <table role="table" aria-labelledby="conferences-h"><thead role="rowgroup"><tr role="row">${['date', 'name', 'city', 'type'].map(k => `<th role="columnheader" scope="col">${R.th[k][L]}</th>`).join('')}</tr></thead>
 ${groups}</table>
-<button type="button" class="btn line older" data-older>${fill(R.older[L], { k: older })}</button>
-<p class="small source">${t('source', { d: fullDate(C.checked, L) })}</p>
+${older ? `<button type="button" class="btn line older" data-older>${fill(R.older[L], { k: older })}</button>
+` : ''}<p class="small source">${t('source', { d: fullDate(C.checked, L) })}</p>
 </div>
 </div>
 <script type="application/json" id="record-text">${JSON.stringify(text).replace(/</g, '\\u003c')}</script>

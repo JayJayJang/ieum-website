@@ -202,13 +202,13 @@
       planNote.forEach(n => { n.hidden = type === 'scientific' || !!place && places.get(place).region !== n.dataset.r })
       marks.forEach(m => {
         const { c, r } = m.dataset
-        m.classList.toggle('off', !num(type, c) && !(m.classList.contains('plan') && type !== 'scientific') || (m.matches('.route') && !!place && c !== place && r !== place))
+        m.classList.toggle('off', !m.matches('.seoul') && !num(type, c) && !(m.classList.contains('plan') && type !== 'scientific') || (m.matches('.route') && !!place && c !== place && r !== place))
         m.classList.toggle('sel', c === place)
         m.classList.toggle('in', !!place && r === places.get(place).region)
       })
       status.textContent = say(text.showing, { k: shown, n: rows.length })
       clear.hidden = !filtered
-      older.hidden = filtered || state.all
+      if (older) older.hidden = filtered || state.all
       empty.hidden = shown > 0
       if (!shown) {
         const o = { t: text.types[type], p: places.get(place).name }
@@ -222,7 +222,7 @@
     placeBtns.forEach(b => b.addEventListener('click', () => choose({ place: state.place === b.dataset.place ? '' : b.dataset.place })))
     clear.addEventListener('click', () => { choose({ type: 'all', place: '' }); typeBtns[0].focus({ preventScroll: true }) })
     widen.addEventListener('click', () => { choose({ type: 'all' }); placeBtns.find(b => b.dataset.place === state.place).focus({ preventScroll: true }) })
-    older.addEventListener('click', () => { state.all = true; draw(); const first = rows.find(r => r.old).el; first.tabIndex = -1; first.focus({ preventScroll: true }) })
+    older?.addEventListener('click', () => { state.all = true; draw(); const first = rows.find(r => r.old).el; first.tabIndex = -1; first.focus({ preventScroll: true }) })
 
     /* pointing at a city, in the list or on the map, picks out its route */
     const hot = c => marks.forEach(m => m.classList.toggle('hot', m.dataset.c === c))
@@ -233,7 +233,7 @@
     })
     const nearest = e => {
       const box = map.getBoundingClientRect(); let best = null, bd = 18
-      marks.forEach(m => { if (!m.matches('.pt') || !places.has(m.dataset.c)) return; const b = m.getBoundingClientRect(), d = Math.hypot(b.x - e.clientX, b.y - e.clientY); if (d < bd) { bd = d; best = m.dataset.c } })
+      marks.forEach(m => { if (!m.matches('.pt:not(.beside)') || !places.has(m.dataset.c)) return; const b = m.getBoundingClientRect(), d = Math.hypot(b.x - e.clientX, b.y - e.clientY); if (d < bd) { bd = d; best = m.dataset.c } })
       return best && !places.get(best).btn.disabled ? best : ''
     }
     map.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const c = nearest(e); hot(c); map.style.cursor = c ? 'pointer' : '' } })
