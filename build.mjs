@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import { buildMap, FRAME } from './lib/map.mjs'
 import { buildFonts } from './lib/fonts.mjs'
 import { sealer, gate } from './lib/lock.mjs'
+import { readSky } from './lib/sky.mjs'
 
 const PREVIEW = process.argv.includes('--preview')
 const root = path.dirname(new URL(import.meta.url).pathname)
@@ -32,7 +33,8 @@ const LANGS = ['en', 'ko']
 const CLOSED = SITE.open === false && !PREVIEW                            // closed to the public: every page asks for the password
 const PASSWORD = (process.env.SITE_PASSWORD ?? '').normalize('NFC').trim()
 if (CLOSED && PASSWORD && [...PASSWORD].length < 8) stop('The password in SITE_PASSWORD needs at least 8 characters.')
-const PAGES = { home: '', services: 'services/', approach: 'approach/', record: 'record/', insights: 'insights/', contact: 'contact/' }
+const SKY = readSky({ at, stop })                                         // the planetarium behind the icon in the corner, or null while it is switched off
+const PAGES = { home: '', services: 'services/', approach: 'approach/', record: 'record/', insights: 'insights/', contact: 'contact/', ...(SKY && { sky: 'sky/' }) }
 const TEXT = { home: HOME, services: SERV, approach: APPR, record: REC, insights: INS, contact: CONT }
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -439,20 +441,11 @@ ${joint(L, b, CONT.picture[L])}
 /* ---------- the page around each body ---------- */
 const BODY = { home, services, approach, record, insights, contact }
 const LEAD = new Set(['home', 'contact'])                                 // pages that open on teal
-function page(p, L) {
-  const here = dir(p, L), b = up(here), t = TEXT[p], title = t.title[L], desc = fill(t.description[L], { ...facts, s: SERV.services.length }), other = L === 'en' ? 'ko' : 'en'
-  const org = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name.en, alternateName: SITE.name.ko, legalName: SITE.legal.en, url: SITE.url + '/', logo: SITE.url + '/img/icon-512.png', email: SITE.email, foundingDate: '2025',
-    founder: { '@type': 'Person', name: 'JayJay Jang', alternateName: '장지웅', jobTitle: 'Founder and CEO', sameAs: SITE.linkedin },
-  }
-  return `<!doctype html>
-<html lang="${L}">
-<head>
-<meta charset="utf-8">
+const head = (p, L, title, desc, color) => `<meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="${LEAD.has(p) ? '#20808D' : '#FFFFFF'}">
+<meta name="theme-color" content="${color}">
 <link rel="canonical" href="${full(p, L)}">
 <link rel="alternate" hreflang="en" href="${full(p, 'en')}">
 <link rel="alternate" hreflang="ko" href="${full(p, 'ko')}">
@@ -469,9 +462,21 @@ function page(p, L) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(HOME.hero.picture[L])}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${b}favicon.ico" sizes="32x32">
-<link rel="icon" href="${b}img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${b}img/icon-180.png">
+<link rel="icon" href="${up(dir(p, L))}favicon.ico" sizes="32x32">
+<link rel="icon" href="${up(dir(p, L))}img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up(dir(p, L))}img/icon-180.png">`
+function page(p, L) {
+  const here = dir(p, L), b = up(here), other = L === 'en' ? 'ko' : 'en'
+  if (p === 'sky') { const { title, description } = SKY.T[L].page; return SKY.page({ L, b, head: head(p, L, title, description, '#061523'), home: link(here, dir('home', L)), other: link(here, dir(p, other)) }) }
+  const t = TEXT[p], desc = fill(t.description[L], { ...facts, s: SERV.services.length })
+  const org = {
+    '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name.en, alternateName: SITE.name.ko, legalName: SITE.legal.en, url: SITE.url + '/', logo: SITE.url + '/img/icon-512.png', email: SITE.email, foundingDate: '2025',
+    founder: { '@type': 'Person', name: 'JayJay Jang', alternateName: '장지웅', jobTitle: 'Founder and CEO', sameAs: SITE.linkedin },
+  }
+  return `<!doctype html>
+<html lang="${L}">
+<head>
+${head(p, L, t.title[L], desc, LEAD.has(p) ? '#20808D' : '#FFFFFF')}
 <script>document.documentElement.classList.add('js');matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('will-join')</script>
 <link rel="preload" href="${b}fonts/ieum-sans-${L === 'en' ? 'latin' : 'korean'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}css/site.css">
@@ -484,7 +489,7 @@ ${header(p, L, LEAD.has(p))}
 ${BODY[p](L, b)}
 </main>
 ${whole(footer(p, L))}
-</body>
+${SKY ? SKY.corner(L, link(here, dir('sky', L))) + '\n' : ''}</body>
 </html>
 `
 }
@@ -498,9 +503,10 @@ function missing() {                                                      // Git
 /* ---------- write ---------- */
 fs.rmSync(OUT, { recursive: true, force: true })
 for (const d of ['css', 'js', 'fonts', 'img/joint', 'img/beam']) fs.mkdirSync(path.join(OUT, d), { recursive: true })
-const css = ['tokens.css', 'site.css'].map(f => fs.readFileSync(at('src', f), 'utf8')).join('\n')
+const read = files => files.map(f => fs.readFileSync(at('src', f), 'utf8')).join('\n')
+const css = read(['tokens.css', 'site.css', ...(SKY ? ['sky-icon.css', 'sky/planet.css'] : [])])
 const EMPTY = CLOSED && !PASSWORD                                         // nobody can open the site, so none of it is put online
-if (!EMPTY) fs.copyFileSync(at('src/site.js'), path.join(OUT, 'js/site.js'))
+if (!EMPTY) fs.writeFileSync(path.join(OUT, 'js/site.js'), read(['site.js', ...(SKY ? ['sky-icon.js'] : [])]))
 if (!EMPTY) for (const d of ['joint', 'beam']) for (const f of fs.readdirSync(at('assets', d))) if (f.endsWith('.webp')) fs.copyFileSync(at('assets', d, f), path.join(OUT, 'img', d, f))
 for (const f of fs.readdirSync(at('assets/icons'))) if (!CLOSED || !f.startsWith('share-')) fs.copyFileSync(at('assets/icons', f), path.join(OUT, f === 'favicon.ico' ? f : 'img/' + f))
 const pic = fs.readdirSync(at('assets')).find(f => /^portrait\.(jpe?g|png|webp|avif|tiff?)$/i.test(f))
@@ -516,7 +522,9 @@ const close = (f, p, L) => {                                              // the
   closed[f] = gate({ L, b: up(here), t: SITE.closed, name: SITE.name[L], email: SITE.email, logo: logo('lr'), langLink, sealed: seal && seal(html[f]), css: gateCss, js: gateJs })
 }
 every((f, p, L) => { html[f] = page(p, L); if (CLOSED) close(f, p, L) })
-const small = await buildFonts({ root, out: OUT, pages: EMPTY ? closed : Object.fromEntries(Object.keys(html).map(f => [f, html[f] + (closed[f] ?? '')])) })
+const isSky = f => /(^|\/)sky\//.test(f), only = keep => Object.fromEntries(Object.entries(html).filter(([f]) => keep(f)))
+const small = await buildFonts({ root, out: OUT, pages: EMPTY ? closed : Object.fromEntries(Object.entries(only(f => !isSky(f))).map(([f, h]) => [f, h + (closed[f] ?? '')])) })
+const skyMarks = SKY && !EMPTY ? await SKY.write({ root, out: OUT, pages: only(isSky), preview: PREVIEW }) : h => h
 /* Browsers keep a file for ten minutes. Each link to a font, style or script therefore carries a mark of the file's content,
    so that a page never runs with an older file from before the last change. */
 const marked = (text, file) => PREVIEW || !fs.existsSync(path.join(OUT, file)) ? text : text.replaceAll(file.split('/').pop(), m => `${m}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, file))).digest('hex').slice(0, 8)}`)
@@ -524,7 +532,7 @@ const FONTS = ['fonts/ieum-sans-latin.woff2', 'fonts/ieum-sans-korean.woff2']
 fs.writeFileSync(path.join(OUT, 'css/site.css'), FONTS.reduce(marked, css.replace('/*SMALL*/', small)))
 const LINKED = [...FONTS, 'css/site.css', 'js/site.js']
 every((f, p, L) => {
-  html[f] = LINKED.reduce(marked, html[f]); if (CLOSED) { close(f, p, L); closed[f] = LINKED.reduce(marked, closed[f]) }
+  html[f] = p === 'sky' ? skyMarks(html[f]) : LINKED.reduce(marked, html[f]); if (CLOSED) { close(f, p, L); closed[f] = LINKED.reduce(marked, closed[f]) }
   fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), closed[f] ?? html[f])
 })
 if (!PREVIEW) {

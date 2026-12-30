@@ -1,0 +1,167 @@
+/* The planetarium behind the icon in the bottom right corner. The site's type, shapes and gold, on a night ground.
+   Gold marks the way through the night and the current choice. Header 60/54 px, foot 88/80 px and the step at 1000 px also stand in layout() of main.js. */
+@font-face{font-family:"IEUM Sans";src:url(../fonts/ieum-sky-korean.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7AF,U+FF00-FFEF}
+@font-face{font-family:"IEUM Sans";src:url(../fonts/ieum-sky-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-03FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-22FF/*SMALL*/}
+:root{
+  color-scheme:dark;
+  --ground:#061523; --panel:#0C2236; --raise:#14334F; --hover:#1D4567; --edge:rgba(127,185,194,.28);
+  --ink:#F0F6F6; --soft:#B5C7D1; --dim:#8CA3B1; --line:#7FB9C2; --navy:#0C2D4C; --mist:#DCE8E8; --gold:#F2A900;
+  --font:"IEUM Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --night:6 21 35; --glass:20 51 79; --tint:127 185 194; --plate:12 34 54; --track:#35566F; --dot:#2B4C68; --dot-on:#467291;
+  --radius:3px; --head:60px; --foot:88px; --side:clamp(404px,32vw,460px); --clock:4.7rem;
+  --calendar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M3 5h14v12H3zM3 9h14M7 2.5V6M13 2.5V6'/%3E%3C/svg%3E");
+  --down:linear-gradient(180deg,#000 calc(100% - 34px),transparent); --up:linear-gradient(180deg,transparent,#000 26px); --both:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 34px),transparent);
+}
+:root:lang(ko){--clock:5.1rem}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.5 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+#app{position:fixed;inset:0;overflow:hidden}
+#app::before,#app::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:84px;background:linear-gradient(180deg,rgb(var(--night)/.66),rgb(var(--night)/0));pointer-events:none}
+#app::after{inset:auto 0 0;height:calc(var(--foot) + 46px);background:linear-gradient(0deg,rgb(var(--night)/.9) 45%,rgb(var(--night)/0))}
+#sky,#overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sky{touch-action:none;cursor:grab;outline:none} #sky:active{cursor:grabbing} #overlay{pointer-events:none}
+#sky:focus-visible~#scrim{box-shadow:inset 0 0 0 3px var(--ink)}
+
+/* text and controls */
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0} ol,ul{list-style:none} fieldset{border:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2rem,3.2vw,2.875rem);line-height:1.08;letter-spacing:-.02em;outline:none}
+h2{font-size:1.9375rem;line-height:1.14;letter-spacing:-.016em;outline:none}
+h3{font-size:1.0625rem}
+h1:lang(ko),:lang(ko) h1{font-size:clamp(1.875rem,2.8vw,2.5rem);line-height:1.24} :lang(ko) h2{font-size:1.8125rem;line-height:1.3}
+.small{font-size:.9375rem;line-height:1.45;color:var(--soft)}
+a{color:var(--line);text-underline-offset:.2em;text-decoration-thickness:1px} a:hover{color:var(--ink)}
+button,input{font:inherit;color:inherit}
+button,.round,.tongue{border:0;background:none;padding:0;cursor:pointer;border-radius:var(--radius);min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} .solid{fill:currentColor}
+:is(button,input,a):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main{padding:0 22px;min-height:48px;background:var(--ink);color:var(--navy);font-weight:600} .main:hover{background:var(--mist)}
+.plain{display:inline-flex;align-items:center;gap:8px;padding:0 14px} .plain:hover{background:rgb(var(--tint)/.16)}
+.line{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1.5px solid var(--line);font-size:.9375rem;font-weight:500} .line:hover{background:rgb(var(--tint)/.18);border-color:var(--ink)} .line svg{margin-left:-2px}
+[aria-disabled=true]{opacity:.6;cursor:default}
+.round{width:44px;height:44px;display:grid;place-items:center;flex:none;background:rgb(var(--glass)/.86);color:var(--ink)} .round:hover{background:var(--hover);color:var(--ink)} .round.main{padding:0;background:var(--ink);color:var(--navy)} .round.main:hover{background:var(--mist)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:3;min-height:var(--head);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none} header>*{pointer-events:auto}
+.where,nav{display:flex;align-items:center;gap:2px} .where button,nav button,.tongue{display:inline-flex;align-items:center;gap:7px;padding:0 12px}
+header :is(.where button,nav button,.tongue):hover,header button[aria-expanded=true]{background:rgb(var(--glass)/.9)}
+.where svg.i{width:16px;height:16px;margin:1px -3px 0;opacity:.75} .where span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#place-btn{font-weight:600;font-size:1.125rem} #date-btn{color:var(--soft)}
+nav #full-btn{width:44px;padding:0;justify-content:center} .tongue{color:inherit;text-decoration:none} #leave{margin-left:8px} .boxed .tongue{display:none!important}
+
+/* the panel at the left, or at the bottom of a small screen */
+#scrim{position:absolute;inset:0;pointer-events:none;transition:opacity .6s;background:linear-gradient(90deg,rgb(var(--night)/.92) 0,rgb(var(--night)/.82) min(24vw,360px),rgb(var(--night)/0) min(46vw,680px))}
+body[data-mode=explore]:not(.card) #scrim,body[data-mode=intro] #scrim{opacity:0}
+body[data-mode=loading] :is(.where,nav>button,footer,#view){visibility:hidden}
+#side{position:absolute;z-index:2;left:0;top:var(--head);bottom:calc(var(--foot) + 30px);width:var(--side);padding:0 16px 0 26px;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.panel{pointer-events:auto;max-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--raise) transparent;padding:10px 6px 10px 0}
+.panel>*+*{margin-top:14px}
+body[data-mode=loading] #side{inset:0;width:auto;max-height:none;padding:0;align-items:center;justify-content:center} #loading{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;overflow:visible} #loading .sk{width:112px;height:112px} #loading h1{font-size:1.5rem} #loading p{max-width:24em;margin-top:8px}
+#loading .bar{width:180px;height:3px;background:var(--raise);overflow:hidden} .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#intro,#end,#tour{display:flex;flex-direction:column;overflow:hidden;padding-left:4px;margin-left:-4px} :is(#intro,#end,#tour)>*{flex:none}
+.more{-webkit-mask-image:var(--down);mask-image:var(--down)} .past{-webkit-mask-image:var(--up);mask-image:var(--up)} .past.more{-webkit-mask-image:var(--both);mask-image:var(--both)}
+
+/* first panel: whose sky it is, then the tour and its stops */
+.spot{display:flex;flex-wrap:wrap;gap:8px} .spot p{flex:0 0 100%}
+#intro .main+.plain{color:var(--soft)}
+#stops,#end-list{flex:0 1 auto!important;min-height:96px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}
+#stops button{width:100%;min-height:34px;padding:3px 12px 3px 6px;display:grid;grid-template-columns:26px var(--clock) minmax(0,1fr);align-items:center;gap:8px;text-align:left}
+#stops button:is(:hover,:focus-visible){background:rgb(var(--tint)/.15)} #stops button:focus-visible{outline-offset:-3px}
+#stops b{width:22px;height:22px;border-radius:50%;border:1.4px solid var(--gold);color:var(--gold);font-size:.8125rem;font-weight:600;display:grid;place-items:center;line-height:1} #stops b:empty{visibility:hidden}
+#stops time{color:var(--soft);font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* tour */
+#tour-beats{line-height:1.6;flex:0 1 auto!important;min-height:84px;overflow-y:auto;scrollbar-width:none} #tour-beats p{color:var(--dim);transition:color .5s} #tour-beats p+p{margin-top:12px} #tour-beats p.on{color:var(--ink)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px} .controls .plain{color:var(--soft);font-size:1rem} #tour-leave{margin-left:auto}
+#tour-dots{display:flex;gap:4px} #tour-dots button{flex:1;min-height:28px;display:grid;align-items:center} #tour-dots i{display:block;height:4px;background:var(--dot);overflow:hidden} #tour-dots button:hover i{background:var(--dot-on)} #tour-dots i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--gold)}
+
+/* one object, and the list to take outside */
+#card{position:relative} #card h2{padding-right:52px} #card-close{position:absolute;top:4px;right:4px;margin:0} #card-note{line-height:1.6} #card-kind{margin-top:4px}
+#card-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;font-size:1rem} dt{color:var(--soft)}
+#end-list{font-size:1rem;line-height:1.45} #end-list li{display:grid;grid-template-columns:var(--clock) minmax(0,1fr);gap:0 10px;padding:7px 0;border-top:1px solid var(--edge)} #end-list time{color:var(--gold);font-variant-numeric:tabular-nums} #end-list span{color:var(--soft);display:block;font-size:.9375rem}
+
+/* what to show */
+#layers{position:absolute;z-index:4;top:58px;right:14px;width:404px;max-width:calc(100% - 28px);max-height:calc(100% - var(--foot) - 70px);overflow-y:auto;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:16px 18px;display:grid;gap:10px} #layers h2{font-size:1.1875rem}
+#layer-list{display:grid;grid-template-columns:1fr 1fr;gap:0 10px} .switch{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:1rem;line-height:1.25}
+.switch input{appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:var(--radius);border:1.6px solid var(--line);cursor:pointer;display:grid;place-items:center} .switch input:checked{background:var(--gold);border-color:var(--gold)} .switch input:checked::after{content:"";width:9px;height:5px;border:solid var(--ground);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.slide{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;min-height:44px} #layers :is(.plain,.tongue){justify-self:start;margin-left:-14px;color:var(--soft);font-size:1rem} #layers .tongue{display:none;padding:0 14px}
+input[type=range]{appearance:none;background:none;width:100%;height:32px;margin:0;cursor:pointer} input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track)} input[type=range]::-moz-range-track{height:4px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:var(--radius);background:var(--ink);border:0} input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:var(--radius);background:var(--ink);border:0}
+
+/* over the sky */
+#view{position:absolute;z-index:2;right:14px;bottom:calc(var(--foot) + 34px);display:flex;align-items:flex-end;gap:14px;pointer-events:none} #view>*{pointer-events:auto} .zoom{display:grid;gap:8px} #facing{font-size:.9375rem;color:var(--soft);pointer-events:none;text-align:right;text-shadow:0 0 6px var(--ground),0 0 2px var(--ground);padding-bottom:10px}
+#hint{position:fixed;left:50%;top:66px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 40px));padding:9px 18px;border-radius:var(--radius);background:rgb(var(--plate)/.94);font-size:1rem;text-align:center;pointer-events:none}
+#resume-btn{position:fixed;left:26px;bottom:calc(var(--foot) + 34px)} body.card #resume-btn{left:calc(var(--side) + 12px)}
+
+/* the night from sunset to sunrise */
+footer{position:absolute;z-index:3;inset:auto 0 0;height:var(--foot);padding:0 14px 0 18px;display:flex;align-items:flex-start;gap:14px} footer>button{margin-top:1px}
+#strip{position:relative;flex:1;height:72px} #strip-sky{position:absolute;inset:0 0 auto;width:100%;height:46px;border-radius:var(--radius);display:block} #time{position:absolute;inset:0 0 auto;height:46px;z-index:1;border-radius:var(--radius);touch-action:none}
+#time::-webkit-slider-runnable-track{height:46px;background:none} #time::-moz-range-track{height:46px;background:none} #time::-webkit-slider-thumb{width:26px;height:46px;margin:0;background:linear-gradient(90deg,transparent 12px,var(--ink) 12px 14px,transparent 14px);border-radius:0} #time::-moz-range-thumb{width:26px;height:46px;background:linear-gradient(90deg,transparent 12px,var(--ink) 12px 14px,transparent 14px);border-radius:0}
+#time-now{position:absolute;bottom:74px;transform:translateX(-50%);padding:1px 10px;border-radius:var(--radius);background:var(--ink);color:var(--navy);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;z-index:2}
+#hours{position:absolute;inset:49px 0 0;font-size:.8125rem;color:var(--soft);font-variant-numeric:tabular-nums} #hours span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+
+/* windows of its own */
+dialog{width:min(460px,calc(100% - 24px));max-height:min(640px,calc(100% - 32px));margin:auto;padding:0;border:1px solid var(--edge);border-radius:var(--radius);background:var(--panel);color:var(--ink);overflow:hidden} dialog[open]{display:flex} dialog::backdrop{background:rgba(3,11,19,.66)}
+dialog:focus,dialog form:focus-visible{outline:none} dialog form>*{flex:none}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;width:100%} dialog h2,:lang(ko) dialog h2{font-size:1.5rem;padding-right:52px} dialog .close{position:absolute;top:12px;right:12px} dialog p{font-size:1rem} #credits p{color:var(--soft);font-size:.9375rem} #credits{width:min(640px,calc(100% - 24px))}
+input:is([type=search],[type=number],[type=date]){width:100%;height:48px;padding:0 14px;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--ground);font-size:1.0625rem} input::placeholder{color:var(--dim);opacity:1}
+input[type=number]{appearance:textfield;-moz-appearance:textfield} input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{width:20px;height:20px;padding:0;background:var(--soft);cursor:pointer;-webkit-mask:var(--calendar) center/20px no-repeat;mask:var(--calendar) center/20px no-repeat} input[type=date]::-webkit-datetime-edit-year-field:focus,input[type=date]::-webkit-datetime-edit-month-field:focus,input[type=date]::-webkit-datetime-edit-day-field:focus{background:var(--line)!important;color:var(--ground)!important}
+dialog ul{display:grid} dialog li button{width:100%;min-height:48px;padding:5px 12px;text-align:left;line-height:1.3;display:block} dialog li button:is(:hover,.on){background:var(--raise)} dialog li button:focus-visible{outline-offset:-3px} dialog li span{display:block;color:var(--soft);font-size:.9375rem} dialog li.none{padding:10px 12px;color:var(--soft)}
+#places-mine{align-self:start;min-height:48px;font-size:1rem}
+#dates .step{display:flex;gap:8px;align-items:center} #places fieldset{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;border-top:1px solid var(--edge);padding-top:12px} #places legend{float:left;grid-column:1/-1;font-size:1rem;color:var(--soft);padding:0} #places label{font-size:.9375rem;color:var(--soft)} #places label input{margin-top:4px;color:var(--ink)} #coords-btn{min-height:48px}
+
+/* the red light, for eyes that are used to the dark: every color keeps only its red part, see red.js */
+:root.red{
+  --ground:#060000; --panel:#0C0000; --raise:#2A0000; --hover:#3A0000; --edge:rgba(127,0,0,.4);
+  --ink:#FF0000; --soft:#F00000; --dim:#C40000; --line:#A00000; --navy:#0C0000; --mist:#DC0000; --gold:#F20000;
+  --night:6 0 0; --glass:42 0 0; --tint:127 0 0; --plate:12 0 0; --track:#500000; --dot:#3C0000; --dot-on:#780000;
+}
+.red dialog::backdrop{background:rgba(3,0,0,.66)} .red ::selection{background:#700000;color:#FF0000}
+
+/* without WebGL 2 the tour is a page of text */
+.flat :is(#sky,#overlay,#view,footer),.flat #app::after{display:none} .flat #side{inset:var(--head) 0 0;width:auto;max-width:640px}
+
+@media (max-width:999px){
+  :root{--foot:80px;--head:54px}
+  h1{font-size:1.8125rem} :lang(ko) h1{font-size:1.6875rem} h2{font-size:1.6875rem} :lang(ko) h2{font-size:1.5625rem}
+  #side{inset:auto 0 var(--foot);width:auto;max-height:calc(62% - 20px);padding:0 18px;justify-content:flex-end}
+  #scrim{background:linear-gradient(0deg,rgb(var(--night)/.97) 0,rgb(var(--night)/.92) calc(var(--sheet,300px) + 40px),rgb(var(--night)/0) calc(var(--sheet,300px) + 150px))}
+  body[data-mode=intro] #scrim{opacity:1}
+  body[data-mode=explore]:not(.card) #scrim{opacity:1;background:linear-gradient(0deg,rgb(var(--night)/.9) 0,rgb(var(--night)/.7) 70px,rgb(var(--night)/0) 150px)}
+  .panel>*+*{margin-top:10px} #intro{overflow:visible} #intro .go{margin-top:12px}
+  #stops{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:10px -18px 0;padding:2px 18px 6px;min-height:0;scrollbar-width:none} #stops li{flex:none;scroll-snap-align:center} #stops button{width:auto;min-height:44px;grid-template-columns:auto auto;gap:0 8px;padding:4px 14px 4px 10px;background:rgb(var(--glass)/.86);line-height:1.2} #stops b{grid-row:span 2} #stops b:empty{display:none} #stops time{font-size:.875rem;grid-column:2;grid-row:2} #stops b:empty~*{grid-column:1} #stops span{white-space:nowrap}
+  #time-now{bottom:auto;top:11px;line-height:24px;padding:0 9px;font-size:.9375rem}
+  body.card #side{max-height:calc(50% - 20px)}
+  #tour-beats p:not(.on){display:none} #tour-beats{min-height:5.2em}
+  #view{bottom:calc(var(--foot) + 30px)} body:not([data-mode=explore]) #view,body.card #view{display:none} #resume-btn{left:18px;bottom:calc(var(--foot) + 34px)} #facing{position:fixed;top:54px;left:18px;text-align:left;padding:0}
+  #hint{top:86px}
+}
+@media (max-width:640px){
+  body{font-size:1rem} header{padding:5px 6px;gap:4px} nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} nav button{width:44px;padding:0!important;justify-content:center} .where button{padding:0 8px;gap:5px} #place-btn{font-size:1.0625rem;flex:0 1 auto} #date-btn{flex:none} #full-btn{display:none!important} #leave{margin-left:2px}
+  nav .tongue{display:none} #layers .tongue{display:inline-flex}
+  #strip-sky,#time{height:40px} #hours{top:42px} #time::-webkit-slider-runnable-track,#time::-webkit-slider-thumb{height:40px} #time::-moz-range-track,#time::-moz-range-thumb{height:40px} footer{gap:8px;padding:0 10px} footer>button{margin-top:-2px} #time-now{top:8px} #now-btn{padding:0 8px}
+  .main{padding:0 18px} .line{padding:0 12px}
+  #tour-beats{line-height:1.55;min-height:7.8em} #tour-leave{padding:0 8px}
+  #places fieldset{grid-template-columns:1fr 1fr} #coords-btn{grid-column:1/-1;justify-content:center;background:var(--raise)}
+}
+@media (max-width:350px){ /* the smallest phones */
+  body{font-size:.9375rem} .where button{padding:0 5px} .where svg.i,.line svg{display:none} #place-btn{font-size:1rem} #date-btn{font-size:.875rem} .go{gap:6px 4px} .main{padding:0 14px} .plain{padding:0 8px} .line{padding:0 9px;font-size:.875rem}
+}
+@media (max-width:640px) and (max-height:600px){ #intro-text,#tour-when{display:none} #tour-beats{min-height:6.2em} #side{max-height:calc(66% - 20px)} }
+@media (min-width:1000px) and (max-height:800px){ #stops button{min-height:30px;padding-block:0} h1{font-size:2.25rem} :lang(ko) h1{font-size:2.0625rem} #side .panel>*+*{margin-top:10px} }
+@media (min-width:1000px) and (max-height:640px){ #intro-text{display:none} }
+@media (max-width:999px) and (max-height:520px){ /* a phone on its side */
+  :root{--foot:70px;--head:48px;--side:47%}
+  #side,body.card #side{width:var(--side);right:auto;top:calc(var(--head) + 4px);bottom:var(--foot);max-height:none;justify-content:center}
+  #scrim{background:linear-gradient(90deg,rgb(var(--night)/.94) 0,rgb(var(--night)/.84) 40%,rgb(var(--night)/0) 58%)}
+  h1,:lang(ko) h1{font-size:1.5625rem} h2,:lang(ko) h2{font-size:1.375rem} .panel{padding-block:0} .panel>*+*{margin-top:6px} #intro .go{margin-top:6px} #intro-text,#stops,#tour-when{display:none} #tour-beats{min-height:48px} #tour-dots button{min-height:16px} .controls{padding-top:0}
+  body.card #view,body:not([data-mode=explore]) #view{display:none} #view{bottom:calc(var(--foot) + 8px)} #resume-btn{bottom:calc(var(--foot) + 8px)} .zoom{gap:4px}
+}
+@media (pointer:coarse) and (min-width:1000px){ #stops button{min-height:44px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }

@@ -1,0 +1,37 @@
+/* the icon in the bottom right corner; it moves only on the first page of a visit and while it is pointed at */
+.sky-menu{position:fixed;z-index:15;right:max(var(--s5),env(safe-area-inset-right));bottom:max(var(--s5),env(safe-area-inset-bottom))}
+.sky-menu a{display:block;position:relative;width:62px;height:62px;border-radius:50%;color:var(--c-ground);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform var(--t-quick)}
+.sky-menu a:active{transform:scale(.94)}
+.sky-menu a:focus-visible{outline:var(--focus) solid var(--c-text);outline-offset:3px;box-shadow:0 0 0 3px var(--c-ground);border-radius:50%}
+.sky-menu span{position:absolute;right:0;bottom:calc(100% + 10px + var(--up,0px));padding:var(--s2) var(--s4);border-radius:var(--radius);background:var(--c-text);font-size:var(--fs-small);font-weight:var(--fw-strong);line-height:1.4;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--t-state),transform var(--t-state) var(--ease),visibility 0s var(--t-state)}
+.sky-menu:is(.hello,:has(:focus-visible)):not(.hush) span{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (hover:hover){ .sky-menu:hover:not(.hush) span{opacity:1;visibility:visible;transform:none;transition-delay:0s} }
+@media (max-width:43.99rem){ .sky-menu{right:max(var(--s3),env(safe-area-inset-right));bottom:max(var(--s3),env(safe-area-inset-bottom))} .sky-menu a{width:56px;height:56px} }
+@media print{ .sky-menu{display:none} }
+/* room for it: beside the note on the first screen, below the last links of the footer and under whatever the keyboard scrolls to */
+html{scroll-padding-bottom:calc(var(--s5) + 74px)}
+.note p{margin-right:58px}
+@media (min-width:44rem){ .note p{margin-right:max(0px,100px - var(--m))} }
+@media (max-width:59.99rem){ .stage{height:calc(var(--jw)*var(--foot) + var(--s5) + 17px)} }
+@media (min-width:44rem) and (max-width:59.99rem){ .foot-in{padding-bottom:calc(var(--s6) + var(--s5))} }
+
+/* the planetarium opens over the page: night grows out of the icon while its planet glides to the middle */
+.sky-on .sky-menu{visibility:hidden}
+.sky-full{overflow:hidden}
+.sky-box{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:none;color:var(--c-ground)}
+.sky-box::backdrop{background:none}
+.sky-box.full,.sky-night{background:#061523}
+.sky-night{position:absolute;border-radius:50%}
+.sky-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sky-box :is(iframe,.sky-shut,.sky-wait p){opacity:0}
+.sky-box.full :is(.sky-shut,.sky-wait p),.sky-box.full.ready iframe{opacity:1;transition:opacity var(--t-state)}
+.sky-box.full.ready :is(.sky-shut,.sky-wait){opacity:0;visibility:hidden;transition:opacity var(--t-state),visibility 0s var(--t-state)}
+.sky-shut{position:absolute;z-index:2;top:8px;right:14px;display:grid;place-items:center;width:var(--tap);height:var(--tap);border-radius:var(--radius);background:#14334F}
+.sky-shut:hover{background:#1D4567}
+.sky-shut:focus-visible{outline-color:var(--c-ground)}
+.sky-shut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.sky-wait{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s6) var(--edge);text-align:center;pointer-events:none}
+.sky-wait .sk{width:112px;height:112px}
+.sky-wait p{max-width:24em}
+.sky-wait a{display:inline-block;color:inherit;font-weight:var(--fw-strong);pointer-events:auto}
+@media (max-width:40rem){ .sky-shut{top:5px;right:6px} }

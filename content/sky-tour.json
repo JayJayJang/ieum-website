@@ -1,0 +1,378 @@
+{
+  "stops": {
+    "Saturn": {
+      "title": { "en": "Saturn", "ko": "토성" },
+      "tag": { "en": "By eye. The rings need a small telescope.", "ko": "맨눈으로. 고리는 작은 망원경으로." },
+      "find": { "en": "The steady light {where} is Saturn. Stars twinkle because they are mere points. A planet is a tiny disk, and its light holds still.", "ko": "{where}에서 깜박임 없이 빛나는 것이 토성입니다. 별은 점처럼 보여서 반짝거리지만, 행성은 아주 작은 원반이라서 빛이 흔들리지 않습니다." },
+      "rings": { "en": "A small telescope shows the rings. They measure 270,000 kilometers from edge to edge, yet in most places they are only about ten meters thick.", "ko": "작은 망원경이면 고리가 보입니다. 끝에서 끝까지 27만 km나 되지만, 두께는 대부분 10m쯤입니다." },
+      "edge": { "en": "Tonight we see them almost exactly edge-on. The light arriving now left Saturn {time} ago.", "ko": "{night}에는 고리가 거의 정확히 옆모습으로 보입니다. 지금 도착하는 빛은 {time} 전에 토성을 떠났습니다." },
+      "shallow": { "en": "Tonight we see them at a shallow angle, tipped just {n} degrees our way. The light arriving now left Saturn {time} ago.", "ko": "{night} 고리는 우리 쪽으로 {n}도만 기울어 얇게 보입니다. 지금 도착하는 빛은 {time} 전에 토성을 떠났습니다." },
+      "open": { "en": "Tonight we see them well opened, tipped {n} degrees our way. The light arriving now left Saturn {time} ago.", "ko": "{night} 고리는 우리 쪽으로 {n}도 기울어 활짝 펼쳐져 보입니다. 지금 도착하는 빛은 {time} 전에 토성을 떠났습니다." }
+    },
+    "Jupiter": {
+      "title": { "en": "Jupiter and its moons", "ko": "목성과 위성들" },
+      "short": { "en": "Jupiter", "ko": "목성" },
+      "tag": { "en": "By eye. The moons need binoculars.", "ko": "맨눈으로. 위성은 쌍안경으로." },
+      "find": { "en": "That brilliant light {where} is Jupiter. No star in the sky is brighter.", "ko": "{where}에서 가장 환하게 빛나는 것이 목성입니다. 하늘의 어떤 별보다도 밝습니다." },
+      "rose": { "en": " It rose at {time} and keeps climbing for hours.", "ko": " {time}에 떠서 몇 시간 동안 계속 높아집니다." },
+      "across": { "en": "Steady your binoculars against a wall and you can see its big moons. Tonight, from left to right, you find {moons}.", "ko": "쌍안경을 벽에 기대어 고정하면 큰 위성들이 보입니다. {night}에는 왼쪽부터 {moons:이} 늘어서 있습니다." },
+      "down": { "en": "Steady your binoculars against a wall and you can see its big moons. Tonight, from top to bottom, you find {moons}.", "ko": "쌍안경을 벽에 기대어 고정하면 큰 위성들이 보입니다. {night}에는 위에서부터 {moons:이} 늘어서 있습니다." },
+      "itself": { "en": "Jupiter itself", "ko": "목성" },
+      "hidden": { "en": " {moons} is out of sight, in front of the planet or behind it.", "ko": " {moons:은} 행성의 앞이나 뒤에 있어서 보이지 않습니다." },
+      "hiddenMany": { "en": " {moons} are out of sight, in front of the planet or behind it.", "ko": " {moons:은} 행성의 앞이나 뒤에 있어서 보이지 않습니다." },
+      "galileo": { "en": "Galileo found them in January 1610, the first moons ever seen around another world. Jupiter itself is eleven Earths wide and spins once in under ten hours.", "ko": "갈릴레이는 1610년 1월에 이 위성들을 발견했습니다. 지구가 아닌 다른 행성의 위성을 본 것은 그때가 처음입니다. 목성은 지름이 지구의 11배나 되지만 한 바퀴 도는 데 열 시간도 걸리지 않습니다." }
+    },
+    "Mars": {
+      "title": { "en": "Mars", "ko": "화성" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "The orange light {where} is Mars. The color is rust, from the iron in its dust.", "ko": "{where}에서 주황색으로 빛나는 것이 화성입니다. 먼지에 섞인 철이 녹슬어서 이런 색을 띱니다." },
+      "near": { "en": "Tonight it is {km} kilometers away. It gets closer every night until about {date}, when the Earth passes between Mars and the Sun.", "ko": "{night} 화성까지의 거리는 {km} km입니다. {date} 무렵 지구가 화성과 태양 사이를 지날 때까지 밤마다 조금씩 가까워집니다." },
+      "past": { "en": "Tonight it is {km} kilometers away. The Earth has just passed between Mars and the Sun, so this is as good as it gets for two years.", "ko": "{night} 화성까지의 거리는 {km} km입니다. 지구가 화성과 태양 사이를 막 지났으므로, 앞으로 2년 동안은 지금이 가장 보기 좋습니다." },
+      "far": { "en": "Tonight it is {km} kilometers away. That is a long way off for now. Wait for {month}, when we pass close by.", "ko": "{night} 화성까지의 거리는 {km} km로, 지금은 멀리 있습니다. {month}에는 지구가 화성 가까이를 지나갑니다." },
+      "rust": { "en": "Mars is orange because its dust is full of rust. ", "ko": "화성은 먼지에 녹슨 철이 가득해서 주황색으로 보입니다. " }
+    },
+    "Venus": {
+      "title": { "en": "Venus", "ko": "금성" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "You cannot miss Venus, {where}. Only the Sun and the Moon are brighter.", "ko": "{where}에 있는 금성은 놓칠 수가 없습니다. 이보다 밝은 것은 태양과 달뿐입니다." },
+      "sets": { "en": " It sets at {time}, so make it your first stop.", "ko": " {time}에 지니까 가장 먼저 찾아보세요." },
+      "phase": { "en": "A telescope shows that it has phases, like the Moon. Tonight {pct} percent of the disk is lit. Under those acid clouds the ground is hot enough to melt lead.", "ko": "망원경으로 보면 달처럼 모양이 바뀝니다. {night}에는 원반의 {pct}%가 빛을 받고 있습니다. 산성 구름 아래의 땅은 납이 녹을 만큼 뜨겁습니다." }
+    },
+    "Mercury": {
+      "title": { "en": "Mercury", "ko": "수성" },
+      "tag": { "en": "By eye, briefly", "ko": "맨눈으로, 잠깐 동안" },
+      "find": { "en": "Low in the {side}, in the last of the twilight, is Mercury. Plenty of keen stargazers have never caught it. You have until {time}, when it sets.", "ko": "어스름이 남은 {side} 하늘 낮은 곳에 수성이 있습니다. 별을 오래 본 사람 중에도 수성을 한 번도 못 본 사람이 많습니다. {time}에 지니까 그 전에 찾아보세요." }
+    },
+    "orion": {
+      "title": { "en": "Orion, the hunter", "ko": "거인 사냥꾼 오리온자리" },
+      "short": { "en": "Orion", "ko": "오리온자리" },
+      "tag": { "en": "By eye. Binoculars for the nebula.", "ko": "맨눈으로. 성운은 쌍안경으로." },
+      "belt": { "en": "Look {where} for three stars in a short, straight row. That is Orion’s Belt, and the Hunter stands around it. Everyone on Earth can see him at some time of the year.", "ko": "{where:을} 보면 별 세 개가 짧게 한 줄로 늘어서 있습니다. 오리온의 허리띠이고, 그 둘레에 거인 사냥꾼이 서 있습니다. 지구 어디에서나 1년 중 한때는 볼 수 있는 별자리입니다." },
+      "beltName": { "en": "Orion’s Belt", "ko": "오리온의 허리띠" },
+      "stars": { "en": "The orange star is Betelgeuse. Put it where our Sun is, and it would swallow Mars. Across the Belt from it, blue-white Rigel gives off tens of thousands of times the light of the Sun.", "ko": "주황색 별은 베텔게우스입니다. 태양 자리에 놓으면 화성까지 삼킬 만큼 큽니다. 허리띠 건너편의 청백색 별 리겔은 태양보다 수만 배 많은 빛을 냅니다." },
+      "nebula": { "en": "Now look just {beside} the Belt. That fuzzy star is the Orion Nebula, a cloud 24 light-years wide where new suns are forming.", "ko": "이제 허리띠 바로 {beside:을} 보세요. 흐릿한 별처럼 보이는 것이 오리온대성운입니다. 폭이 24광년인 이 구름 속에서 새로운 별들이 태어나고 있습니다." },
+      "nebulaName": { "en": "Orion Nebula", "ko": "오리온대성운" }
+    },
+    "sirius": {
+      "title": { "en": "Sirius", "ko": "시리우스" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Follow the line of Orion’s Belt {heading}, and you land on Sirius, the brightest star of the whole night sky.", "ko": "오리온의 허리띠가 이루는 선을 {heading:으로} 따라가면 시리우스에 닿습니다. 밤하늘 전체에서 가장 밝은 별입니다." },
+      "close": { "en": "It wins because it is close, only 8.6 light-years away. A companion hides in its glare. It is a burnt-out star as heavy as the Sun, packed into a ball the size of the Earth.", "ko": "겨우 8.6광년 떨어져 있어서 그만큼 밝게 보입니다. 그 빛 속에는 짝별이 숨어 있습니다. 다 타고 남은 별로, 태양만 한 무게가 지구만 한 크기에 뭉쳐 있습니다." }
+    },
+    "pleiades": {
+      "title": { "en": "The Pleiades", "ko": "플레이아데스성단" },
+      "short": { "en": "Pleiades", "ko": "플레이아데스" },
+      "tag": { "en": "By eye. Lovely in binoculars.", "ko": "맨눈으로. 쌍안경이면 더 아름답게." },
+      "count": { "en": "This tight little knot {where} is the Pleiades, the Seven Sisters. Count them. Most people get to six.", "ko": "{where}에 별들이 오밀조밀 모여 있습니다. 플레이아데스성단으로, 우리말로는 좀생이별입니다. 몇 개나 보이는지 세어 보세요. 대부분 여섯 개까지 셉니다." },
+      "young": { "en": "Binoculars turn six into dozens. There are about a thousand of them, born together around a hundred million years ago. In Japan they are called Subaru, and in Korea Jomsaengi.", "ko": "쌍안경으로 보면 여섯 개가 수십 개로 늘어납니다. 약 1억 년 전에 함께 태어난 별이 천 개쯤 모여 있습니다." },
+      "uranus": { "en": " The planet Uranus is {n} degrees away tonight, almost too faint to see.", "ko": " {night}에는 {n}도 떨어진 곳에 천왕성도 있지만, 맨눈으로는 거의 보이지 않습니다." },
+      "uranusOne": { "en": " The planet Uranus is one degree away tonight, almost too faint to see.", "ko": " {night}에는 1도 떨어진 곳에 천왕성도 있지만, 맨눈으로는 거의 보이지 않습니다." }
+    },
+    "andromeda": {
+      "title": { "en": "The Andromeda Galaxy", "ko": "안드로메다은하" },
+      "short": { "en": "Andromeda", "ko": "안드로메다은하" },
+      "tag": { "en": "By eye from a dark place. Easy in binoculars.", "ko": "어두운 곳에서는 맨눈으로. 쌍안경이면 쉽게." },
+      "hunt": { "en": "Time for a treasure hunt. Start at this corner of the Great Square of Pegasus, {where}. Hop two bright stars along, then turn and hop two faint ones.", "ko": "이제 보물찾기를 할 시간입니다. {where}에 있는 페가수스 대사각형의 이 모서리에서 시작하세요. 밝은 별 두 개를 건너간 다음, 방향을 꺾어 희미한 별 두 개를 건너면 됩니다." },
+      "smudge": { "en": "The dim smudge beside the last star is a whole galaxy. It is the farthest thing most people can see with their own eyes. This light set out two and a half million years ago.", "ko": "마지막 별 옆의 희미한 얼룩은 은하 하나입니다. 대부분의 사람이 맨눈으로 볼 수 있는 가장 먼 천체이고, 지금 보이는 빛은 250만 년 전에 길을 떠났습니다." },
+      "photo": { "en": "A long photograph brings out the spiral, six times as wide as the full Moon. Your own eye will show you a soft gray oval.", "ko": "오래 노출한 사진에는 보름달 여섯 개 폭의 나선이 나타납니다. 맨눈에는 부드러운 회색 타원으로 보입니다." }
+    },
+    "triangle": {
+      "title": { "en": "The Summer Triangle", "ko": "여름의 대삼각형" },
+      "short": { "en": "Summer Triangle", "ko": "여름의 대삼각형" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Three bright stars {where} make one great triangle. They are Vega, Altair and Deneb.", "ko": "{where}에 있는 밝은 별 세 개가 커다란 삼각형을 이룹니다. 베가, 알타이르, 데네브입니다." },
+      "legend": { "en": "In China, Korea and Japan, Vega is a weaver and Altair a cowherd, kept apart by the Milky Way. They may meet once a year, on the seventh night of the seventh month.", "ko": "베가는 직녀성, 알타이르는 견우성입니다. 은하수를 사이에 두고 떨어져 지내는 두 사람은 1년에 한 번, 음력 7월 7일 칠석에만 만날 수 있습니다." },
+      "deneb": { "en": "Deneb looks like their equal. In truth it is more than fifty times as far away as Vega. Hardly any star we can see gives off so much light.", "ko": "데네브도 두 별과 비슷해 보이지만, 실제로는 베가보다 50배 넘게 멀리 있습니다. 눈에 보이는 별 가운데 이만큼 많은 빛을 내는 별은 거의 없습니다." }
+    },
+    "center": {
+      "title": { "en": "The heart of our galaxy", "ko": "우리 은하의 중심" },
+      "short": { "en": "Galaxy’s heart", "ko": "은하의 중심" },
+      "tag": { "en": "By eye from a dark place", "ko": "어두운 곳에서 맨눈으로" },
+      "teapot": { "en": "Eight stars {where} make a teapot, handle and all. The Milky Way drifts from its spout like steam.", "ko": "{where}에 있는 별 여덟 개가 손잡이까지 달린 찻주전자 모양을 이룹니다. 주둥이에서는 은하수가 김처럼 피어오릅니다." },
+      "hole": { "en": "You are looking straight at the middle of our galaxy, 26,000 light-years off. Behind those clouds of dust sits a black hole as heavy as four million Suns.", "ko": "지금 바라보는 곳이 2만 6천 광년 떨어진 우리 은하의 한가운데입니다. 저 먼지구름 뒤에는 태양 400만 개만큼 무거운 블랙홀이 있습니다." },
+      "lagoon": { "en": "Sweep along here with binoculars. This glow is the Lagoon, a cloud of gas where stars are being born.", "ko": "쌍안경으로 이 근처를 천천히 훑어보세요. 이 빛은 별들이 태어나고 있는 가스 구름, 석호성운입니다." }
+    },
+    "antares": {
+      "title": { "en": "Antares, the scorpion’s heart", "ko": "전갈의 심장 안타레스" },
+      "short": { "en": "Antares", "ko": "안타레스" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "The red star {where} is Antares, the heart of Scorpius. Its name means rival of Mars, and the two really do look alike.", "ko": "{where}에 있는 붉은 별은 전갈자리의 심장 안타레스입니다. 이름은 화성의 맞수라는 뜻이고, 둘은 정말로 닮았습니다." },
+      "end": { "en": "It is a star near the end of its life, swollen to about 700 times the width of the Sun. One day it will explode, and for some weeks it may rival the half Moon.", "ko": "생의 끝에 다다른 별로, 태양 지름의 약 700배까지 부풀어 있습니다. 언젠가 폭발하면 몇 주 동안 반달만큼 밝을 수도 있습니다." }
+    },
+    "arcturus": {
+      "title": { "en": "Arcturus", "ko": "아크투루스" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "arc": { "en": "Follow the curve of the Big Dipper’s handle and keep going. You arrive at Arcturus, a bright orange star {where}.", "ko": "북두칠성 손잡이의 곡선을 따라 계속 나아가 보세요. {where}에 있는 밝은 주황색 별 아크투루스에 닿습니다." },
+      "find": { "en": "The bright orange star {where} is Arcturus, at the foot of a kite-shaped figure, Boötes the herdsman.", "ko": "{where}에 있는 밝은 주황색 별은 아크투루스입니다. 연 모양을 한 목동자리의 맨 아래에 있습니다." },
+      "fair": { "en": "In 1933 its light was used to switch on the World’s Fair in Chicago. People believed it had left the star during the city’s last great fair, forty years earlier.", "ko": "1933년 시카고 만국박람회는 이 별의 빛으로 불을 켜며 문을 열었습니다. 사람들은 그 빛이 40년 전 시카고에서 열린 지난 박람회 때 별을 떠났다고 믿었습니다." }
+    },
+    "cross": {
+      "title": { "en": "The Southern Cross", "ko": "남십자자리" },
+      "short": { "en": "Southern Cross", "ko": "남십자자리" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Four bright stars {where} make the Southern Cross. It is the smallest constellation of all, and it flies on the flags of Australia, New Zealand, Brazil and more.", "ko": "{where}에 있는 밝은 별 네 개가 남십자자리를 이룹니다. 모든 별자리 가운데 가장 작지만, 호주와 뉴질랜드, 브라질을 비롯한 여러 나라의 국기에 그려져 있습니다." },
+      "south": { "en": "There is no bright pole star in the south. Extend the long arm of the Cross four and a half times instead. That empty spot is the point the whole sky turns around. Drop straight down from it, and you are facing south.", "ko": "남쪽 하늘에는 밝은 극성이 없습니다. 대신 남십자자리의 긴 축을 네 배 반만큼 늘려 보세요. 그 빈자리가 하늘 전체가 도는 중심입니다. 거기서 곧장 아래로 내려오면 그쪽이 남쪽입니다." },
+      "coalsack": { "en": "Beside it, the Milky Way seems to have a hole. That is the Coalsack, a cloud of dust 600 light-years away that hides everything behind it.", "ko": "그 옆의 은하수에는 구멍이 난 듯한 곳이 있습니다. 600광년 떨어진 먼지구름 석탄자루성운이 뒤쪽의 별빛을 모두 가리고 있습니다." }
+    },
+    "alphacen": {
+      "title": { "en": "Alpha Centauri, next door", "ko": "가장 가까운 이웃 알파 센타우리" },
+      "short": { "en": "Alpha Centauri", "ko": "알파 센타우리" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "The brighter of these two stars {where} is Alpha Centauri. It is the nearest star system to ours, 4.4 light-years away.", "ko": "{where}에 있는 두 별 가운데 더 밝은 쪽이 알파 센타우리입니다. 4.4광년 떨어진, 태양계에서 가장 가까운 항성계입니다." },
+      "three": { "en": "It is really two suns with a third, faint one far out. Seen from there, our own Sun would be one more bright star, in Cassiopeia.", "ko": "실제로는 태양 같은 별 두 개와 멀리 떨어진 희미한 별 하나로 이루어져 있습니다. 그곳에서 보면 우리 태양은 카시오페이아자리의 밝은 별 하나로 보입니다." }
+    },
+    "clouds": {
+      "title": { "en": "The Magellanic Clouds", "ko": "마젤란은하" },
+      "short": { "en": "Magellanic Clouds", "ko": "마젤란은하" },
+      "tag": { "en": "By eye from a dark place", "ko": "어두운 곳에서 맨눈으로" },
+      "find": { "en": "Two scraps of the Milky Way seem to have come loose, {where}. They are galaxies of their own, 160,000 and 200,000 light-years away.", "ko": "{where}에 은하수에서 떨어져 나온 듯한 조각 두 개가 있습니다. 각각 16만 광년과 20만 광년 떨어진 별개의 은하, 대마젤란은하와 소마젤란은하입니다." },
+      "nova": { "en": "In 1987 a star blew up inside the larger one. It was the nearest supernova in almost four hundred years, and people in the south could see it without a telescope.", "ko": "1987년 큰 쪽 은하에서 별 하나가 폭발했습니다. 거의 400년 만에 가장 가까운 초신성이었고, 남반구에서는 망원경 없이도 보였습니다." }
+    },
+    "omega": {
+      "title": { "en": "Omega Centauri", "ko": "오메가 센타우리" },
+      "tag": { "en": "By eye from a dark place. Better in binoculars.", "ko": "어두운 곳에서는 맨눈으로. 쌍안경이면 더 잘." },
+      "find": { "en": "To the eye this is one fuzzy star, {where}. The old star maps even gave it a star’s name.", "ko": "눈으로 보면 {where}에 있는 흐릿한 별 하나입니다. 옛 별 지도에는 별 이름까지 붙어 있었습니다." },
+      "ball": { "en": "It is ten million stars in a ball. It may be the core of a small galaxy that ours swallowed long ago.", "ko": "실제로는 별 천만 개가 공처럼 모인 것입니다. 오래전 우리 은하가 삼킨 작은 은하의 중심부일 수도 있습니다." }
+    },
+    "carina": {
+      "title": { "en": "The Carina Nebula", "ko": "용골자리성운" },
+      "short": { "en": "Carina Nebula", "ko": "용골자리성운" },
+      "tag": { "en": "By eye from a dark place. Wonderful in binoculars.", "ko": "어두운 곳에서는 맨눈으로. 쌍안경이면 더 멋지게." },
+      "find": { "en": "The brightest knot in this stretch of the Milky Way, {where}, is the Carina Nebula. It is four times the size of Orion’s.", "ko": "{where}에 은하수가 유난히 밝게 뭉친 곳이 있습니다. 오리온대성운보다 네 배 큰 용골자리성운입니다." },
+      "eta": { "en": "Inside it is Eta Carinae. In 1843 that star flared up until only Sirius was brighter. It threw off a good part of itself, and survived.", "ko": "그 안에 용골자리 에타별이 있습니다. 1843년에 이 별은 시리우스 다음으로 밝아질 만큼 타올랐습니다. 자기 몸의 상당 부분을 내뿜고도 살아남았습니다." }
+    },
+    "aldebaran": {
+      "title": { "en": "Aldebaran, the bull’s eye", "ko": "황소의 눈 알데바란" },
+      "short": { "en": "Aldebaran", "ko": "알데바란" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "The orange star {where} is Aldebaran, the eye of Taurus the bull. The V of fainter stars around it is his face.", "ko": "{where}에 있는 주황색 별은 황소자리의 눈 알데바란입니다. 둘레에 V자로 놓인 희미한 별들이 황소의 얼굴입니다." },
+      "hyades": { "en": "Those fainter stars are a real family, the Hyades, 150 light-years away. Aldebaran is less than half as far, and only happens to stand in front.", "ko": "희미한 별들은 150광년 떨어진 히아데스성단으로, 함께 태어난 가족입니다. 알데바란은 그 절반도 안 되는 거리에서 우연히 앞에 서 있을 뿐입니다." }
+    },
+    "gemini": {
+      "title": { "en": "Castor and Pollux", "ko": "카스토르와 폴룩스" },
+      "short": { "en": "Gemini", "ko": "쌍둥이자리" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Two bright stars side by side, {where}, are Castor and Pollux, the heads of the Twins.", "ko": "{where}에서 나란히 빛나는 두 별은 쌍둥이의 머리, 카스토르와 폴룩스입니다." },
+      "six": { "en": "Castor looks like one star, and is really six. Pollux, the golden one, is an old giant nine times as wide as the Sun.", "ko": "카스토르는 별 하나로 보이지만 실제로는 여섯 개입니다. 금빛의 폴룩스는 지름이 태양의 아홉 배인 늙은 거성입니다." }
+    },
+    "leo": {
+      "title": { "en": "Leo, the lion", "ko": "사자자리" },
+      "short": { "en": "Leo", "ko": "사자자리" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Six stars curve like a sickle, {where}, with bright Regulus at the end of the handle. That is the head and mane of Leo, the lion.", "ko": "{where}에 별 여섯 개가 낫 모양으로 굽어 있고, 손잡이 끝에는 밝은 레굴루스가 있습니다. 사자자리의 머리와 갈기입니다." },
+      "spin": { "en": "Regulus spins once in about sixteen hours, so fast that it bulges. It is a third wider around the middle than from pole to pole.", "ko": "레굴루스는 약 16시간에 한 바퀴씩 돕니다. 너무 빨리 돌아서 적도 쪽 지름이 극 쪽 지름보다 3분의 1이나 더 깁니다." }
+    },
+    "m13": {
+      "title": { "en": "The Hercules Cluster", "ko": "헤르쿨레스 대성단" },
+      "short": { "en": "Hercules Cluster", "ko": "헤르쿨레스 대성단" },
+      "tag": { "en": "Binoculars", "ko": "쌍안경으로" },
+      "find": { "en": "Four stars {where} make a lopsided square, the Keystone of Hercules. On one side of it hides a faint, fuzzy dot.", "ko": "{where}에 있는 별 네 개가 찌그러진 사각형을 이룹니다. 헤르쿨레스의 쐐기돌이라고 부릅니다. 그 한쪽 변에 희미하고 흐릿한 점이 숨어 있습니다." },
+      "message": { "en": "It is a ball of several hundred thousand stars. In 1974 astronomers aimed a radio message at it. Allow some 46,000 years for a reply.", "ko": "별 수십만 개가 모인 공입니다. 1974년 천문학자들이 이곳으로 전파 메시지를 보냈습니다. 답장을 받으려면 4만 6천 년쯤 기다려야 합니다." }
+    },
+    "canopus": {
+      "title": { "en": "Canopus", "ko": "카노푸스" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Canopus, {where}, is the second brightest star of the night. Spacecraft find their bearings by it.", "ko": "{where}에 있는 카노푸스는 밤하늘에서 두 번째로 밝은 별입니다. 우주선은 이 별을 보고 방향을 잡습니다." },
+      "oldman": { "en": "In East Asia it is the Old Man of the South Pole. He barely clears the horizon there, and seeing him is said to bring a long life.", "ko": "동아시아에서는 남극노인성이라고 부릅니다. 지평선 위로 겨우 떠오르는 별이어서, 한 번 보면 오래 산다는 이야기가 전해집니다. 한국에서는 제주도가 이 별을 보기 좋은 곳입니다." }
+    },
+    "peg51": {
+      "title": { "en": "A star with a planet", "ko": "행성을 거느린 별" },
+      "short": { "en": "51 Pegasi", "ko": "페가수스자리 51" },
+      "tag": { "en": "By eye from a dark place", "ko": "어두운 곳에서 맨눈으로" },
+      "find": { "en": "You would never notice this star, just outside the Great Square {where}. It is called 51 Pegasi, and it is much like our Sun.", "ko": "페가수스 대사각형 바로 바깥, {where}에 있는 이 별은 눈에 잘 띄지 않습니다. 이름은 페가수스자리 51이고, 우리 태양과 많이 닮았습니다." },
+      "planet": { "en": "In 1995 two astronomers in Geneva noticed it wobble. Something was circling it every four days. It was the first planet found around another star like the Sun. Thousands more have turned up since.", "ko": "1995년 제네바의 천문학자 두 사람이 이 별이 흔들리는 것을 알아챘습니다. 나흘에 한 번씩 그 둘레를 도는 것이 있었습니다. 태양과 비슷한 별에서 처음 발견된 행성입니다. 그 뒤로 수천 개가 더 발견되었습니다." }
+    },
+    "algol": {
+      "title": { "en": "Algol, the winking star", "ko": "깜박이는 별 알골" },
+      "short": { "en": "Algol", "ko": "알골" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Algol, {where}, winks. Every 2 days, 20 hours and 49 minutes a dimmer star crosses in front of it, and for a few hours it drops to a third of its light.", "ko": "{where}에 있는 알골은 깜박이는 별입니다. 2일 20시간 49분마다 어두운 짝별이 앞을 지나가면서, 몇 시간 동안 밝기가 3분의 1로 떨어집니다." }
+    },
+    "capella": {
+      "title": { "en": "Capella", "ko": "카펠라" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Golden Capella, {where}, looks like a single star. It is two giants, each around ten times as wide as the Sun, that circle each other every 104 days.", "ko": "{where}에 있는 금빛 카펠라는 별 하나로 보입니다. 실제로는 지름이 태양의 열 배쯤 되는 거성 두 개가 104일마다 서로를 한 바퀴씩 돕니다." }
+    },
+    "spica": {
+      "title": { "en": "Spica", "ko": "스피카" },
+      "tag": { "en": "By eye", "ko": "맨눈으로" },
+      "find": { "en": "Blue-white Spica, {where}, is two stars in one. They race around each other in four days, so close that each pulls the other into the shape of an egg.", "ko": "{where}에 있는 청백색 별 스피카는 실제로는 별 두 개입니다. 나흘에 한 바퀴씩 서로를 도는데, 아주 가까워서 서로를 달걀 모양으로 잡아당깁니다." }
+    },
+    "albireo": {
+      "title": { "en": "Albireo, gold and blue", "ko": "금빛과 푸른빛의 알비레오" },
+      "short": { "en": "Albireo", "ko": "알비레오" },
+      "tag": { "en": "A small telescope", "ko": "작은 망원경으로" },
+      "find": { "en": "Cygnus the swan flies along the Milky Way, {where}. Albireo marks its beak.", "ko": "{where}에서 백조자리가 은하수를 따라 날아갑니다. 알비레오는 그 부리입니다." },
+      "pair": { "en": "The eye sees one star. A small telescope shows two, one gold and the other blue.", "ko": "눈에는 별 하나로 보이지만, 작은 망원경으로 보면 두 개입니다. 하나는 금빛이고 하나는 푸른빛입니다." }
+    }
+  },
+
+  "moon": {
+    "tag": { "en": "By eye. Binoculars for the craters.", "ko": "맨눈으로. 크레이터는 쌍안경으로." },
+    "title": { "en": "The Moon", "ko": "달" },
+    "short": { "en": "Moon", "ko": "달" },
+    "titleWith": { "en": "The Moon and {planet}", "ko": "달과 {planet}" },
+    "shortWith": { "en": "Moon and {planet}", "ko": "달과 {planet}" },
+    "full": { "en": "The Moon is full tonight.", "ko": "{night} 달은 보름달입니다." },
+    "first": { "en": "The Moon is at first quarter tonight, with half of its face lit.", "ko": "{night} 달은 상현달입니다. 앞면의 절반이 빛납니다." },
+    "last": { "en": "The Moon is at last quarter tonight, with half of its face lit.", "ko": "{night} 달은 하현달입니다. 앞면의 절반이 빛납니다." },
+    "other": { "en": "Tonight’s Moon is a {phase}, {pct} percent lit.", "ko": "{night} 달은 {phase:이며}, 앞면의 {pct}%가 빛납니다." },
+    "where": { "en": " You will find it {where}.", "ko": " {where}에 있습니다." },
+    "besideMars": { "en": " The orange light {beside} it is Mars.", "ko": " 달 {beside}에서 주황색으로 빛나는 것은 화성입니다." },
+    "besideSaturn": { "en": " The pale yellow light {beside} it is Saturn.", "ko": " 달 {beside}에서 연노란색으로 빛나는 것은 토성입니다." },
+    "beside": { "en": " The bright light {beside} it is {planet}.", "ko": " 달 {beside}에서 밝게 빛나는 것은 {planet}입니다." },
+    "seasFull": { "en": "The dark patches are plains of lava that set more than three billion years ago. The bright streaks are splashes, thrown out by the impacts that dug the craters.", "ko": "어두운 부분은 30억 년도 더 전에 굳은 용암 평원입니다. 밝은 줄무늬는 충돌로 크레이터가 파일 때 튀어 나간 흔적입니다." },
+    "seasRising": { "en": "The dark patches are plains of lava that set more than three billion years ago. Aim binoculars at the edge of the shadow. The Sun is rising there, and the long shadows make every crater stand out.", "ko": "어두운 부분은 30억 년도 더 전에 굳은 용암 평원입니다. 쌍안경으로 그림자의 경계를 보세요. 그곳에서는 지금 해가 뜨고 있어서, 긴 그림자 덕분에 크레이터가 하나하나 또렷합니다." },
+    "seasSetting": { "en": "The dark patches are plains of lava that set more than three billion years ago. Aim binoculars at the edge of the shadow. The Sun is setting there, and the long shadows make every crater stand out.", "ko": "어두운 부분은 30억 년도 더 전에 굳은 용암 평원입니다. 쌍안경으로 그림자의 경계를 보세요. 그곳에서는 지금 해가 지고 있어서, 긴 그림자 덕분에 크레이터가 하나하나 또렷합니다." }
+  },
+  "phases": {
+    "new": { "en": "new Moon", "ko": "삭" },
+    "waxingCrescent": { "en": "waxing crescent", "ko": "초승달" },
+    "first": { "en": "first quarter", "ko": "상현달" },
+    "waxingGibbous": { "en": "waxing gibbous", "ko": "차오르는 달" },
+    "full": { "en": "full Moon", "ko": "보름달" },
+    "waningGibbous": { "en": "waning gibbous", "ko": "기우는 달" },
+    "last": { "en": "last quarter", "ko": "하현달" },
+    "waningCrescent": { "en": "waning crescent", "ko": "그믐달" }
+  },
+  "moonTitles": {
+    "new": { "en": "The new Moon", "ko": "삭" },
+    "waxingCrescent": { "en": "A waxing crescent Moon", "ko": "초승달" },
+    "first": { "en": "A half Moon", "ko": "상현 반달" },
+    "waxingGibbous": { "en": "A waxing gibbous Moon", "ko": "차오르는 달" },
+    "full": { "en": "The full Moon", "ko": "보름달" },
+    "waningGibbous": { "en": "A waning gibbous Moon", "ko": "기우는 달" },
+    "last": { "en": "A half Moon", "ko": "하현 반달" },
+    "waningCrescent": { "en": "A waning crescent Moon", "ko": "그믐달" }
+  },
+
+  "showers": {
+    "Quadrantids": { "en": "Quadrantids", "ko": "사분의자리 유성우" },
+    "Lyrids": { "en": "Lyrids", "ko": "거문고자리 유성우" },
+    "Eta Aquariids": { "en": "Eta Aquariids", "ko": "물병자리 에타 유성우" },
+    "Delta Aquariids": { "en": "Delta Aquariids", "ko": "물병자리 델타 유성우" },
+    "Perseids": { "en": "Perseids", "ko": "페르세우스자리 유성우" },
+    "Orionids": { "en": "Orionids", "ko": "오리온자리 유성우" },
+    "Leonids": { "en": "Leonids", "ko": "사자자리 유성우" },
+    "Geminids": { "en": "Geminids", "ko": "쌍둥이자리 유성우" },
+    "Ursids": { "en": "Ursids", "ko": "작은곰자리 유성우" }
+  },
+  "shower": {
+    "title": { "en": "The {name}", "ko": "{name}" },
+    "tag": { "en": "By eye from a dark place", "ko": "어두운 곳에서 맨눈으로" },
+    "tonight": { "en": "Tonight is the peak of the {name}, a meteor shower.", "ko": "{night:은} {name:이} 절정에 이르는 때입니다." },
+    "tomorrow": { "en": "The peak is tomorrow, but you can already look for the {name}, a meteor shower.", "ko": "절정은 하루 뒤지만 {name:은} 벌써 볼 수 있습니다." },
+    "soon": { "en": "The peak is in two days, but you can already look for the {name}, a meteor shower.", "ko": "절정은 이틀 뒤지만 {name:은} 벌써 볼 수 있습니다." },
+    "past": { "en": "You can still catch the last of the {name}, a meteor shower.", "ko": "절정은 지났지만 {name:을} 아직 볼 수 있습니다." },
+    "climbs": { "en": " From a dark place you might see {n} an hour now, and more as this spot climbs.", "ko": " 어두운 곳이라면 지금 한 시간에 {n}개쯤 보이고, 이 지점이 높아질수록 더 많아집니다." },
+    "sinks": { "en": " From a dark place you might see {n} an hour now, and fewer as this spot sinks.", "ko": " 어두운 곳이라면 지금 한 시간에 {n}개쯤 보이고, 이 지점이 낮아질수록 줄어듭니다." },
+    "fast": { "en": " Here they are sped up.", "ko": " 이 화면에서는 속도를 높여 보여 드립니다." },
+    "anywhere": { "en": "They seem to pour from this one point {where}, but they can flash anywhere. So look at no star in particular. Lie back, take in as much sky as you can, and wait.", "ko": "모두 {where}에 있는 이 한 점에서 쏟아지는 것 같지만, 유성은 하늘 어디에서나 나타날 수 있습니다. 별 하나만 보지 말고, 누워서 하늘을 되도록 넓게 보며 기다리세요." },
+    "point": { "en": "Where they seem to come from", "ko": "유성이 쏟아져 나오는 듯한 점" }
+  },
+
+  "opening": {
+    "lightsOut": { "en": "Lights out", "ko": "불을 끄고" },
+    "daylightOff": { "en": "Daylight off", "ko": "낮의 빛을 끄고" },
+    "beyondTwilight": { "en": "Beyond the twilight", "ko": "어스름 너머" },
+    "wholeSky": { "en": "The whole sky", "ko": "하늘 전체" },
+    "midnightSun": { "en": "It is {time} {here}, and tonight the Sun does not set at all.", "ko": "지금 {place:은} {time}이고, {night}에는 해가 아예 지지 않습니다." },
+    "switchOff": { "en": "In a planetarium we can simply switch the daylight off. Here are the {n} stars that are over your head right now, behind the blue.", "ko": "플라네타륨에서는 낮의 빛을 그냥 끌 수 있습니다. 파란 하늘 뒤에서 지금 머리 위에 떠 있는 별 {n}개입니다." },
+    "whiteNight": { "en": "It is {time} {here}. The Sun dips only just below the horizon tonight, so it never gets properly dark.", "ko": "지금 {place:은} {time}입니다. {night}에는 해가 지평선 바로 아래까지만 내려가서 완전히 어두워지지 않습니다." },
+    "takeAway": { "en": "Here we can take the twilight away. About {n} stars are waiting behind it.", "ko": "여기서는 남은 빛을 걷어 낼 수 있습니다. 그 뒤에 별 {n}개쯤이 기다리고 있습니다." },
+    "remoteNow": { "en": "It is {time} {here}, far from any town. About {n} stars are out.", "ko": "지금 {place:은} {time}입니다. 가까이에 도시가 없어서 별이 {n}개쯤 보입니다." },
+    "remoteLater": { "en": "Picture yourself {here} at {time} tonight, far from any town. About {n} stars are out.", "ko": "{night} {time}, 도시에서 멀리 떨어진 {place}에 서 있다고 상상해 보세요. 별이 {n}개쯤 떠 있습니다." },
+    "cityNow": { "en": "It is {time} {here}. The street lights are on, and you might count {n} stars.", "ko": "지금 {place:은} {time}입니다. 거리에 불이 켜져 있어서 별은 {n}개쯤 셀 수 있습니다." },
+    "cityLater": { "en": "Picture yourself {here} at {time} tonight, with the street lights on. You might count {n} stars.", "ko": "{night} {time}, 거리에 불이 켜진 {place}에 서 있다고 상상해 보세요. 별은 {n}개쯤 셀 수 있습니다." },
+    "dark": { "en": "Now every light goes out. About {n} stars were there all along.", "ko": "이제 모든 불이 꺼집니다. 별 {n}개쯤이 줄곧 그 자리에 있었습니다." },
+    "moon": { "en": " The Moon hides the faintest.", "ko": " 가장 희미한 별들은 달빛에 가려졌습니다." },
+    "moonStill": { "en": " The Moon still hides the faintest.", "ko": " 가장 희미한 별들은 아직 달빛에 가려져 있습니다." },
+    "southPole": { "en": "At the pole every direction is north. So people here use a grid instead, with north pointing along the Greenwich meridian, and so does this tour.", "ko": "남극점에서는 모든 방향이 북쪽입니다. 그래서 이곳 사람들은 그리니치 자오선 쪽을 북쪽으로 정한 격자를 쓰고, 이 안내도 그렇게 합니다." },
+    "northPole": { "en": "At the pole every direction is south. So this tour uses a grid instead, with north pointing away from Greenwich.", "ko": "북극점에서는 모든 방향이 남쪽입니다. 그래서 이 안내는 그리니치 반대쪽을 북쪽으로 정한 격자를 씁니다." },
+    "milkyWay": { "en": "The pale band across the sky is the Milky Way. It is our own galaxy, seen from the inside. It holds billions of stars, too far away to tell apart.", "ko": "하늘을 가로지르는 희미한 띠가 은하수입니다. 우리 은하를 안쪽에서 바라본 모습으로, 수십억 개의 별이 너무 멀리 있어서 하나하나 구별되지 않습니다." }
+  },
+
+  "north": {
+    "title": { "en": "Find north", "ko": "북쪽 찾기" },
+    "short": { "en": "North Star", "ko": "북극성" },
+    "tag": { "en": "By eye", "ko": "맨눈으로" },
+    "outsideDipper": { "en": "Follow the end of the Big Dipper’s bowl", "ko": "북두칠성 국자 끝의 두 별을 따라가세요" },
+    "outsideCassiopeia": { "en": "The middle of Cassiopeia’s zigzag aims at it", "ko": "카시오페이아 지그재그의 가운데가 가리킵니다" },
+    "dipper": { "en": "Seven bright stars {where} make the Big Dipper. You can use it as a compass.", "ko": "{where}에 있는 밝은 별 일곱 개가 북두칠성입니다. 나침반으로 쓸 수 있습니다." },
+    "pointers": { "en": "Take the two stars at the end of the bowl. Follow their line for five times the distance between them, and you reach Polaris, the North Star.", "ko": "국자 끝의 두 별을 찾으세요. 두 별 사이 거리의 다섯 배만큼 그대로 이어 가면 북극성에 닿습니다." },
+    "cassiopeia": { "en": "Five stars in a zigzag {where} make Cassiopeia, the vain queen of Greek legend.", "ko": "{where}에 지그재그로 놓인 별 다섯 개가 카시오페이아자리입니다. 그리스 신화에 나오는 허영심 많은 왕비입니다." },
+    "zigzag": { "en": "The middle point of the zigzag aims roughly at Polaris, the North Star. Many stars are brighter, and none is more useful.", "ko": "지그재그의 가운데 별은 대략 북극성 쪽을 가리킵니다. 북극성보다 밝은 별은 많지만, 이만큼 쓸모 있는 별은 없습니다." },
+    "still": { "en": "It hardly moves all night, while everything else turns around it. It stands {n} degrees above the horizon. That is also your latitude {here}, to within a degree.", "ko": "북극성은 밤새 거의 움직이지 않고, 나머지 별은 모두 그 둘레를 돕니다. 지평선 위로 {n}도 높이에 있는데, 이 숫자는 {place}의 위도와 거의 같습니다." }
+  },
+  "south": {
+    "title": { "en": "Find south", "ko": "남쪽 찾기" },
+    "outside": { "en": "Extend its long arm four and a half times to find south", "ko": "긴 축을 네 배 반 늘리면 남쪽을 찾을 수 있습니다" }
+  },
+
+  "closing": {
+    "untilDawn": { "en": "Until dawn", "ko": "새벽까지" },
+    "rest": { "en": "The rest of the night", "ko": "남은 밤" },
+    "runPole": { "en": "Let the hours run. Here, so near the pole, hardly anything rises or sets. The whole sky just turns above you.", "ko": "이제 시간을 빨리 돌려 보겠습니다. 극에 가까운 이곳에서는 뜨고 지는 별이 거의 없습니다. 하늘 전체가 머리 위에서 돌 뿐입니다." },
+    "run": { "en": "Let the rest of the night go by. Stars climb out of the east and sink in the west, because the ground under your feet is turning.", "ko": "이제 남은 밤을 빨리 돌려 보겠습니다. 별들이 동쪽에서 떠올라 서쪽으로 집니다. 발밑의 땅이 돌고 있기 때문입니다." },
+    "dawnVenus": { "en": "Before dawn, Venus blazes {where}.", "ko": "동트기 전, {where}에서 금성이 눈부시게 빛납니다." },
+    "dawn": { "en": "Before dawn, {planet} shines {where}.", "ko": "동트기 전, {where}에서 {planet:이} 빛납니다." },
+    "morningVenus": { "en": "Toward morning, Venus blazes {where}.", "ko": "아침이 가까워지면 {where}에서 금성이 눈부시게 빛납니다." },
+    "morning": { "en": "Toward morning, {planet} shines {where}.", "ko": "아침이 가까워지면 {where}에서 {planet:이} 빛납니다." },
+    "rises": { "en": " It rises at {time}.", "ko": " 뜨는 시각은 {time}입니다." },
+    "sun": { "en": " The Sun follows at {time}.", "ko": " 해는 {time}에 뜹니다." },
+    "sunrise": { "en": "The Sun comes up at {time}, and the stars fade out one by one.", "ko": "{time}에 해가 뜨면 별들은 하나씩 사라집니다." },
+    "waitSun": { "en": "Outside you will have to wait for all this.", "ko": "실제 하늘에서 이 별들을 보려면 조금 기다려야 합니다." },
+    "backSun": { "en": " The first properly dark night {here} comes around {date}.", "ko": " {place}에 완전히 어두운 밤이 돌아오는 때는 {date} 무렵입니다." },
+    "waitWhite": { "en": "Outside, only the brightest of these shine through the twilight.", "ko": "실제 하늘에서는 가장 밝은 별들만 어스름을 뚫고 보입니다." },
+    "backWhite": { "en": " Properly dark nights are back around {date}.", "ko": " 완전히 어두운 밤은 {date} 무렵 돌아옵니다." },
+    "outside": { "en": "Now try it outside. Eyes need twenty minutes to get used to the dark, so if you bring this page along, turn on its red light.", "ko": "이제 밖으로 나가 보세요. 눈이 어둠에 익숙해지는 데 20분쯤 걸립니다. 이 페이지를 들고 나가신다면 붉은 조명을 켜 주세요." },
+    "startWith": { "en": " Start with {name}, {where} at {time}.", "ko": " {name}부터 찾아보세요. {time}에 {where}에 있습니다." }
+  },
+  "easy": {
+    "moon": { "en": "the Moon", "ko": "달" },
+    "Saturn": { "en": "Saturn", "ko": "토성" },
+    "Jupiter": { "en": "Jupiter", "ko": "목성" },
+    "Venus": { "en": "Venus", "ko": "금성" },
+    "Mars": { "en": "Mars", "ko": "화성" },
+    "orion": { "en": "Orion", "ko": "오리온자리" },
+    "sirius": { "en": "Sirius", "ko": "시리우스" },
+    "triangle": { "en": "the Summer Triangle", "ko": "여름의 대삼각형" },
+    "arcturus": { "en": "Arcturus", "ko": "아크투루스" },
+    "cross": { "en": "the Southern Cross", "ko": "남십자자리" },
+    "south": { "en": "the Southern Cross", "ko": "남십자자리" },
+    "alphacen": { "en": "Alpha Centauri", "ko": "알파 센타우리" },
+    "antares": { "en": "Antares", "ko": "안타레스" },
+    "canopus": { "en": "Canopus", "ko": "카노푸스" },
+    "capella": { "en": "Capella", "ko": "카펠라" },
+    "pleiades": { "en": "the Pleiades", "ko": "플레이아데스성단" },
+    "gemini": { "en": "Castor and Pollux", "ko": "카스토르와 폴룩스" },
+    "leo": { "en": "Leo", "ko": "사자자리" }
+  },
+
+  "tonight": {
+    "midnightSun": { "en": "The Sun does not set tonight. The planetarium can switch it off for you.", "ko": "{night}에는 해가 지지 않습니다. 플라네타륨에서는 해를 꺼 드릴 수 있습니다." },
+    "whiteNight": { "en": "It never gets properly dark tonight.", "ko": "{night}에는 완전히 어두워지지 않습니다." },
+    "up": { "en": "{things} is up when it gets dark.", "ko": "어두워지면 {things:이} 떠 있습니다." },
+    "upMany": { "en": "{things} are up when it gets dark.", "ko": "어두워지면 {things:이} 떠 있습니다." },
+    "upUntil": { "en": "{things} is up when it gets dark, until {time}.", "ko": "어두워지면 {things:이} 떠 있고, {time}에 집니다." },
+    "evening": { "en": "{things} is up in the evening.", "ko": "저녁에는 {things:이} 떠 있습니다." },
+    "eveningMany": { "en": "{things} are up in the evening.", "ko": "저녁에는 {things:이} 떠 있습니다." },
+    "eveningUntil": { "en": "{things} is up in the evening, until {time}.", "ko": "저녁에는 {things:이} 떠 있고, {time}에 집니다." },
+    "riseFirst": { "en": "{thing} rises at {time}", "ko": "{thing:은} {time}" },
+    "riseNext": { "en": "{thing} at {time}", "ko": "{thing:은} {time}" },
+    "rises": { "en": "{list}.", "ko": "{list}에 뜹니다." },
+    "dawn": { "en": "{thing} comes up before dawn, at {time}.", "ko": "{thing:은} 동트기 전 {time}에 뜹니다." },
+    "none": { "en": "There are no bright planets tonight, and no Moon in the way. It is a good night for stars.", "ko": "{night}에는 밝은 행성도, 방해하는 달빛도 없어서 별을 보기에 좋습니다." },
+    "noneWhite": { "en": "The brightest stars still come through.", "ko": "가장 밝은 별들은 그래도 보입니다." },
+    "moons": {
+      "waxingCrescent": { "en": "a waxing crescent Moon", "ko": "초승달" },
+      "first": { "en": "a half Moon", "ko": "반달" },
+      "waxingGibbous": { "en": "a waxing gibbous Moon", "ko": "차오르는 달" },
+      "full": { "en": "the full Moon", "ko": "보름달" },
+      "waningGibbous": { "en": "a waning gibbous Moon", "ko": "기우는 달" },
+      "last": { "en": "a half Moon", "ko": "반달" },
+      "waningCrescent": { "en": "a waning crescent Moon", "ko": "그믐달" },
+      "new": { "en": "a new Moon", "ko": "삭" }
+    }
+  }
+}

@@ -1,0 +1,1457 @@
+{
+  "bodies": {
+    "Sun": {
+      "name": { "en": "Sun", "ko": "태양" },
+      "kind": { "en": "the nearest star", "ko": "가장 가까운 별" },
+      "note": { "en": "The nearest star, and the only one whose surface we can watch. Never look at it through binoculars or a telescope.", "ko": "가장 가까운 별이자 표면을 자세히 볼 수 있는 유일한 별입니다. 쌍안경이나 망원경으로 절대 보지 마세요." },
+      "also": { "en": "", "ko": "해" }
+    },
+    "Moon": {
+      "name": { "en": "Moon", "ko": "달" },
+      "kind": { "en": "the Earth’s companion", "ko": "지구의 위성" },
+      "note": { "en": "The same side always faces us, because the Moon turns exactly once on each trip around the Earth.", "ko": "달은 지구를 한 바퀴 도는 동안 정확히 한 번 자전하기 때문에 늘 같은 면이 우리를 향합니다." },
+      "also": { "en": "", "ko": "달님" }
+    },
+    "Mercury": {
+      "name": { "en": "Mercury", "ko": "수성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "The smallest planet and the fastest. Its year lasts 88 days.", "ko": "가장 작고 가장 빠른 행성입니다. 1년이 88일입니다." }
+    },
+    "Venus": {
+      "name": { "en": "Venus", "ko": "금성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "Almost the Earth’s twin in size, wrapped in clouds of acid. It spins so slowly that its day is longer than its year.", "ko": "크기는 지구와 거의 같고 산성 구름에 싸여 있습니다. 아주 천천히 돌아서 하루가 1년보다 깁니다." },
+      "also": { "en": "", "ko": "샛별 개밥바라기" }
+    },
+    "Mars": {
+      "name": { "en": "Mars", "ko": "화성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "A cold desert half as wide as the Earth, with a volcano two and a half times as tall as Everest.", "ko": "지름이 지구의 절반인 추운 사막입니다. 에베레스트산보다 두 배 반 높은 화산이 있습니다." }
+    },
+    "Jupiter": {
+      "name": { "en": "Jupiter", "ko": "목성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "More than twice as heavy as all the other planets put together. Its Red Spot is a storm wider than the Earth.", "ko": "다른 행성을 모두 합친 것보다 두 배 넘게 무겁습니다. 대적점은 지구보다 넓은 폭풍입니다." }
+    },
+    "Saturn": {
+      "name": { "en": "Saturn", "ko": "토성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "So light for its size that it would float on water. The rings are countless pieces of ice, most of them smaller than a house.", "ko": "크기에 비해 가벼워서 물에 뜰 정도입니다. 고리는 셀 수 없이 많은 얼음 조각이고, 대부분 집보다 작습니다." }
+    },
+    "Uranus": {
+      "name": { "en": "Uranus", "ko": "천왕성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "It rolls around the Sun on its side. William Herschel found it in 1781 from his garden in Bath, England.", "ko": "옆으로 누운 채 태양을 돕니다. 1781년 윌리엄 허셜이 영국 바스의 자기 집 정원에서 발견했습니다." }
+    },
+    "Neptune": {
+      "name": { "en": "Neptune", "ko": "해왕성" },
+      "kind": { "en": "planet", "ko": "행성" },
+      "note": { "en": "It was found in 1846 on paper first, because something was pulling Uranus off course.", "ko": "무언가가 천왕성의 궤도를 흔들고 있다는 사실에서 먼저 계산으로 찾아낸 행성입니다. 1846년에 발견되었습니다." }
+    }
+  },
+  "moons": {
+    "Io": { "en": "Io", "ko": "이오" },
+    "Europa": { "en": "Europa", "ko": "유로파" },
+    "Ganymede": { "en": "Ganymede", "ko": "가니메데" },
+    "Callisto": { "en": "Callisto", "ko": "칼리스토" }
+  },
+  "constellations": {
+    "Aql": {
+      "name": { "en": "Aquila", "ko": "독수리자리" },
+      "means": { "en": "the eagle", "ko": "Aquila" }
+    },
+    "And": {
+      "name": { "en": "Andromeda", "ko": "안드로메다자리" },
+      "means": { "en": "the princess", "ko": "에티오피아의 공주" }
+    },
+    "Scl": {
+      "name": { "en": "Sculptor", "ko": "조각가자리" },
+      "means": { "en": "the sculptor", "ko": "Sculptor" },
+      "also": { "en": "", "ko": "조각실자리" }
+    },
+    "Ara": {
+      "name": { "en": "Ara", "ko": "제단자리" },
+      "means": { "en": "the altar", "ko": "Ara" }
+    },
+    "Lib": {
+      "name": { "en": "Libra", "ko": "천칭자리" },
+      "means": { "en": "the scales", "ko": "Libra" },
+      "also": { "en": "", "ko": "저울자리" }
+    },
+    "Cet": {
+      "name": { "en": "Cetus", "ko": "고래자리" },
+      "means": { "en": "the sea monster", "ko": "Cetus" }
+    },
+    "Ari": {
+      "name": { "en": "Aries", "ko": "양자리" },
+      "means": { "en": "the ram", "ko": "Aries" },
+      "also": { "en": "", "ko": "숫양자리" }
+    },
+    "Sct": {
+      "name": { "en": "Scutum", "ko": "방패자리" },
+      "means": { "en": "the shield", "ko": "Scutum" }
+    },
+    "Pyx": {
+      "name": { "en": "Pyxis", "ko": "나침반자리" },
+      "means": { "en": "the mariner’s compass", "ko": "Pyxis" }
+    },
+    "Boo": {
+      "name": { "en": "Boötes", "ko": "목동자리" },
+      "means": { "en": "the herdsman", "ko": "Boötes" }
+    },
+    "Cae": {
+      "name": { "en": "Caelum", "ko": "조각칼자리" },
+      "means": { "en": "the chisel", "ko": "Caelum" }
+    },
+    "Cha": {
+      "name": { "en": "Chamaeleon", "ko": "카멜레온자리" },
+      "means": { "en": "the chameleon", "ko": "Chamaeleon" }
+    },
+    "Cnc": {
+      "name": { "en": "Cancer", "ko": "게자리" },
+      "means": { "en": "the crab", "ko": "Cancer" }
+    },
+    "Cap": {
+      "name": { "en": "Capricornus", "ko": "염소자리" },
+      "means": { "en": "the sea goat", "ko": "Capricornus" }
+    },
+    "Car": {
+      "name": { "en": "Carina", "ko": "용골자리" },
+      "means": { "en": "the keel", "ko": "Carina" }
+    },
+    "Cas": {
+      "name": { "en": "Cassiopeia", "ko": "카시오페이아자리" },
+      "means": { "en": "the queen", "ko": "에티오피아의 왕비" }
+    },
+    "Cen": {
+      "name": { "en": "Centaurus", "ko": "센타우루스자리" },
+      "means": { "en": "the centaur", "ko": "반은 사람, 반은 말" },
+      "also": { "en": "", "ko": "켄타우루스자리" }
+    },
+    "Cep": {
+      "name": { "en": "Cepheus", "ko": "세페우스자리" },
+      "means": { "en": "the king", "ko": "에티오피아의 왕" },
+      "also": { "en": "", "ko": "케페우스자리" }
+    },
+    "Com": {
+      "name": { "en": "Coma Berenices", "ko": "머리털자리" },
+      "means": { "en": "Berenice’s hair", "ko": "베레니케 왕비의 머리털" },
+      "also": { "en": "", "ko": "베레니케의 머리털" }
+    },
+    "CVn": {
+      "name": { "en": "Canes Venatici", "ko": "사냥개자리" },
+      "means": { "en": "the hunting dogs", "ko": "Canes Venatici" }
+    },
+    "Aur": {
+      "name": { "en": "Auriga", "ko": "마차부자리" },
+      "means": { "en": "the charioteer", "ko": "Auriga" },
+      "also": { "en": "", "ko": "마부자리" }
+    },
+    "Col": {
+      "name": { "en": "Columba", "ko": "비둘기자리" },
+      "means": { "en": "the dove", "ko": "Columba" }
+    },
+    "Cir": {
+      "name": { "en": "Circinus", "ko": "컴퍼스자리" },
+      "means": { "en": "the compasses", "ko": "Circinus" }
+    },
+    "Crt": {
+      "name": { "en": "Crater", "ko": "컵자리" },
+      "means": { "en": "the cup", "ko": "Crater" }
+    },
+    "CrA": {
+      "name": { "en": "Corona Australis", "ko": "남쪽왕관자리" },
+      "means": { "en": "the southern crown", "ko": "Corona Australis" },
+      "also": { "en": "", "ko": "남쪽왕관" }
+    },
+    "CrB": {
+      "name": { "en": "Corona Borealis", "ko": "북쪽왕관자리" },
+      "means": { "en": "the northern crown", "ko": "Corona Borealis" },
+      "also": { "en": "", "ko": "북쪽왕관" }
+    },
+    "Crv": {
+      "name": { "en": "Corvus", "ko": "까마귀자리" },
+      "means": { "en": "the crow", "ko": "Corvus" }
+    },
+    "Cru": {
+      "name": { "en": "Crux", "ko": "남십자자리" },
+      "means": { "en": "the Southern Cross", "ko": "Crux" }
+    },
+    "Cyg": {
+      "name": { "en": "Cygnus", "ko": "백조자리" },
+      "means": { "en": "the swan", "ko": "Cygnus" },
+      "also": { "en": "", "ko": "고니자리" }
+    },
+    "Del": {
+      "name": { "en": "Delphinus", "ko": "돌고래자리" },
+      "means": { "en": "the dolphin", "ko": "Delphinus" }
+    },
+    "Dor": {
+      "name": { "en": "Dorado", "ko": "황새치자리" },
+      "means": { "en": "the dolphinfish", "ko": "Dorado" }
+    },
+    "Dra": {
+      "name": { "en": "Draco", "ko": "용자리" },
+      "means": { "en": "the dragon", "ko": "Draco" }
+    },
+    "Nor": {
+      "name": { "en": "Norma", "ko": "직각자자리" },
+      "means": { "en": "the set square", "ko": "Norma" }
+    },
+    "Eri": {
+      "name": { "en": "Eridanus", "ko": "에리다누스자리" },
+      "means": { "en": "the river", "ko": "신화 속의 강" }
+    },
+    "Sge": {
+      "name": { "en": "Sagitta", "ko": "화살자리" },
+      "means": { "en": "the arrow", "ko": "Sagitta" }
+    },
+    "For": {
+      "name": { "en": "Fornax", "ko": "화로자리" },
+      "means": { "en": "the furnace", "ko": "Fornax" }
+    },
+    "Gem": {
+      "name": { "en": "Gemini", "ko": "쌍둥이자리" },
+      "means": { "en": "the twins", "ko": "Gemini" }
+    },
+    "Cam": {
+      "name": { "en": "Camelopardalis", "ko": "기린자리" },
+      "means": { "en": "the giraffe", "ko": "Camelopardalis" }
+    },
+    "CMa": {
+      "name": { "en": "Canis Major", "ko": "큰개자리" },
+      "means": { "en": "the great dog", "ko": "Canis Major" }
+    },
+    "UMa": {
+      "name": { "en": "Ursa Major", "ko": "큰곰자리" },
+      "means": { "en": "the great bear", "ko": "Ursa Major" }
+    },
+    "Gru": {
+      "name": { "en": "Grus", "ko": "두루미자리" },
+      "means": { "en": "the crane", "ko": "Grus" }
+    },
+    "Her": {
+      "name": { "en": "Hercules", "ko": "헤르쿨레스자리" },
+      "means": { "en": "the hero", "ko": "그리스 신화의 영웅" },
+      "also": { "en": "", "ko": "허큘리스자리 헤라클레스자리" }
+    },
+    "Hor": {
+      "name": { "en": "Horologium", "ko": "시계자리" },
+      "means": { "en": "the pendulum clock", "ko": "Horologium" }
+    },
+    "Hya": {
+      "name": { "en": "Hydra", "ko": "바다뱀자리" },
+      "means": { "en": "the water snake", "ko": "Hydra" }
+    },
+    "Hyi": {
+      "name": { "en": "Hydrus", "ko": "물뱀자리" },
+      "means": { "en": "the lesser water snake", "ko": "Hydrus" }
+    },
+    "Ind": {
+      "name": { "en": "Indus", "ko": "인디언자리" },
+      "means": { "en": "the Indian", "ko": "Indus" }
+    },
+    "Lac": {
+      "name": { "en": "Lacerta", "ko": "도마뱀자리" },
+      "means": { "en": "the lizard", "ko": "Lacerta" }
+    },
+    "Mon": {
+      "name": { "en": "Monoceros", "ko": "외뿔소자리" },
+      "means": { "en": "the unicorn", "ko": "Monoceros" }
+    },
+    "Lep": {
+      "name": { "en": "Lepus", "ko": "토끼자리" },
+      "means": { "en": "the hare", "ko": "Lepus" }
+    },
+    "Leo": {
+      "name": { "en": "Leo", "ko": "사자자리" },
+      "means": { "en": "the lion", "ko": "Leo" }
+    },
+    "Lup": {
+      "name": { "en": "Lupus", "ko": "이리자리" },
+      "means": { "en": "the wolf", "ko": "Lupus" }
+    },
+    "Lyn": {
+      "name": { "en": "Lynx", "ko": "살쾡이자리" },
+      "means": { "en": "the lynx", "ko": "Lynx" }
+    },
+    "Lyr": {
+      "name": { "en": "Lyra", "ko": "거문고자리" },
+      "means": { "en": "the lyre", "ko": "Lyra" }
+    },
+    "Ant": {
+      "name": { "en": "Antlia", "ko": "공기펌프자리" },
+      "means": { "en": "the air pump", "ko": "Antlia" }
+    },
+    "Mic": {
+      "name": { "en": "Microscopium", "ko": "현미경자리" },
+      "means": { "en": "the microscope", "ko": "Microscopium" }
+    },
+    "Mus": {
+      "name": { "en": "Musca", "ko": "파리자리" },
+      "means": { "en": "the fly", "ko": "Musca" }
+    },
+    "Oct": {
+      "name": { "en": "Octans", "ko": "팔분의자리" },
+      "means": { "en": "the octant", "ko": "Octans" }
+    },
+    "Aps": {
+      "name": { "en": "Apus", "ko": "극락조자리" },
+      "means": { "en": "the bird of paradise", "ko": "Apus" }
+    },
+    "Oph": {
+      "name": { "en": "Ophiuchus", "ko": "뱀주인자리" },
+      "means": { "en": "the serpent bearer", "ko": "Ophiuchus" }
+    },
+    "Ori": {
+      "name": { "en": "Orion", "ko": "오리온자리" },
+      "means": { "en": "the hunter", "ko": "거인 사냥꾼" }
+    },
+    "Pav": {
+      "name": { "en": "Pavo", "ko": "공작자리" },
+      "means": { "en": "the peacock", "ko": "Pavo" }
+    },
+    "Peg": {
+      "name": { "en": "Pegasus", "ko": "페가수스자리" },
+      "means": { "en": "the winged horse", "ko": "날개 달린 말" }
+    },
+    "Pic": {
+      "name": { "en": "Pictor", "ko": "화가자리" },
+      "means": { "en": "the easel", "ko": "Pictor" }
+    },
+    "Per": {
+      "name": { "en": "Perseus", "ko": "페르세우스자리" },
+      "means": { "en": "the hero with the Gorgon’s head", "ko": "메두사를 물리친 영웅" }
+    },
+    "Equ": {
+      "name": { "en": "Equuleus", "ko": "조랑말자리" },
+      "means": { "en": "the little horse", "ko": "Equuleus" }
+    },
+    "CMi": {
+      "name": { "en": "Canis Minor", "ko": "작은개자리" },
+      "means": { "en": "the little dog", "ko": "Canis Minor" }
+    },
+    "LMi": {
+      "name": { "en": "Leo Minor", "ko": "작은사자자리" },
+      "means": { "en": "the lesser lion", "ko": "Leo Minor" }
+    },
+    "Vul": {
+      "name": { "en": "Vulpecula", "ko": "여우자리" },
+      "means": { "en": "the fox", "ko": "Vulpecula" },
+      "also": { "en": "", "ko": "작은여우자리" }
+    },
+    "UMi": {
+      "name": { "en": "Ursa Minor", "ko": "작은곰자리" },
+      "means": { "en": "the little bear", "ko": "Ursa Minor" }
+    },
+    "Phe": {
+      "name": { "en": "Phoenix", "ko": "불사조자리" },
+      "means": { "en": "the phoenix", "ko": "Phoenix" },
+      "also": { "en": "", "ko": "봉황자리" }
+    },
+    "Psc": {
+      "name": { "en": "Pisces", "ko": "물고기자리" },
+      "means": { "en": "the fishes", "ko": "Pisces" }
+    },
+    "PsA": {
+      "name": { "en": "Piscis Austrinus", "ko": "남쪽물고기자리" },
+      "means": { "en": "the southern fish", "ko": "Piscis Austrinus" }
+    },
+    "Vol": {
+      "name": { "en": "Volans", "ko": "날치자리" },
+      "means": { "en": "the flying fish", "ko": "Volans" }
+    },
+    "Pup": {
+      "name": { "en": "Puppis", "ko": "고물자리" },
+      "means": { "en": "the stern", "ko": "Puppis" }
+    },
+    "Ret": {
+      "name": { "en": "Reticulum", "ko": "그물자리" },
+      "means": { "en": "the reticle", "ko": "Reticulum" }
+    },
+    "Sgr": {
+      "name": { "en": "Sagittarius", "ko": "궁수자리" },
+      "means": { "en": "the archer", "ko": "Sagittarius" }
+    },
+    "Sco": {
+      "name": { "en": "Scorpius", "ko": "전갈자리" },
+      "means": { "en": "the scorpion", "ko": "Scorpius" }
+    },
+    "Ser": {
+      "name": { "en": "Serpens", "ko": "뱀자리" },
+      "means": { "en": "the serpent", "ko": "Serpens" }
+    },
+    "Sex": {
+      "name": { "en": "Sextans", "ko": "육분의자리" },
+      "means": { "en": "the sextant", "ko": "Sextans" }
+    },
+    "Men": {
+      "name": { "en": "Mensa", "ko": "테이블산자리" },
+      "means": { "en": "Table Mountain", "ko": "Mensa" }
+    },
+    "Tau": {
+      "name": { "en": "Taurus", "ko": "황소자리" },
+      "means": { "en": "the bull", "ko": "Taurus" }
+    },
+    "Tel": {
+      "name": { "en": "Telescopium", "ko": "망원경자리" },
+      "means": { "en": "the telescope", "ko": "Telescopium" }
+    },
+    "Tuc": {
+      "name": { "en": "Tucana", "ko": "큰부리새자리" },
+      "means": { "en": "the toucan", "ko": "Tucana" }
+    },
+    "Tri": {
+      "name": { "en": "Triangulum", "ko": "삼각형자리" },
+      "means": { "en": "the triangle", "ko": "Triangulum" }
+    },
+    "TrA": {
+      "name": { "en": "Triangulum Australe", "ko": "남쪽삼각형자리" },
+      "means": { "en": "the southern triangle", "ko": "Triangulum Australe" }
+    },
+    "Aqr": {
+      "name": { "en": "Aquarius", "ko": "물병자리" },
+      "means": { "en": "the water bearer", "ko": "Aquarius" }
+    },
+    "Vir": {
+      "name": { "en": "Virgo", "ko": "처녀자리" },
+      "means": { "en": "the maiden", "ko": "Virgo" }
+    },
+    "Vel": {
+      "name": { "en": "Vela", "ko": "돛자리" },
+      "means": { "en": "the sails", "ko": "Vela" }
+    }
+  },
+  "asterisms": {
+    "GDi": {
+      "name": { "en": "Great Diamond", "ko": "봄의 대다이아몬드" },
+      "also": { "en": "Diamond of Virgo", "ko": "처녀의 다이아몬드" }
+    },
+    "SpT": {
+      "name": { "en": "Spring Triangle", "ko": "봄의 대삼각형" }
+    },
+    "STr": {
+      "name": { "en": "Summer Triangle", "ko": "여름의 대삼각형" },
+      "also": { "en": "", "ko": "여름철 대삼각형" }
+    },
+    "GSP": {
+      "name": { "en": "Great Square", "ko": "페가수스 대사각형" },
+      "also": { "en": "Great Square of Pegasus", "ko": "가을의 대사각형 페가수스 사각형" }
+    },
+    "WTr": {
+      "name": { "en": "Winter Triangle", "ko": "겨울의 대삼각형" }
+    },
+    "WHx": {
+      "name": { "en": "Winter Hexagon", "ko": "겨울의 대육각형" },
+      "also": { "en": "", "ko": "겨울의 다이아몬드" }
+    },
+    "NCr": {
+      "name": { "en": "Northern Cross", "ko": "북십자성" },
+      "also": { "en": "Cygnus", "ko": "북십자가" }
+    },
+    "WAs": {
+      "name": { "en": "Cassiopeia’s W", "ko": "카시오페이아의 W" }
+    },
+    "KSt": {
+      "name": { "en": "Keystone", "ko": "헤르쿨레스의 쐐기돌" }
+    },
+    "VTa": {
+      "name": { "en": "The Hyades", "ko": "히아데스의 V" }
+    },
+    "BDr": {
+      "name": { "en": "Big Dipper", "ko": "북두칠성" },
+      "also": { "en": "Plough Saucepan Seven Stars", "ko": "큰 국자" }
+    },
+    "LDr": {
+      "name": { "en": "Little Dipper", "ko": "작은 국자" },
+      "also": { "en": "", "ko": "작은 북두칠성" }
+    },
+    "Ptr": {
+      "name": { "en": "The Pointers", "ko": "남쪽 지극성" },
+      "also": { "en": "Southern Pointers", "ko": "" }
+    },
+    "OrB": {
+      "name": { "en": "Orion’s Belt", "ko": "오리온의 허리띠" },
+      "also": { "en": "", "ko": "삼태성 오리온 벨트" }
+    },
+    "OrS": {
+      "name": { "en": "Orion’s Sword", "ko": "오리온의 칼" }
+    },
+    "Tea": {
+      "name": { "en": "Teapot", "ko": "궁수자리 찻주전자" },
+      "also": { "en": "", "ko": "주전자" }
+    },
+    "FCr": {
+      "name": { "en": "False Cross", "ko": "가짜 십자가" }
+    },
+    "Sic": {
+      "name": { "en": "The Sickle", "ko": "사자의 낫" }
+    }
+  },
+  "types": {
+    "supernova remnant": { "en": "supernova remnant", "ko": "초신성 잔해" },
+    "globular cluster": { "en": "globular cluster", "ko": "구상성단" },
+    "open cluster": { "en": "open cluster", "ko": "산개성단" },
+    "nebula": { "en": "nebula", "ko": "성운" },
+    "star cloud": { "en": "star cloud", "ko": "별구름" },
+    "planetary nebula": { "en": "planetary nebula", "ko": "행성상성운" },
+    "galaxy": { "en": "galaxy", "ko": "은하" },
+    "double star": { "en": "double star", "ko": "이중성" },
+    "cluster and nebula": { "en": "cluster and nebula", "ko": "성단과 성운" },
+    "reflection nebula": { "en": "reflection nebula", "ko": "반사성운" },
+    "star pattern": { "en": "star pattern", "ko": "별 무리" },
+    "dark nebula": { "en": "dark nebula", "ko": "암흑성운" }
+  },
+  "objects": {
+    "M1": {
+      "name": { "en": "Crab Nebula", "ko": "게성운" },
+      "note": { "en": "What is left of a star that people watched explode in the year 1054. It was bright enough to see in daylight for three weeks.", "ko": "1054년에 사람들이 폭발을 지켜본 별의 잔해입니다. 3주 동안은 낮에도 보일 만큼 밝았습니다." },
+      "also": { "en": "", "ko": "황소자리 A" }
+    },
+    "M3": {
+      "note": { "en": "About half a million stars, most of them more than twice as old as the Sun.", "ko": "별 50만 개쯤이 모여 있습니다. 대부분 태양보다 두 배 넘게 나이가 많습니다." }
+    },
+    "M4": {
+      "note": { "en": "One of the nearest globular clusters, right beside Antares.", "ko": "가장 가까운 구상성단 가운데 하나로, 안타레스 바로 옆에 있습니다." }
+    },
+    "M6": {
+      "name": { "en": "Butterfly Cluster", "ko": "나비성단" },
+      "note": { "en": "A loose cluster whose brighter stars trace a pair of open wings.", "ko": "밝은 별들이 활짝 편 날개 모양을 그리는 성긴 성단입니다." }
+    },
+    "M7": {
+      "name": { "en": "Ptolemy’s Cluster", "ko": "프톨레마이오스성단" },
+      "note": { "en": "Ptolemy listed it around the year 130 as a misty spot behind the scorpion’s sting.", "ko": "프톨레마이오스가 130년 무렵 전갈의 독침 뒤에 있는 흐릿한 점으로 기록했습니다." },
+      "also": { "en": "", "ko": "프톨레미성단" }
+    },
+    "M8": {
+      "name": { "en": "Lagoon Nebula", "ko": "석호성운" },
+      "note": { "en": "A star-forming cloud wide enough to see without a telescope on a dark night.", "ko": "별이 태어나는 구름입니다. 넓어서 어두운 밤에는 망원경 없이도 보입니다." }
+    },
+    "M11": {
+      "name": { "en": "Wild Duck Cluster", "ko": "야생오리성단" },
+      "note": { "en": "Nearly three thousand stars packed into a rich wedge.", "ko": "별 3천 개 가까이가 쐐기 모양으로 빽빽하게 모여 있습니다." }
+    },
+    "M13": {
+      "name": { "en": "Great Hercules Cluster", "ko": "헤르쿨레스 대성단" },
+      "note": { "en": "Several hundred thousand stars in one ball. In 1974 astronomers beamed a radio message toward it.", "ko": "별 수십만 개가 공처럼 모여 있습니다. 1974년 천문학자들이 이곳으로 전파 메시지를 보냈습니다." }
+    },
+    "M16": {
+      "name": { "en": "Eagle Nebula", "ko": "독수리성운" },
+      "note": { "en": "Home of the Pillars of Creation, the columns of gas in Hubble’s most famous picture.", "ko": "허블 우주망원경의 가장 유명한 사진에 나오는 가스 기둥, 창조의 기둥이 이 안에 있습니다." }
+    },
+    "M17": {
+      "name": { "en": "Omega Nebula", "ko": "오메가성운" },
+      "note": { "en": "Also called the Swan. A bright bar of glowing gas around a very young cluster.", "ko": "백조성운이라고도 합니다. 아주 젊은 성단을 둘러싼 가스가 밝은 막대 모양으로 빛납니다." },
+      "also": { "en": "Swan Nebula", "ko": "백조성운" }
+    },
+    "M20": {
+      "name": { "en": "Trifid Nebula", "ko": "삼렬성운" },
+      "note": { "en": "Dark lanes of dust split its glowing gas into three.", "ko": "어두운 먼지 띠가 빛나는 가스를 세 갈래로 나눕니다." }
+    },
+    "M22": {
+      "note": { "en": "One of the brightest globular clusters, and an easy one to find beside the Teapot’s lid.", "ko": "가장 밝은 구상성단 가운데 하나입니다. 궁수자리 찻주전자의 뚜껑 옆에서 쉽게 찾을 수 있습니다." }
+    },
+    "M24": {
+      "name": { "en": "Sagittarius Star Cloud", "ko": "궁수자리 별구름" },
+      "note": { "en": "A gap in the dust that lets us see deep into a spiral arm of the Milky Way.", "ko": "먼지 사이의 틈으로 은하수 나선팔의 깊은 곳까지 보입니다." }
+    },
+    "M27": {
+      "name": { "en": "Dumbbell Nebula", "ko": "아령성운" },
+      "note": { "en": "The first planetary nebula ever found, in 1764. It is gas shed by a dying star like the Sun.", "ko": "1764년에 처음으로 발견된 행성상성운입니다. 태양과 비슷한 별이 죽어 가며 내놓은 가스입니다." }
+    },
+    "M31": {
+      "name": { "en": "Andromeda Galaxy", "ko": "안드로메다은하" },
+      "note": { "en": "The nearest big galaxy, and the farthest thing most people can see with their own eyes.", "ko": "가장 가까운 큰 은하이고, 대부분의 사람이 맨눈으로 볼 수 있는 가장 먼 천체입니다." },
+      "also": { "en": "", "ko": "안드로메다 은하" }
+    },
+    "M32": {
+      "note": { "en": "A small companion of the Andromeda Galaxy.", "ko": "안드로메다은하의 작은 동반 은하입니다." }
+    },
+    "M33": {
+      "name": { "en": "Triangulum Galaxy", "ko": "삼각형자리은하" },
+      "note": { "en": "Third largest galaxy of our Local Group, after Andromeda and the Milky Way.", "ko": "국부은하군에서 안드로메다은하와 우리 은하 다음으로 큰 은하입니다." }
+    },
+    "M35": {
+      "note": { "en": "A cluster as wide as the full Moon, at the feet of the Twins.", "ko": "쌍둥이의 발치에 있는, 보름달만 한 폭의 성단입니다." }
+    },
+    "M40": {
+      "note": { "en": "Messier went looking for a nebula here and found only a pair of stars.", "ko": "메시에가 이곳에서 성운을 찾다가 별 두 개만 발견했습니다." }
+    },
+    "M41": {
+      "note": { "en": "A bright cluster four degrees south of Sirius.", "ko": "시리우스에서 남쪽으로 4도 떨어진 밝은 성단입니다." }
+    },
+    "M42": {
+      "name": { "en": "Orion Nebula", "ko": "오리온대성운" },
+      "note": { "en": "The nearest big stellar nursery, about 24 light-years across.", "ko": "별이 무리 지어 태어나는 곳 가운데 가장 가까운 큰 성운입니다. 폭은 약 24광년입니다." },
+      "also": { "en": "", "ko": "오리온성운" }
+    },
+    "M43": {
+      "note": { "en": "Part of the same cloud as the Orion Nebula, cut off by a dark lane.", "ko": "오리온대성운과 같은 구름의 일부이지만 어두운 띠로 나뉘어 보입니다." }
+    },
+    "M44": {
+      "name": { "en": "Beehive Cluster", "ko": "벌집성단" },
+      "note": { "en": "Around a thousand stars. Galileo turned his telescope on it and counted about forty.", "ko": "별이 천 개쯤 있습니다. 갈릴레이는 망원경으로 보고 마흔 개쯤 세었습니다." },
+      "also": { "en": "Praesepe", "ko": "프레세페" }
+    },
+    "M45": {
+      "name": { "en": "Pleiades", "ko": "플레이아데스성단" },
+      "note": { "en": "The Seven Sisters are about a thousand young stars, of which most people can count six.", "ko": "우리말로는 좀생이별입니다. 젊은 별이 천 개쯤 모여 있고, 맨눈에는 대부분 여섯 개가 보입니다." },
+      "also": { "en": "Seven Sisters Subaru Jomsaengi", "ko": "좀생이별 좀생이 묘성 스바루 칠자매별" }
+    },
+    "M51": {
+      "name": { "en": "Whirlpool Galaxy", "ko": "소용돌이은하" },
+      "note": { "en": "The first galaxy seen to be a spiral, in 1845.", "ko": "1845년, 나선 모양이라는 것이 처음으로 확인된 은하입니다." }
+    },
+    "M57": {
+      "name": { "en": "Ring Nebula", "ko": "고리성운" },
+      "note": { "en": "A shell of gas blown off by a dying star, seen as a tiny smoke ring in a telescope.", "ko": "죽어 가는 별이 날려 보낸 가스 껍질입니다. 망원경으로 보면 작은 연기 고리 같습니다." }
+    },
+    "M63": {
+      "name": { "en": "Sunflower Galaxy", "ko": "해바라기은하" }
+    },
+    "M64": {
+      "name": { "en": "Black Eye Galaxy", "ko": "검은눈은하" },
+      "note": { "en": "A thick band of dust gives this galaxy its bruise.", "ko": "두꺼운 먼지 띠가 은하에 멍이 든 것처럼 보이게 합니다." }
+    },
+    "M67": {
+      "note": { "en": "About four billion years old, one of the oldest open clusters known.", "ko": "나이가 약 40억 년으로, 알려진 산개성단 가운데 가장 오래된 축에 듭니다." }
+    },
+    "M73": {
+      "note": { "en": "Four stars that only happen to line up.", "ko": "우연히 한곳에 모여 보이는 별 네 개입니다." }
+    },
+    "M76": {
+      "name": { "en": "Little Dumbbell Nebula", "ko": "작은아령성운" }
+    },
+    "M78": {
+      "note": { "en": "Dust in Orion lit up by the young stars inside it.", "ko": "오리온자리의 먼지 구름이 그 안의 젊은 별빛을 받아 빛납니다." }
+    },
+    "M81": {
+      "name": { "en": "Bode’s Galaxy", "ko": "보데은하" },
+      "note": { "en": "A tidy spiral that shares a telescope view with its ragged neighbor, M82.", "ko": "단정한 나선은하입니다. 망원경으로 보면 헝클어진 이웃 은하 M82가 함께 보입니다." }
+    },
+    "M82": {
+      "name": { "en": "Cigar Galaxy", "ko": "시가은하" },
+      "note": { "en": "A brush with M81 set off a burst of star formation here.", "ko": "M81과 스쳐 지나가면서 별이 한꺼번에 태어나기 시작한 은하입니다." }
+    },
+    "M83": {
+      "name": { "en": "Southern Pinwheel", "ko": "남쪽바람개비은하" }
+    },
+    "M87": {
+      "name": { "en": "Virgo A", "ko": "처녀자리 A" },
+      "note": { "en": "The black hole at its center was the first ever photographed, in a picture released in 2019.", "ko": "중심의 블랙홀은 인류가 처음으로 촬영한 블랙홀입니다. 사진은 2019년에 공개되었습니다." }
+    },
+    "M97": {
+      "name": { "en": "Owl Nebula", "ko": "올빼미성운" }
+    },
+    "M101": {
+      "name": { "en": "Pinwheel Galaxy", "ko": "바람개비은하" },
+      "note": { "en": "Almost twice as wide as the Milky Way, and turned to face us.", "ko": "우리 은하보다 거의 두 배 넓고, 정면으로 우리를 향하고 있습니다." }
+    },
+    "M102": {
+      "name": { "en": "Spindle Galaxy", "ko": "방추은하" }
+    },
+    "M104": {
+      "name": { "en": "Sombrero Galaxy", "ko": "솜브레로은하" },
+      "note": { "en": "A bright bulge and a dark brim of dust, seen almost edge-on.", "ko": "밝은 중심부와 어두운 먼지 테두리가 거의 옆모습으로 보입니다." }
+    },
+    "M110": {
+      "note": { "en": "A small companion of the Andromeda Galaxy.", "ko": "안드로메다은하의 작은 동반 은하입니다." }
+    },
+    "Hyades": {
+      "name": { "en": "Hyades", "ko": "히아데스성단" },
+      "note": { "en": "The nearest open cluster, spread out as the V of the bull’s face.", "ko": "가장 가까운 산개성단으로, 황소 얼굴의 V자를 이룹니다." }
+    },
+    "Mel20": {
+      "name": { "en": "Alpha Persei Cluster", "ko": "페르세우스자리 알파성단" },
+      "note": { "en": "A loose sprinkle of young stars around Mirfak. Lovely in binoculars.", "ko": "미르파크 둘레에 흩뿌려진 젊은 별들입니다. 쌍안경으로 보면 아름답습니다." }
+    },
+    "Mel111": {
+      "name": { "en": "Coma Star Cluster", "ko": "머리털자리 성단" },
+      "note": { "en": "A faint, wide spray of stars once drawn as the tuft of the lion’s tail.", "ko": "넓고 희미하게 흩어진 별들로, 예전에는 사자의 꼬리털로 그렸습니다." }
+    },
+    "Cr399": {
+      "name": { "en": "Coathanger", "ko": "옷걸이성단" },
+      "note": { "en": "Ten stars that line up by chance into a perfect coat hanger.", "ko": "별 열 개가 우연히 늘어서서 옷걸이 모양을 이룹니다." }
+    },
+    "Double Cluster": {
+      "name": { "en": "Double Cluster", "ko": "페르세우스자리 이중성단" },
+      "note": { "en": "Two clusters side by side, NGC 869 and NGC 884, both only about 14 million years old.", "ko": "NGC 869와 NGC 884, 두 성단이 나란히 있습니다. 둘 다 나이가 1,400만 년쯤밖에 되지 않습니다." }
+    },
+    "Horsehead": {
+      "name": { "en": "Horsehead Nebula", "ko": "말머리성운" },
+      "note": { "en": "A pillar of dust in front of glowing gas. Hard to see by eye, famous in photographs.", "ko": "빛나는 가스 앞에 서 있는 먼지 기둥입니다. 눈으로 보기는 어렵지만 사진으로 유명합니다." }
+    },
+    "NGC 7000": {
+      "name": { "en": "North America Nebula", "ko": "북아메리카성운" },
+      "note": { "en": "A cloud of glowing gas beside Deneb with a very familiar outline.", "ko": "데네브 옆에서 빛나는 가스 구름으로, 윤곽이 북아메리카 대륙을 닮았습니다." }
+    },
+    "NGC 2237": {
+      "name": { "en": "Rosette Nebula", "ko": "장미성운" },
+      "note": { "en": "A wreath of gas lit by the cluster of hot stars in its middle.", "ko": "한가운데의 뜨거운 별들이 둘레의 가스를 장미꽃처럼 밝힙니다." },
+      "also": { "en": "", "ko": "로제트성운" }
+    },
+    "NGC 6960": {
+      "name": { "en": "Veil Nebula", "ko": "베일성운" },
+      "note": { "en": "Threads of gas from a star that exploded more than ten thousand years ago.", "ko": "만 년도 더 전에 폭발한 별이 남긴 실 같은 가스입니다." },
+      "also": { "en": "", "ko": "면사포성운" }
+    },
+    "NGC 7293": {
+      "name": { "en": "Helix Nebula", "ko": "나선성운" },
+      "note": { "en": "One of the nearest planetary nebulae.", "ko": "가장 가까운 행성상성운 가운데 하나입니다." },
+      "also": { "en": "", "ko": "헬릭스성운" }
+    },
+    "NGC 253": {
+      "name": { "en": "Sculptor Galaxy", "ko": "조각가자리은하" },
+      "note": { "en": "After Andromeda, one of the brightest spirals in the sky.", "ko": "안드로메다은하 다음으로 밝은 나선은하 가운데 하나입니다." }
+    },
+    "NGC 104": {
+      "name": { "en": "47 Tucanae", "ko": "큰부리새자리 47" },
+      "note": { "en": "The second brightest globular cluster, close beside the Small Magellanic Cloud.", "ko": "두 번째로 밝은 구상성단으로, 소마젤란은하 바로 옆에 보입니다." }
+    },
+    "NGC 2070": {
+      "name": { "en": "Tarantula Nebula", "ko": "타란툴라성운" },
+      "note": { "en": "A star factory in the Large Magellanic Cloud. As close as Orion’s nebula, it would cast shadows.", "ko": "대마젤란은하에서 별이 태어나는 곳입니다. 오리온대성운만큼 가까웠다면 그림자를 드리울 만큼 밝았을 것입니다." }
+    },
+    "NGC 3372": {
+      "name": { "en": "Carina Nebula", "ko": "용골자리성운" },
+      "note": { "en": "Four times wider than Orion’s nebula, with the unstable giant Eta Carinae inside.", "ko": "오리온대성운보다 네 배 넓고, 안에는 불안정한 거성 용골자리 에타별이 있습니다." },
+      "also": { "en": "Eta Carinae", "ko": "에타 카리나 성운" }
+    },
+    "NGC 3532": {
+      "name": { "en": "Wishing Well Cluster", "ko": "소원우물성단" },
+      "note": { "en": "The first target the Hubble Space Telescope ever pointed at, in 1990.", "ko": "1990년 허블 우주망원경이 처음으로 바라본 천체입니다." }
+    },
+    "NGC 4755": {
+      "name": { "en": "Jewel Box", "ko": "보석상자성단" },
+      "note": { "en": "A tight little cluster of blue stars around one orange one.", "ko": "주황색 별 하나를 푸른 별들이 촘촘하게 둘러싼 작은 성단입니다." }
+    },
+    "NGC 5128": {
+      "name": { "en": "Centaurus A", "ko": "센타우루스자리 A" },
+      "note": { "en": "A galaxy in the middle of swallowing another one.", "ko": "다른 은하를 삼키고 있는 은하입니다." }
+    },
+    "NGC 5139": {
+      "name": { "en": "Omega Centauri", "ko": "오메가 센타우리" },
+      "note": { "en": "About ten million stars, the biggest globular cluster of the Milky Way.", "ko": "별이 천만 개쯤 모인, 우리 은하에서 가장 큰 구상성단입니다." }
+    },
+    "IC 2602": {
+      "name": { "en": "Southern Pleiades", "ko": "남쪽 플레이아데스" },
+      "note": { "en": "A bright cluster around the star Theta Carinae.", "ko": "용골자리 세타별을 둘러싼 밝은 성단입니다." }
+    },
+    "Coalsack": {
+      "name": { "en": "Coalsack", "ko": "석탄자루성운" },
+      "note": { "en": "A cloud of dust that hides the stars behind it. It looks like a hole in the Milky Way.", "ko": "뒤쪽의 별을 가리는 먼지구름입니다. 은하수에 구멍이 난 것처럼 보입니다." }
+    },
+    "LMC": {
+      "name": { "en": "Large Magellanic Cloud", "ko": "대마젤란은하" },
+      "note": { "en": "A small galaxy that circles our own. In 1987 a star exploded here in plain sight.", "ko": "우리 은하 둘레를 도는 작은 은하입니다. 1987년에 이곳에서 폭발한 별은 맨눈으로도 보였습니다." },
+      "also": { "en": "LMC", "ko": "큰마젤란은하 마젤란" }
+    },
+    "SMC": {
+      "name": { "en": "Small Magellanic Cloud", "ko": "소마젤란은하" },
+      "note": { "en": "The smaller of the two galaxies that follow the Milky Way across the southern sky.", "ko": "남쪽 하늘에서 은하수를 따라다니는 두 은하 가운데 작은 쪽입니다." },
+      "also": { "en": "SMC", "ko": "작은마젤란은하 마젤란" }
+    }
+  },
+  "starNotes": {
+    "7588": {
+      "note": { "en": "It spins so fast that it is about a third wider around the middle than from pole to pole.", "ko": "너무 빨리 돌아서 적도 쪽 지름이 극 쪽 지름보다 3분의 1쯤 더 깁니다." }
+    },
+    "8102": {
+      "note": { "en": "A neighbor much like the Sun. In 1960 it was one of the first two stars anyone checked for radio signals.", "ko": "태양과 많이 닮은 이웃 별입니다. 1960년 인류가 외계의 전파 신호를 처음 찾아본 두 별 가운데 하나입니다." }
+    },
+    "10826": {
+      "note": { "en": "It fades out of sight and comes back about every eleven months.", "ko": "약 열한 달마다 보이지 않게 어두워졌다가 다시 밝아집니다." }
+    },
+    "11767": {
+      "note": { "en": "The North Star. The whole northern sky turns around a point less than a degree away from it.", "ko": "북쪽 하늘 전체가 이 별에서 1도도 떨어지지 않은 점을 중심으로 돕니다." },
+      "also": { "en": "North Star Pole Star", "ko": "폴라리스" }
+    },
+    "14576": {
+      "note": { "en": "The Demon Star. Every 2 days, 20 hours and 49 minutes a dimmer star crosses in front, and it drops to a third of its light.", "ko": "악마의 별이라고 불렸습니다. 2일 20시간 49분마다 어두운 별이 앞을 지나가면서 밝기가 3분의 1로 떨어집니다." },
+      "also": { "en": "Demon Star", "ko": "악마의 별" }
+    },
+    "16537": {
+      "note": { "en": "A young neighbor of the Sun. In 1960 it was one of the first two stars anyone checked for radio signals.", "ko": "태양의 젊은 이웃 별입니다. 1960년 인류가 외계의 전파 신호를 처음 찾아본 두 별 가운데 하나입니다." }
+    },
+    "21421": {
+      "note": { "en": "An orange giant more than 40 times as wide as the Sun. The Hyades around it are really more than twice as far away.", "ko": "지름이 태양의 40배가 넘는 주황색 거성입니다. 둘레의 히아데스성단은 실제로는 두 배 넘게 멀리 있습니다." }
+    },
+    "24436": {
+      "note": { "en": "A blue supergiant that gives off tens of thousands of times the light of the Sun.", "ko": "태양보다 수만 배 많은 빛을 내는 청색 초거성입니다." }
+    },
+    "24608": {
+      "note": { "en": "Two giant stars that circle each other every 104 days.", "ko": "거성 두 개가 104일마다 서로를 한 바퀴씩 돕니다." }
+    },
+    "27989": {
+      "note": { "en": "A red supergiant near the end of its life. It faded for months in 2019 and 2020 after coughing up a cloud of dust.", "ko": "생의 끝에 다다른 적색 초거성입니다. 2019년과 2020년에 먼지구름을 내뿜은 뒤 몇 달 동안 어두워졌습니다." }
+    },
+    "30438": {
+      "note": { "en": "The second brightest star of the night. Spacecraft find their bearings by it.", "ko": "밤하늘에서 두 번째로 밝은 별입니다. 우주선이 방향을 잡을 때 봅니다. 동아시아에서는 남극노인성이라고 부릅니다." },
+      "also": { "en": "Old Man of the South Pole", "ko": "남극노인성 노인성" }
+    },
+    "32349": {
+      "note": { "en": "The brightest star of the night sky, mostly because it is close. A burnt-out companion the size of the Earth circles it every 50 years.", "ko": "밤하늘에서 가장 밝은 별입니다. 가까이 있어서 더욱 밝게 보입니다. 다 타고 남은 지구만 한 짝별이 50년에 한 바퀴씩 그 둘레를 돕니다." },
+      "also": { "en": "", "ko": "천랑성" }
+    },
+    "36850": {
+      "note": { "en": "Six stars that look like one.", "ko": "하나로 보이지만 실제로는 별 여섯 개입니다." }
+    },
+    "37279": {
+      "note": { "en": "A close neighbor with a burnt-out companion, much like Sirius.", "ko": "시리우스처럼 다 타고 남은 짝별을 거느린 가까운 이웃 별입니다." }
+    },
+    "37826": {
+      "note": { "en": "An old orange giant nine times as wide as the Sun.", "ko": "지름이 태양의 아홉 배인 늙은 주황색 거성입니다." }
+    },
+    "49669": {
+      "note": { "en": "It spins once in about sixteen hours, and bulges by a third around the middle.", "ko": "약 16시간에 한 바퀴씩 돌고, 적도 쪽이 3분의 1쯤 더 불룩합니다." }
+    },
+    "60718": {
+      "note": { "en": "The foot of the Southern Cross. A small telescope splits it in two.", "ko": "남십자자리의 맨 아래 별입니다. 작은 망원경으로 보면 두 개로 나뉩니다." }
+    },
+    "65378": {
+      "note": { "en": "It has a faint partner, Alcor. Telling the two apart is an old test of eyesight.", "ko": "희미한 짝별 알코르가 있습니다. 둘을 구별해 보는 것은 오래된 시력 검사입니다." }
+    },
+    "65474": {
+      "note": { "en": "Two hot stars that race around each other in four days.", "ko": "뜨거운 별 두 개가 나흘에 한 바퀴씩 서로를 돕니다." }
+    },
+    "68756": {
+      "note": { "en": "The pole star when the pyramids were built.", "ko": "피라미드를 짓던 시절의 북극성입니다." }
+    },
+    "69673": {
+      "note": { "en": "An orange giant 25 times as wide as the Sun.", "ko": "지름이 태양의 25배인 주황색 거성입니다." }
+    },
+    "71681": {
+      "note": { "en": "One of three stars in the nearest system to ours, Alpha Centauri. It is a little smaller and more orange than the Sun.", "ko": "태양계에서 가장 가까운 항성계 알파 센타우리의 세 별 가운데 하나입니다. 태양보다 조금 작고 더 주황색을 띱니다." },
+      "also": { "en": "Alpha Centauri B", "ko": "알파 센타우리 B" }
+    },
+    "71683": {
+      "note": { "en": "One of three stars in the nearest system to ours, Alpha Centauri. The smallest of them, Proxima, is the closest star to the Sun.", "ko": "태양계에서 가장 가까운 항성계 알파 센타우리의 세 별 가운데 하나입니다. 그중 가장 작은 프록시마가 태양에서 가장 가까운 별입니다." },
+      "also": { "en": "Alpha Centauri", "ko": "알파 센타우리" }
+    },
+    "80763": {
+      "note": { "en": "A red supergiant about 700 times as wide as the Sun. Its name means rival of Mars.", "ko": "지름이 태양의 약 700배인 적색 초거성입니다. 이름은 화성의 맞수라는 뜻입니다." },
+      "also": { "en": "", "ko": "안타레스 대화성" }
+    },
+    "91262": {
+      "note": { "en": "It was the pole star 14,000 years ago. The Earth’s slow wobble will bring it back to the north in about 12,000 years.", "ko": "직녀성입니다. 1만 4천 년 전에는 이 별이 북극성이었습니다. 지구 자전축이 천천히 흔들리면서 약 1만 2천 년 뒤에 다시 북극성이 됩니다." },
+      "also": { "en": "", "ko": "베가 직녀성 직녀" }
+    },
+    "95947": {
+      "note": { "en": "The beak of the Swan. A small telescope shows two stars, one gold and one blue.", "ko": "백조의 부리입니다. 작은 망원경으로 보면 금빛 별과 푸른 별, 두 개가 보입니다." }
+    },
+    "97649": {
+      "note": { "en": "It turns once in about nine hours, which makes it bulge at the middle.", "ko": "견우성입니다. 약 아홉 시간에 한 바퀴씩 돌아서 가운데가 불룩합니다." },
+      "also": { "en": "", "ko": "알타이르 견우성 견우" }
+    },
+    "102098": {
+      "note": { "en": "One of the most powerful stars you can see by eye. It is so far away that its distance is still uncertain.", "ko": "맨눈으로 볼 수 있는 별 가운데 가장 강한 빛을 내는 축에 듭니다. 너무 멀어서 거리가 아직 확실하지 않습니다." }
+    },
+    "104214": {
+      "note": { "en": "The first star whose distance was measured, by Friedrich Bessel in 1838.", "ko": "1838년 프리드리히 베셀이 처음으로 거리를 잰 별입니다." }
+    },
+    "113357": {
+      "note": { "en": "In 1995 this became the first Sun-like star known to have a planet.", "ko": "1995년, 태양과 비슷한 별 가운데 처음으로 행성이 발견된 별입니다." },
+      "also": { "en": "51 Pegasi", "ko": "페가수스자리 51" }
+    },
+    "113368": {
+      "note": { "en": "A young star inside a wide ring of dust.", "ko": "넓은 먼지 고리에 둘러싸인 젊은 별입니다." }
+    }
+  },
+  "stars": {
+    "Sirius": "시리우스",
+    "Canopus": "카노푸스",
+    "Arcturus": "아크투루스",
+    "Rigil Kentaurus": "리길 켄타우루스",
+    "Vega": "베가(직녀성)",
+    "Capella": "카펠라",
+    "Rigel": "리겔",
+    "Procyon": "프로키온",
+    "Achernar": "아케르나르",
+    "Betelgeuse": "베텔게우스",
+    "Hadar": "하다르",
+    "Altair": "알타이르(견우성)",
+    "Acrux": "아크룩스",
+    "Aldebaran": "알데바란",
+    "Spica": "스피카",
+    "Antares": "안타레스",
+    "Pollux": "폴룩스",
+    "Fomalhaut": "포말하우트",
+    "Mimosa": "미모사",
+    "Deneb": "데네브",
+    "Toliman": "톨리만",
+    "Regulus": "레굴루스",
+    "Adhara": "아다라",
+    "Castor": "카스토르",
+    "Gacrux": "가크룩스",
+    "Shaula": "샤울라",
+    "Bellatrix": "벨라트릭스",
+    "Elnath": "엘나스",
+    "Miaplacidus": "미아플라시두스",
+    "Alnilam": "알닐람",
+    "Alnair": "알나이르",
+    "Alnitak": "알니탁",
+    "Alioth": "알리오스",
+    "Mirfak": "미르파크",
+    "Kaus Australis": "카우스 아우스트랄리스",
+    "Dubhe": "두베",
+    "Wezen": "웨젠",
+    "Alkaid": "알카이드",
+    "Avior": "아비오르",
+    "Sargas": "사르가스",
+    "Menkalinan": "멘칼리난",
+    "Atria": "아트리아",
+    "Alhena": "알레나",
+    "Alsephina": "알세피나",
+    "Peacock": "피콕",
+    "Polaris": "북극성",
+    "Mirzam": "미르잠",
+    "Alphard": "알파르드",
+    "Hamal": "하말",
+    "Algieba": "알기에바",
+    "Diphda": "디프다",
+    "Nunki": "눈키",
+    "Menkent": "멘켄트",
+    "Alpheratz": "알페라츠",
+    "Mirach": "미라크",
+    "Saiph": "사이프",
+    "Kochab": "코카브",
+    "Tiaki": "티아키",
+    "Rasalhague": "라스알하게",
+    "Algol": "알골",
+    "Almach": "알마크",
+    "Denebola": "데네볼라",
+    "Cih": "치",
+    "Naos": "나오스",
+    "Aspidiske": "아스피디스케",
+    "Alphecca": "알페카",
+    "Suhail": "수하일",
+    "Mizar": "미자르",
+    "Sadr": "사드르",
+    "Schedar": "셰다르",
+    "Eltanin": "엘타닌",
+    "Mintaka": "민타카",
+    "Caph": "카프",
+    "Dschubba": "드슈바",
+    "Larawag": "라라와그",
+    "Merak": "메라크",
+    "Izar": "이자르",
+    "Enif": "에니프",
+    "Ankaa": "안카",
+    "Phecda": "페크다",
+    "Sabik": "사비크",
+    "Scheat": "셰아트",
+    "Aludra": "알루드라",
+    "Alderamin": "알데라민",
+    "Markeb": "마르케브",
+    "Aljanah": "알자나흐",
+    "Markab": "마르카브",
+    "Menkar": "멘카르",
+    "Zosma": "조스마",
+    "Acrab": "아크라브",
+    "Arneb": "아르네브",
+    "Gienah": "기에나흐",
+    "Ascella": "아셀라",
+    "Zubeneschamali": "주벤에샤말리",
+    "Unukalhai": "우누칼하이",
+    "Sheratan": "셰라탄",
+    "Phact": "팍트",
+    "Mahasim": "마하심",
+    "Kraz": "크라즈",
+    "Ruchbah": "루크바",
+    "Muphrid": "무프리드",
+    "Hassaleh": "하살레흐",
+    "Lesath": "레사스",
+    "Kaus Media": "카우스 메디아",
+    "Tarazed": "타라제드",
+    "Yed Prior": "예드 프리오르",
+    "Athebyne": "아테비네",
+    "Porrima": "포리마",
+    "Hatysa": "하티사",
+    "Zubenelgenubi": "주벤엘게누비",
+    "Cebalrai": "케발라이",
+    "Cursa": "쿠르사",
+    "Kornephoros": "코르네포로스",
+    "Rasalgethi": "라스알게티",
+    "Imai": "이마이",
+    "Rastaban": "라스타반",
+    "Nihal": "니할",
+    "Paikauhale": "파이카우할레",
+    "Kaus Borealis": "카우스 보레알리스",
+    "Algenib": "알게니브",
+    "Tureis": "투레이스",
+    "Alcyone": "알키오네",
+    "Vindemiatrix": "빈데미아트릭스",
+    "Deneb Algedi": "데네브 알게디",
+    "Castor B": "카스토르 B",
+    "Fawaris": "파와리스",
+    "Tejat": "테자트",
+    "Acamar": "아카마",
+    "Albaldah": "알발다흐",
+    "Gomeisa": "고메이사",
+    "Cor Caroli": "코르 카롤리",
+    "Fang": "팡",
+    "Alniyat": "알니야트",
+    "Sadalsuud": "사달수드",
+    "Matar": "마타르",
+    "Algorab": "알고라브",
+    "Sadalmelik": "사달멜리크",
+    "Zaurak": "자우락",
+    "Tianguan": "톈관",
+    "Ras Elased Australis": "라스 엘라세드 아우스트랄리스",
+    "Alnasl": "알나슬",
+    "Okab": "오카브",
+    "Pherkad": "페르카드",
+    "Xamidimura": "사미디무라",
+    "Aldhanab": "알드하나브",
+    "Furud": "푸루드",
+    "Almaaz": "알마즈",
+    "Seginus": "세기누스",
+    "Albireo": "알비레오",
+    "Dabih": "다비흐",
+    "Mebsuta": "멥수타",
+    "Tania Australis": "타니아 아우스트랄리스",
+    "Altais": "알타이스",
+    "Wazn": "와즌",
+    "Talitha": "탈리타",
+    "Sarin": "사린",
+    "Aldhibah": "알드히바흐",
+    "Haedus": "하이두스",
+    "Tabit": "타비트",
+    "Fuyue": "푸웨",
+    "Errai": "에라이",
+    "Yed Posterior": "예드 포스테리오르",
+    "Alfirk": "알피르크",
+    "Brachium": "브라키움",
+    "Sulafat": "술라파트",
+    "Skat": "스카트",
+    "Edasich": "에다시크",
+    "Propus": "프로푸스",
+    "Megrez": "메그레즈",
+    "Chertan": "셰르탄",
+    "Azmidi": "아즈미디",
+    "Segin": "세긴",
+    "Alzirr": "알지르",
+    "Muscida": "무시다",
+    "Ashlesha": "아슐레샤",
+    "Heze": "헤제",
+    "Meissa": "메이사",
+    "Minelauva": "미넬라우바",
+    "Chamukuy": "차무쿠이",
+    "Homam": "호맘",
+    "Mothallah": "모탈라흐",
+    "Adhafera": "아드하페라",
+    "Tania Borealis": "타니아 보레알리스",
+    "Achird": "아키르드",
+    "Kaffaljidhma": "카팔지드마",
+    "Nganurganity": "응가누르가니티",
+    "Alula Borealis": "알룰라 보레알리스",
+    "Nekkar": "네카르",
+    "Wasat": "와사트",
+    "Sadalbari": "사달바리",
+    "Rana": "라나",
+    "Subra": "수브라",
+    "Sheliak": "셸리아크",
+    "Biham": "비함",
+    "Ain": "아인",
+    "Tarf": "타르프",
+    "Pipirima": "피피리마",
+    "Alkaphrah": "알카프라흐",
+    "Algedi": "알게디",
+    "Nembus": "넴부스",
+    "Zavijava": "자비자바",
+    "Ginan": "기난",
+    "Bharani": "바라니",
+    "Alpherg": "알페르그",
+    "Atlas": "아틀라스",
+    "Rotanev": "로타네브",
+    "Prima Hyadum": "프리마 히아둠",
+    "Nusakan": "누사칸",
+    "Thuban": "투반",
+    "Fulu": "푸루",
+    "Saclateni": "사클라테니",
+    "Taiyangshou": "타이양서우",
+    "Nashira": "나시라",
+    "Alshain": "알샤인",
+    "Ran": "란",
+    "Electra": "엘렉트라",
+    "Grumium": "그루미움",
+    "Baten Kaitos": "바텐 카이토스",
+    "Miram": "미람",
+    "Secunda Hyadum": "세쿤다 히아둠",
+    "Sualocin": "수알로신",
+    "Albali": "알발리",
+    "Misam": "미삼",
+    "Praecipua": "프라에시푸아",
+    "Dalim": "달림",
+    "Theemin": "테에민",
+    "Alrescha": "알레스차",
+    "Giausar": "자우사르",
+    "Marfik": "마르피크",
+    "Atik": "아티크",
+    "Polis": "폴리스",
+    "Sceptrum": "스켑트럼",
+    "Sadachbia": "사다크비아",
+    "Maia": "마이아",
+    "Iklil": "이킬리",
+    "Mesarthim": "메사르팀",
+    "Rasalas": "라살라스",
+    "Azha": "아자",
+    "Zaniah": "자니아흐",
+    "Ukdah": "우크다흐",
+    "Zubenelhakrabi": "주벤엘하크라비",
+    "Kitalpha": "키탈파",
+    "Wurren": "우렌",
+    "Asellus Australis": "아셀루스 아우스트랄리스",
+    "Arkab Prior": "아르카브 프리오르",
+    "Rukbat": "루크바트",
+    "Beemim": "베밈",
+    "Menkib": "멘키브",
+    "Alcor": "알코르",
+    "Jabbah": "야바흐",
+    "Mekbuda": "메크부다",
+    "Alchiba": "알키바",
+    "Aldulfin": "알둘핀",
+    "Beid": "베이드",
+    "Syrma": "시르마",
+    "Alkes": "알케스",
+    "Gudja": "구자",
+    "Titawin": "티타윈",
+    "Muliphein": "물리페인",
+    "Zhang": "장",
+    "Meridiana": "메리디아나",
+    "Merope": "메로페",
+    "Ancha": "안차",
+    "Kang": "캉",
+    "Xuange": "쉬안거",
+    "Chara": "차라",
+    "Alsciaukat": "알시아우카트",
+    "Torcular": "토르쿨라",
+    "82 G. Eri": "에리다누스자리 82 G.",
+    "Acubens": "아쿠벤스",
+    "Kurhah": "쿠르하",
+    "Arkab Posterior": "아르카브 포스테리오르",
+    "Taygeta": "타이게타",
+    "Alkalurops": "알카루롭스",
+    "Alterf": "알테르프",
+    "Diadem": "디아뎀",
+    "Guniibuu": "구니부",
+    "Alula Australis": "알룰라 아우스트랄리스",
+    "Botein": "보테인",
+    "Yildun": "일둔",
+    "Sham": "샴",
+    "Maasym": "마심",
+    "Alkarab": "알카라브",
+    "Keid": "케이드",
+    "Aladfar": "알라드파르",
+    "Anser": "안세르",
+    "Minchir": "민치르",
+    "Fumalsamakah": "품알사마카흐",
+    "Lilii Borea": "릴리 보레아",
+    "Khambalia": "캄발리아",
+    "Cujam": "쿠잠",
+    "Dziban": "지반",
+    "Salm": "살름",
+    "Castula": "카스툴라",
+    "Alya": "알야",
+    "Asellus Borealis": "아셀루스 보레알리스",
+    "Tegmine": "테그미네",
+    "Alsafi": "알사피",
+    "Bunda": "분다",
+    "Azelfafage": "아젤파파게",
+    "Terebellum": "테레벨룸",
+    "Libertas": "리베르타스",
+    "Angetenar": "안게테나르",
+    "Alshat": "알샤트",
+    "Zibal": "지발",
+    "Alula Australis B": "알룰라 아우스트랄리스 B",
+    "Elgafar": "엘가파르",
+    "Fafnir": "파프니르",
+    "Graffias": "그라피아스",
+    "Ainalrami": "아인알라미",
+    "Adhil": "아딜",
+    "Jishui": "지수이",
+    "Acrab B": "아크라브 B",
+    "Felis": "펠리스",
+    "Alya B": "알야 B",
+    "Elkurud": "엘크루드",
+    "Marsic": "마르시크",
+    "Chalawan": "찰라완",
+    "Situla": "시툴라",
+    "Pleione": "플레이오네",
+    "Guniibuu B": "구니부 B",
+    "Cervantes": "세르반테스",
+    "Albireo B": "알비레오 B",
+    "Nahn": "나흔",
+    "Revati": "레바티",
+    "Veritate": "베리타테",
+    "Taiyi": "타이이",
+    "Intercrus": "인터크루스",
+    "La Superba": "라 수페르바",
+    "Tianyi": "톈이",
+    "Celaeno": "켈라에노",
+    "Polaris Australis": "폴라리스 아우스트랄리스",
+    "Helvetios": "헬베티오스",
+    "Musica": "무지카",
+    "Cor Caroli B": "코르 카롤리 B",
+    "Alrakis": "알라키스",
+    "96 G. Psc": "물고기자리 96 G.",
+    "Alruba": "알루바",
+    "p Eridani": "에리다누스자리 p",
+    "Asterope": "아스테로페",
+    "Merga": "메르가",
+    "Tonatiuh": "토나티우",
+    "268 G. Cet": "고래자리 268 G.",
+    "Dziban B": "지반 B",
+    "Piautos": "피아우토스",
+    "Copernicus": "코페르니쿠스",
+    "Xihe": "시허",
+    "Marsic B": "마르시크 B",
+    "Gumala": "굼알라",
+    "Citalá": "시탈라",
+    "Meleph": "멜로프",
+    "Groombridge 1830": "그룸브리지 1830",
+    "Mago": "마고",
+    "Revati B": "레바티 B",
+    "Chechia": "셰시아",
+    "Formosa": "포모사",
+    "Mira": "미라"
+  },
+  "regions": {
+    "Afghanistan": "아프가니스탄",
+    "Alabama, USA": "미국 앨라배마주",
+    "Alaska, USA": "미국 알래스카주",
+    "Albania": "알바니아",
+    "Alberta, Canada": "캐나다 앨버타주",
+    "Algeria": "알제리",
+    "Angola": "앙골라",
+    "Antarctica": "남극",
+    "Arctic Ocean": "북극해",
+    "Argentina": "아르헨티나",
+    "Arizona, USA": "미국 애리조나주",
+    "Arkansas, USA": "미국 아칸소주",
+    "Armenia": "아르메니아",
+    "Australia": "호주",
+    "Australian Capital Territory, Australia": "호주 수도 준주",
+    "Austria": "오스트리아",
+    "Azerbaijan": "아제르바이잔",
+    "Bahamas": "바하마",
+    "Bahrain": "바레인",
+    "Bangladesh": "방글라데시",
+    "Belarus": "벨라루스",
+    "Belgium": "벨기에",
+    "Benin": "베냉",
+    "Bolivia": "볼리비아",
+    "Bosnia and Herzegovina": "보스니아헤르체고비나",
+    "Botswana": "보츠와나",
+    "Brazil": "브라질",
+    "British Columbia, Canada": "캐나다 브리티시컬럼비아주",
+    "Brunei": "브루나이",
+    "Bulgaria": "불가리아",
+    "Burkina Faso": "부르키나파소",
+    "Burundi": "부룬디",
+    "California, USA": "미국 캘리포니아주",
+    "Cambodia": "캄보디아",
+    "Cameroon": "카메룬",
+    "Central African Republic": "중앙아프리카공화국",
+    "Chad": "차드",
+    "Chile": "칠레",
+    "China": "중국",
+    "Chungbuk, South Korea": "충북",
+    "Chungnam, South Korea": "충남",
+    "Colombia": "콜롬비아",
+    "Colorado, USA": "미국 콜로라도주",
+    "Connecticut, USA": "미국 코네티컷주",
+    "Costa Rica": "코스타리카",
+    "Croatia": "크로아티아",
+    "Cuba": "쿠바",
+    "Cyprus": "키프로스",
+    "Czechia": "체코",
+    "DR Congo": "콩고민주공화국",
+    "Daegu, South Korea": "대구",
+    "Denmark": "덴마크",
+    "District of Columbia, USA": "미국 컬럼비아 특별구",
+    "Djibouti": "지부티",
+    "Dominican Republic": "도미니카공화국",
+    "East Timor": "동티모르",
+    "Ecuador": "에콰도르",
+    "Egypt": "이집트",
+    "El Salvador": "엘살바도르",
+    "Eritrea": "에리트리아",
+    "Estonia": "에스토니아",
+    "Ethiopia": "에티오피아",
+    "Finland": "핀란드",
+    "Florida, USA": "미국 플로리다주",
+    "France": "프랑스",
+    "Gabon": "가봉",
+    "Gangwon, South Korea": "강원",
+    "Georgia": "조지아",
+    "Georgia, USA": "미국 조지아주",
+    "Germany": "독일",
+    "Ghana": "가나",
+    "Greece": "그리스",
+    "Greenland": "그린란드",
+    "Guatemala": "과테말라",
+    "Guinea": "기니",
+    "Guinea-Bissau": "기니비사우",
+    "Guyana": "가이아나",
+    "Gyeongbuk, South Korea": "경북",
+    "Gyeonggi, South Korea": "경기",
+    "Gyeongnam, South Korea": "경남",
+    "Haiti": "아이티",
+    "Hawaii, USA": "미국 하와이주",
+    "Honduras": "온두라스",
+    "Hong Kong": "홍콩",
+    "Hungary": "헝가리",
+    "Iceland": "아이슬란드",
+    "Idaho, USA": "미국 아이다호주",
+    "Illinois, USA": "미국 일리노이주",
+    "Incheon, South Korea": "인천",
+    "India": "인도",
+    "Indiana, USA": "미국 인디애나주",
+    "Indonesia": "인도네시아",
+    "Iowa, USA": "미국 아이오와주",
+    "Iran": "이란",
+    "Iraq": "이라크",
+    "Ireland": "아일랜드",
+    "Israel": "이스라엘",
+    "Italy": "이탈리아",
+    "Ivory Coast": "코트디부아르",
+    "Jamaica": "자메이카",
+    "Japan": "일본",
+    "Jeju, South Korea": "제주도",
+    "Jeonbuk, South Korea": "전북",
+    "Jeonnam, South Korea": "전남",
+    "Jordan": "요르단",
+    "Kansas, USA": "미국 캔자스주",
+    "Kazakhstan": "카자흐스탄",
+    "Kentucky, USA": "미국 켄터키주",
+    "Kenya": "케냐",
+    "Kosovo": "코소보",
+    "Kuwait": "쿠웨이트",
+    "Kyrgyzstan": "키르기스스탄",
+    "Laos": "라오스",
+    "Latvia": "라트비아",
+    "Lebanon": "레바논",
+    "Lesotho": "레소토",
+    "Liberia": "라이베리아",
+    "Libya": "리비아",
+    "Lithuania": "리투아니아",
+    "Louisiana, USA": "미국 루이지애나주",
+    "Macau": "마카오",
+    "Madagascar": "마다가스카르",
+    "Malawi": "말라위",
+    "Malaysia": "말레이시아",
+    "Mali": "말리",
+    "Malta": "몰타",
+    "Manitoba, Canada": "캐나다 매니토바주",
+    "Maryland, USA": "미국 메릴랜드주",
+    "Massachusetts, USA": "미국 매사추세츠주",
+    "Mauritania": "모리타니",
+    "Mauritius": "모리셔스",
+    "Mexico": "멕시코",
+    "Michigan, USA": "미국 미시간주",
+    "Minnesota, USA": "미국 미네소타주",
+    "Mississippi, USA": "미국 미시시피주",
+    "Missouri, USA": "미국 미주리주",
+    "Moldova": "몰도바",
+    "Mongolia": "몽골",
+    "Morocco": "모로코",
+    "Mozambique": "모잠비크",
+    "Myanmar": "미얀마",
+    "Namibia": "나미비아",
+    "Nebraska, USA": "미국 네브래스카주",
+    "Nepal": "네팔",
+    "Netherlands": "네덜란드",
+    "Nevada, USA": "미국 네바다주",
+    "New Jersey, USA": "미국 뉴저지주",
+    "New Mexico, USA": "미국 뉴멕시코주",
+    "New South Wales, Australia": "호주 뉴사우스웨일스주",
+    "New York, USA": "미국 뉴욕주",
+    "New Zealand": "뉴질랜드",
+    "Nicaragua": "니카라과",
+    "Niger": "니제르",
+    "Nigeria": "나이지리아",
+    "North Carolina, USA": "미국 노스캐롤라이나주",
+    "North Korea": "북한",
+    "North Macedonia": "북마케도니아",
+    "Northern Territory, Australia": "호주 노던 준주",
+    "Norway": "노르웨이",
+    "Nova Scotia, Canada": "캐나다 노바스코샤주",
+    "Ohio, USA": "미국 오하이오주",
+    "Oklahoma, USA": "미국 오클라호마주",
+    "Oman": "오만",
+    "Ontario, Canada": "캐나다 온타리오주",
+    "Oregon, USA": "미국 오리건주",
+    "Pakistan": "파키스탄",
+    "Palestine": "팔레스타인",
+    "Panama": "파나마",
+    "Papua New Guinea": "파푸아뉴기니",
+    "Paraguay": "파라과이",
+    "Pennsylvania, USA": "미국 펜실베이니아주",
+    "Peru": "페루",
+    "Philippines": "필리핀",
+    "Poland": "폴란드",
+    "Portugal": "포르투갈",
+    "Puerto Rico": "푸에르토리코",
+    "Qatar": "카타르",
+    "Quebec, Canada": "캐나다 퀘벡주",
+    "Queensland, Australia": "호주 퀸즐랜드주",
+    "Republic of the Congo": "콩고공화국",
+    "Rhode Island, USA": "미국 로드아일랜드주",
+    "Romania": "루마니아",
+    "Russia": "러시아",
+    "Rwanda": "르완다",
+    "Saskatchewan, Canada": "캐나다 서스캐처원주",
+    "Saudi Arabia": "사우디아라비아",
+    "Senegal": "세네갈",
+    "Serbia": "세르비아",
+    "Sierra Leone": "시에라리온",
+    "Singapore": "싱가포르",
+    "Slovakia": "슬로바키아",
+    "Slovenia": "슬로베니아",
+    "Somalia": "소말리아",
+    "Somaliland": "소말릴란드",
+    "South Africa": "남아프리카공화국",
+    "South Australia, Australia": "호주 사우스오스트레일리아주",
+    "South Carolina, USA": "미국 사우스캐롤라이나주",
+    "South Korea": "대한민국",
+    "South Sudan": "남수단",
+    "Spain": "스페인",
+    "Sri Lanka": "스리랑카",
+    "Sudan": "수단",
+    "Suriname": "수리남",
+    "Svalbard, Norway": "노르웨이 스발바르",
+    "Sweden": "스웨덴",
+    "Switzerland": "스위스",
+    "Syria": "시리아",
+    "Taiwan": "대만",
+    "Tajikistan": "타지키스탄",
+    "Tanzania": "탄자니아",
+    "Tasmania, Australia": "호주 태즈메이니아주",
+    "Tennessee, USA": "미국 테네시주",
+    "Texas, USA": "미국 텍사스주",
+    "Thailand": "태국",
+    "Togo": "토고",
+    "Trinidad and Tobago": "트리니다드토바고",
+    "Tunisia": "튀니지",
+    "Turkey": "튀르키예",
+    "Turkmenistan": "투르크메니스탄",
+    "UK": "영국",
+    "Uganda": "우간다",
+    "Ukraine": "우크라이나",
+    "United Arab Emirates": "아랍에미리트",
+    "Uruguay": "우루과이",
+    "Utah, USA": "미국 유타주",
+    "Uzbekistan": "우즈베키스탄",
+    "Venezuela": "베네수엘라",
+    "Victoria, Australia": "호주 빅토리아주",
+    "Vietnam": "베트남",
+    "Virginia, USA": "미국 버지니아주",
+    "Washington, USA": "미국 워싱턴주",
+    "Western Australia, Australia": "호주 웨스턴오스트레일리아주",
+    "Wisconsin, USA": "미국 위스콘신주",
+    "Yemen": "예멘",
+    "Zambia": "잠비아",
+    "Zimbabwe": "짐바브웨"
+  }
+}
