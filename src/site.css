@@ -72,6 +72,8 @@ small,.small{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c
 /* first screen: --jw is the picture width; the numbers after it are shares of the picture taken from the render */
 .hero{position:relative;overflow:hidden;background:var(--c-lead);color:var(--c-on-lead);display:flex;flex-direction:column;min-height:100svh}
 .hero-text{position:relative;z-index:2;padding-top:calc(var(--bar) + var(--s6))}
+.hero h1{position:relative}
+.brand{position:absolute;bottom:calc(100% + clamp(.25rem,.5vw,.625rem));left:0;font-size:min(var(--fs-small),4.1vw);line-height:1.3;letter-spacing:0;font-weight:var(--fw-strong);white-space:nowrap}     /* stands in the space above the headline, so it moves nothing */
 .motto,.what{display:block}
 .motto{font-size:clamp(2.75rem,1.75rem + 5vw,6rem);line-height:1;letter-spacing:-.035em;font-weight:var(--fw-head)}     /* the headline breaks only after its comma */
 .motto span{display:inline-block;white-space:nowrap}
@@ -497,7 +499,7 @@ html:not(.js) :is(.tabs,.step .btn){display:none}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important} }
 @media print{
   .bar,.skip,.stage,.cta,.map,.map-note,.regions,.filter,.older,.beam,.controls,.status,.tabs,.step .btn,.toc,.foot nav,.call{display:none!important}
-  .hero{min-height:0;background:none;color:inherit} .hero-text,.conf,.note{padding-block:var(--s4)} .note{justify-content:flex-start}
+  .hero{min-height:0;background:none;color:inherit} .hero-text,.conf,.note{padding-block:var(--s4)} .note{justify-content:flex-start} .brand{position:static;display:block}
   tbody[hidden],.row[hidden]{display:block!important} .row[hidden]{display:flex!important}
   .row,.year,.ask,.career li,tr,.talks li,.issues li{break-inside:avoid} .year,h2,h3{break-after:avoid} h1,h2,h3,.conf-head p{break-inside:avoid}
   .step[hidden]{display:grid!important} .svc tr[hidden]{display:grid!important}

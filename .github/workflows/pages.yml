@@ -34,3 +34,12 @@ jobs:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v5
+      # Shows on the page of this run how the addresses of the live site answer. It changes nothing and never stops a publish.
+      - name: Check the live addresses
+        continue-on-error: true
+        run: |
+          sleep 20
+          for u in http://ieumvc.com/ http://ieumvc.com/ko/ http://www.ieumvc.com/ http://www.ieumvc.com/ko/ https://www.ieumvc.com/ https://ieumvc.com/robots.txt https://ieumvc.com/sitemap.xml https://ieumvc.com/; do
+            r=$(curl -sS -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' "$u" 2>&1 || true)
+            echo "::notice title=$u::$r"
+          done

@@ -90,6 +90,7 @@ for (const e of C.events) {
   if (!TYPES.includes(e.type)) stop(`${who} needs a type: ${TYPES.join(', ')}.`)
   if (e.role && (e.role !== 'speaker' || !e.link)) stop(`${who} has a role that the list cannot show. Use "role": "speaker" with a "link" to the organizer's page, or leave it out.`)
 }
+if (!DAY.test(SITE.updated)) stop('content/site.json: "updated" needs a date written like 2027-01-31.')
 for (const i of INS.monthly.issues) if (!DAY.test(i.from) || !DAY.test(i.to) || !/^\d{4}-\d{2}$/.test(i.month) || !i.url) stop(`content/insights.json: the issue ${i.month} needs its month like 2027-01, its from and to like 2027-01-15, and its url.`)
 const type2 = t => t === 'scientific' ? 'scientific' : 'business'
 const attended = C.events.filter(e => !e.planned)
@@ -172,6 +173,8 @@ const beams = JSON.parse(fs.readFileSync(at('assets/beam/beams.json')))
 const src = (s, L, many) => `<p class="small src">${newTab(fill(SITE.ui[many ? 'sources' : 'source'][L], { s: s[L] }))}</p>`
 const bookBtn = (L, long, cls = '') => `<a class="btn${cls}" href="${SITE.bookUrl}" ${out}>${SITE.ui[long ? 'bookLong' : 'book'][L]}</a>`
 
+const both = (o, L) => [L, L === 'en' ? 'ko' : 'en'].map(l => [l, o[l]])         // a name in the language of the page, then in the other one
+
 function header(p, L, lead) {
   const u = k => SITE.ui[k][L], here = dir(p, L), other = L === 'en' ? 'ko' : 'en'
   const items = ['services', 'approach', 'record', 'insights'].map(n => `<li><a href="${link(here, dir(n, L))}"${n === p ? ' aria-current="page"' : ''}>${SITE.nav[n][L]}</a></li>`).join('')
@@ -191,7 +194,7 @@ function footer(p, L) {
   const else_ = ['linkedin', 'monthly', 'daily'].map(k => `<li><a href="${SITE[k]}" ${out}>${amp(SITE.links[k][L])}</a></li>`).join('')
   return `<footer class="foot on-lead">${call}
 <div class="wrap foot-in">
-<address><b>${SITE.legal[L]}</b><a href="mailto:${SITE.email}">${SITE.email}</a></address>
+<address>${both(SITE.legal, L).map(([l, n]) => `<b lang="${l}">${n}</b>`).join('')}<a href="mailto:${SITE.email}">${SITE.email}</a></address>
 <nav aria-label="${SITE.ui.footLabel[L]}"><ul>${pages}</ul></nav>
 <nav aria-label="${SITE.ui.elsewhere[L]}"><ul>${else_}</ul></nav>
 </div></footer>`
@@ -225,7 +228,7 @@ function home(L, b) {
   const H = HOME.hero, P = HOME.proof, Q = HOME.questions, here = dir('home', L)
   const hero = `<section class="hero on-lead">
 <div class="wrap hero-text">
-<h1><span class="motto" lang="en">${H.key[L].split(/(?<=,) /).map(x => `<span>${amp(x)}</span>`).join(' ')}</span><span class="vh">: </span><span class="what">${H.h1[L]}</span></h1>
+<h1><span class="brand">${both(SITE.name, L).map(([l, n]) => `<span lang="${l}">${n}</span>`).join(' · ')}</span><span class="vh">: </span><span class="motto" lang="en">${H.key[L].split(/(?<=,) /).map(x => `<span>${amp(x)}</span>`).join(' ')}</span><span class="vh">: </span><span class="what">${H.h1[L]}</span></h1>
 <p class="lead">${H.sub[L]}</p>
 <p class="cta">${bookBtn(L, true)} <a class="more" href="${link(here, dir('record', L))}">${H.more[L]}</a></p>
 </div>
@@ -470,7 +473,7 @@ function page(p, L) {
   if (p === 'sky') { const { title, description } = SKY.T[L].page; return SKY.page({ L, b, head: head(p, L, title, description, '#061523'), home: link(here, dir('home', L)), other: link(here, dir(p, other)) }) }
   const t = TEXT[p], desc = fill(t.description[L], { ...facts, s: SERV.services.length })
   const org = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name.en, alternateName: SITE.name.ko, legalName: SITE.legal.en, url: SITE.url + '/', logo: SITE.url + '/img/icon-512.png', email: SITE.email, foundingDate: '2025',
+    '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name.en, alternateName: [SITE.name.ko, SITE.legal.ko], legalName: SITE.legal.en, url: SITE.url + '/', logo: SITE.url + '/img/icon-512.png', email: SITE.email, foundingDate: '2025',
     founder: { '@type': 'Person', name: 'JayJay Jang', alternateName: '장지웅', jobTitle: 'Founder and CEO', sameAs: SITE.linkedin },
   }
   return `<!doctype html>
@@ -536,9 +539,11 @@ every((f, p, L) => {
   fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), closed[f] ?? html[f])
 })
 if (!PREVIEW) {
-  const urls = Object.keys(PAGES).flatMap(p => LANGS.map(L => `<url><loc>${full(p, L)}</loc><lastmod>${SITE.checked}</lastmod>${LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${full(p, l)}"/>`).join('')}</url>`)).join('\n')
-  if (!CLOSED) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
-  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${CLOSED ? '' : `Sitemap: ${SITE.url}/sitemap.xml\n`}`)
+  /* Both files are online while the site is closed too. The password pages carry a noindex, and a search engine has to be allowed to open them to see it. */
+  const alternate = (l, href) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`
+  const urls = Object.keys(PAGES).flatMap(p => LANGS.map(L => `  <url>\n    <loc>${full(p, L)}</loc>\n    <lastmod>${SITE.updated}</lastmod>${LANGS.map(l => alternate(l, full(p, l))).join('')}${alternate('x-default', full(p, 'en'))}\n  </url>`)).join('\n')
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
   fs.writeFileSync(path.join(OUT, '404.html'), missing())
   fs.writeFileSync(path.join(OUT, 'CNAME'), new URL(SITE.url).hostname + '\n')
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '')
